@@ -119,7 +119,7 @@ nav:
       - Thrust Vector Attitude Hold: flight-modes/tv-hold.md
       - Auto Trim: flight-modes/auto-trim.md
       - Trainer Mode: flight-modes/trainer.md
-      - Traditional: flight-modes/traditional.md
+      - Traditional and RATE: flight-modes/traditional.md
       - Passthrough and Manual: flight-modes/setup-gyro-off.md
       - Ready-to-Arm Wiggle: flight-modes/ready-to-arm-wiggle.md
       - Cross-Axis Relax: flight-modes/cross-axis-relax.md

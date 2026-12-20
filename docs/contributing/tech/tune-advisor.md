@@ -42,8 +42,8 @@ plus the throttle (0 to 1).
 A sample is **valid** only if, in every PID loop of its block:
 
 - the model is armed and airborne, and
-- none of ANGLE, ATT HOLD, TRAINER, GPS rescue, LOITER, RTH, failsafe,
-  PASSTHROUGH or MANUAL is active.
+- none of Traditional, ANGLE, ATT HOLD, TRAINER, GPS rescue, LOITER, RTH,
+  failsafe, PASSTHROUGH or MANUAL is active.
 
 On top of that, the body must have been rotating: |roll| + |pitch| rate of at
 least **40 deg/s** within the last **200 samples (2 s)**. Yaw is left out, so

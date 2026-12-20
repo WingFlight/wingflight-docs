@@ -264,7 +264,11 @@ I-Term Decay and I gain overlap: under a steady load, a longer I-Term Decay hold
 much as a higher I gain would. Set I gain for how firmly a gust is
 corrected, then use I-Term Decay for how long the correction lasts. The ANGLE
 and ATT HOLD modes manage this themselves while they are
-holding, so I-Term Decay mainly shapes normal rate flight.
+holding, so I-Term Decay mainly shapes RATE mode. Traditional -- the default
+in plain rate flight -- zeroes the I-term output, so I-Term Decay and
+I-Term Relax have no visible effect until you select
+[RATE](../../flight-modes/traditional.md#rate-mode) or enter a leveling or
+hold mode.
 
 In the CLI this is `iterm_decay_time`.
 Its maximum bleed rate, I-Term Decay Max Rate (35°/s), stays under PID

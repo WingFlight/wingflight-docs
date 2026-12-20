@@ -45,7 +45,7 @@ See [Profiles: Flight Feel](../configurator/tabs/profiles.md#flight-feel).
 ## Tune Advisor
 
 Unlike the other pages, the Tune Advisor is the radio's own. While you fly in
-rate mode, the flight controller measures how the model answers the sticks,
+RATE mode, the flight controller measures how the model answers the sticks,
 and each time you disarm the radio stores that flight's results. Pick an axis
 to see how it responds and stops, and what the advisor suggests changing and
 why. **Save** writes the suggested changes for that axis to the flight

@@ -60,19 +60,21 @@ it starts" and "When it clears" are the callouts.
 | **SETUP ACTIVE** (amber) | (the flight mode callout says "Setup") | – | The model is in the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state): a setup tool is holding it, such as the Configurator's setup wizard or a servo, motor or mixer test override. The outputs aren't under normal control, and flight mode callouts pause until it ends. | Close the setup wizard or turn the override off in the Configurator. Arming is blocked meanwhile. |
 | **REBOOT REQUIRED** (amber) | – | – | A setting was changed that only takes effect after a reboot. | Power cycle the flight controller. |
 | **BLACKBOX FULL** (amber) | "Blackbox full" | – | The onboard [Blackbox](../configurator/tabs/blackbox.md) log storage is full, so this flight isn't being logged. | Download the logs if you want them, then erase the flash. |
-| **TRIM NOSE UP** or **TRIM NOSE DOWN**, **TRIM ROLL RIGHT** or **TRIM ROLL LEFT**, **TRIM RUDDER RIGHT** or **TRIM RUDDER LEFT** (amber) | "Trim nose up", "Trim roll left", "Trim rudder right", … | "Trim OK" | The model is out of trim on that axis, and the stabiliser is holding the difference. See [Out of trim](#out-of-trim) below. | Trim the way it says until "Trim OK". |
+| **TRIM NOSE UP** or **TRIM NOSE DOWN**, **TRIM ROLL RIGHT** or **TRIM ROLL LEFT**, **TRIM RUDDER RIGHT** or **TRIM RUDDER LEFT** (amber) | "Trim nose up", "Trim roll left", "Trim rudder right", … | "Trim OK" | The model is out of trim on that axis; in RATE mode the stabiliser is holding the difference. See [Out of trim](#out-of-trim) below. | Trim the way it says until "Trim OK". |
 
 ### Out of trim
 
-In normal (rate) flight, the stabiliser's I-term quietly holds whatever
-steady control surface deflection the model needs. A model that is out of
-trim still flies straight, and a trim press seems to do nothing, because the
-I-term backs off by the same amount. Manual and Passthrough don't use the
-I-term, so the missing trim shows up there: the model pitches, rolls or yaws
-away as soon as you switch.
+In RATE mode, the stabiliser's I-term quietly holds whatever steady control
+surface deflection the model needs. A model that is out of trim still flies
+straight, and a trim press seems to do nothing, because the I-term backs off
+by the same amount. In Traditional -- the default in plain rate flight -- the
+I-term output is zeroed, so the missing trim shows up directly: the model
+pitches, rolls or yaws away as soon as you release the stick. Manual and
+Passthrough don't use the I-term either, so the missing trim shows up there
+too.
 
 The flight controller watches the I-term while you fly hands-off and roughly
-level in a stabilised rate mode (not Angle, Attitude Hold, GPS modes, Manual
+level in RATE mode (not Traditional, Angle, Attitude Hold, GPS modes, Manual
 or Passthrough). Each axis counts only while its stick is centred and the
 model isn't rotating on it. If an axis's I-term holds more than about 4% of
 full surface travel, the callout tells you which way to trim. Once every axis
@@ -124,7 +126,7 @@ These existed before the status alerts, and work the same way.
 | Callout | When |
 |---|---|
 | "Armed" / "Disarmed" | The model is armed or disarmed. |
-| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Normal", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. "Traditional" is announced when it's switched on. |
+| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Traditional", "Rate", "Normal", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. Plain rate flight is announced as "Traditional" by default, or "Rate" when the RATE box is on; older firmware announces it as "Normal". |
 | "Setup" | A setup tool starts holding the model (the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state)). Flight mode callouts pause until it ends, and then only a mode that changed meanwhile is announced. |
 | "GPS Fix" / "GPS Fix Lost" | The GPS gains or loses its position fix. Useful on the bench while you wait to arm. |
 | "Profile" + number, "Rates" + number, "Thrust Vector" + number | The PID, rate or thrust vector profile changes. |

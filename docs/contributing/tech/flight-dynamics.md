@@ -54,7 +54,7 @@ These are easy to get wrong and are not written down elsewhere.
 
 Separately, the "safety" set (`ANGLE | GPS_RESCUE | FAILSAFE | LOITER | RTH`) preempts ATTHOLD inside `pidApplySetpoint()`. GPS rescue, loiter and RTH are set from their own switches and are not cleared by the chain above, so they do preempt a hold. `core.c` then feeds the hold `mode && !safetyLevelingActive`, so the hold re-captures a fresh target when the safety mode releases.
 
-`PASSTHROUGH`, `MANUAL` and `TRADITIONAL` are independent flags, not part of that chain.
+`PASSTHROUGH` and `MANUAL` are independent flags. `TRADITIONAL` and `RATE` are the plain-rate base flags: `core.c` sets `TRADITIONAL_MODE` whenever no leveling, hold, trainer, GPS or failsafe mode is active and `BOXRATE` is off, and `RATE_MODE` when `BOXRATE` is on. Those leveling, hold, trainer, GPS and safety modes suppress both base flags so they keep the I-term (see §2.2).
 
 ---
 
@@ -74,7 +74,7 @@ Order of operations: airborne update, yaw negation, PT3 smoothing (cutoff derive
 | Term | Formula | Notes |
 |---|---|---|
 | P | `Kp · masterGain · gainCurve · TPA · SPA · crossAxisRelax · error` | |
-| I | `Ki · masterGain · axisError` | Not attenuated by TPA or SPA. Cross-axis relax slows the accumulation of `axisError` rather than scaling this output. Forced to 0 output (state kept) under `TRADITIONAL_MODE`. |
+| I | `Ki · masterGain · axisError` | Not attenuated by TPA or SPA. Cross-axis relax slows the accumulation of `axisError` rather than scaling this output. Forced to 0 output (state kept) under `TRADITIONAL_MODE`, the default in plain rate flight; `RATE_MODE` (opened by `BOXRATE`) opts into the I-term. |
 | D | `Kd · masterGain · gainCurve · TPA · SPA · crossAxisRelax · d/dt(−gyro)` | Gyro-only D (no setpoint kick). Default D = 0. |
 | F | `Kf · setpoint` | Carries the steady stick response: F=100 → 0.0025/(°/s), so 400 °/s = full travel. Default F=75 (533 °/s = full travel). |
 | B | `Kb · d/dt(setpoint)` | FF boost; default 35, so stick starts and stops get a kick that cuts bounce-back. |
@@ -104,7 +104,7 @@ Yaw I can therefore drive 60% of travel on its own. That is deliberate room for 
 - **Anti-windup:** accumulation stops only when the mixer input for that axis is saturated *and* the error would push further into saturation (`pidAxisSaturated`). Servo travel clipping also raises saturation (`mixerSaturateServoOutput`), so trim-induced clipping is covered.
 - **`rotateAxisError()`:** rotates roll/pitch `axisError` by the yaw gyro so a stored error stays fixed in the earth-ish frame during a yaw rotation. Physically correct for a knife-edge or hover, harmless in cruise.
 - **I-term decay policy** (the most-edited rule in this file):
-  - Per-axis `iterm_decay_time`, default `60,60,60` (0.01 s units, range 1-100, no 0 = off) → decay rate 100/60 s⁻¹, i.e. τ ≈ 0.6 s, capped at 35 °/s. Plain acro/manual flight bleeds I at this rate.
+  - Per-axis `iterm_decay_time`, default `60,60,60` (0.01 s units, range 1-100, no 0 = off) → decay rate 100/60 s⁻¹, i.e. τ ≈ 0.6 s, capped at 35 °/s. Plain rate/manual flight bleeds I at this rate (Traditional only masks the I output; `axisError` still decays).
   - **Suspended** on roll/pitch while any of ANGLE/GPS-rescue/failsafe/loiter/RTH/TRAINER shapes the setpoint. Reason (commit `8a2b5233c`): the decay was inherited from the helicopter lineage to stop servo creep, but it "quietly erod[es] exactly the sustained I-term those layers need … felt like the correction giving up after a couple of seconds".
   - **Slowed to 10%** (τ ≈ 6 s, 3.5 °/s) on an ATTHOLD axis that is holding (`QUATHOLD_HOLD_I_DECAY_SCALE`), except for 3 s after a stall re-capture, when it runs at full rate (see §2.5). Reason (commit `10bf9b81d`): with no bleed, stale I "parks the surfaces off-centre forever" at zero error and zero motion, e.g. on the bench. A real steady disturbance is still held because the outer loop re-grows the I it needs.
   - **Unchanged (full rate)** for an axis that is free-tracking or settling inside a hold mode. Commit `92c9de190`: it is plain rate flight, so it should not carry stale I from an earlier manoeuvre into the next hold.
@@ -179,7 +179,7 @@ A second, independent rate PID for vectored-thrust actuators (commit `107cfee43`
 
 Its defaults are its own ([firmware#211](https://github.com/WingFlight/wingflight-firmware/pull/211)), from prop-hang logs of a pusher with a pitch/yaw nozzle: P 150 on every axis, I 15, F 30, error limit 25, decay 0.30 s with no cap, hold gain 25. The main loop's defaults left I holding the nozzle at up to half its travel for over a second after a stick move, and F dominated in the hang, where a nozzle deflection gives angular acceleration rather than a steady rate. An axis that no mixer rule drives from its TV input outputs zero and builds no I, and TV hold leaves it free (`quatHoldSetFree`, see 2.5): torque roll in a hang otherwise rotated the pitch/yaw correction with the airframe.
 
-It deliberately has no TPA, cross-axis relax, `TRADITIONAL_MODE`, or `rotateAxisError`.
+It deliberately has no TPA, cross-axis relax, `TRADITIONAL_MODE` (the TV loop keeps its own I-term even in Traditional), or `rotateAxisError`.
 
 ### 2.9 Mixer — [mixer.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/mixer.c)
 
@@ -294,6 +294,7 @@ Rationale reconstructed from commit messages. Dates are commit dates.
 | 2026-10-31 | [firmware#234](https://github.com/WingFlight/wingflight-firmware/pull/234) | Hold I accumulation and decay normally until airborne | Tail-dragger in ANGLE wound pitch I to `error_limit` on the ground between arming and takeoff |
 | 2026-11-03 | [firmware#263](https://github.com/WingFlight/wingflight-firmware/pull/263) | GPS nav only on a u-blox (or MSP simulator) GPS; u-blox auto-config at 10 Hz instead of 5 Hz, 5 Hz fallback; `TELEM_CONFIG_GPS_NAV_UNSUPPORTED` (config word bit 29); 10 Hz only at 38400 baud or faster and no nav on a 9600 baud u-blox port; RTH/LOITER switches ignored on a GPS that can't navigate; MSP feed derives ground course | NMEA, FBUS and CRSF are too slow or report too little about their fix to steer on; even u-blox ran at 5 Hz. 10 Hz of NAV-PVT plus NAV-SAT overruns a slow port, and the module ACKs the rate anyway |
 | 2026-11-12 | [firmware#273](https://github.com/WingFlight/wingflight-firmware/pull/273) | 24 servos, each sent on PWM output N and bus channel N from one output stage; `bus_servo_clone_pwm` and the bus drivers' own pipeline removed; one signal range (880–2159 µs) and default travel for every servo; 760 µs servos dropped; one `servo_pwm_rate`; MSP API 22.16 | The PWM/bus split forced a clone switch, a second pipeline and index remapping in every client; a servo should be set up the same way however it is wired |
+| 2026-12-20 | MSP API 22.17 | Traditional is the default plain-rate mode (I output zeroed); `BOXRATE` (permanent box id 66, flight mode bit 15) opts into the I-term; `BOXTRADITIONAL` (65) is retired and its saved switch assignment cleared; Trim Monitor and Tune Advisor count only RATE | Default plain rate flight is now the no-hold feel; leveling, hold, trainer, GPS and failsafe modes suppress both base flags so they keep I |
 
 ---
 

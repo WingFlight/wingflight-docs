@@ -11,7 +11,8 @@ helicopter-focused mode set.
 | [Thrust Vector Attitude Hold](tv-hold.md) | Independent attitude/heading hold on the Thrust Vector loop only, decoupled from the main surfaces |
 | [Auto Trim](auto-trim.md) | Captures trim automatically from sustained stick input |
 | [Trainer Mode](trainer.md) | Rate control with pitch/bank limits, without self-leveling |
-| [Traditional](traditional.md) | Zeroes the I-term for a snappy, no-hold rate-gyro feel, layered on top of any other stabilization |
+| [Traditional](traditional.md) | Default plain-rate feel: zeroes the I-term for a snappy, no-hold rate-gyro response; leveling, hold, trainer and GPS modes keep I |
+| [RATE](traditional.md#rate-mode) | Opt-in mode box that restores the I-term in plain rate flight (out-of-trim alert, Tune Advisor, Prop-Hang Relax) |
 | [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting throws; MANUAL keeps your rates and expo with stabilization off |
 | [Ready-to-Arm Wiggle](ready-to-arm-wiggle.md) | Visual servo-wiggle confirmation before arming |
 | [Cross-Axis Relax](cross-axis-relax.md) | Reduces unwanted coupling between control axes |
@@ -41,8 +42,8 @@ does not automatically clear the flight state.
 
 This changes the flight evidence, not the controllers: ANGLE, Attitude
 Hold and TV hold retain their existing 25% correction before flight is
-detected. Normal rate/manual control and Trainer do not use this
-state. Normal rate stabilization is available before flight detection.
+detected. Plain rate (Traditional or RATE), manual control and Trainer do not
+use this state. Rate stabilization is available before flight detection.
 
 The thresholds need bench and flight validation. Hand movement following a
 stick command can imitate flight, while a launch without a qualifying command

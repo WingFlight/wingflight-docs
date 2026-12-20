@@ -16,7 +16,8 @@ torque can roll the model again. It is on by default.
     tells a hang from a vertical up-line,
   - plain rate flight: not Angle mode, Attitude Hold, Trainer, GPS Rescue,
     RTH, Loiter or failsafe, which all need the roll I-term to hold their
-    target.
+    target. In Traditional the I-term output is already zero, so the torque
+    roll is free without it.
 - **While hanging.** Roll I stops building up, and the roll I it was already
   holding drains away over about half a second, so the ailerons stop holding
   the model against the torque. P and the stick still work: you can stop or
@@ -29,7 +30,8 @@ It needs an altitude estimate, which on most flight controllers means a
 barometer. Without one an up-line can't be told from a hang, so nothing is
 relaxed.
 
-It works in every plain rate mode and needs no switch.
+It needs no switch. It has an effect in RATE mode; in Traditional the roll
+I-term output is already zero.
 
 ## Settings
 
@@ -55,7 +57,7 @@ for a slower torque roll.
   so only a hang close to vertical counts.
 - **The roll I-term snaps back when you fly out of the hang**: lengthen the
   fade-out.
-- **You want a locked, still hang instead**: set Strength to 0.
+- **You want a locked, still hang instead in RATE mode**: set Strength to 0.
 
 To see it working, log with `debug_mode = PROP_HANG` (see the
 [CLI reference](../reference/cli-reference.md)).

@@ -36,6 +36,20 @@ conditions are true, or when *at least one* OR condition is true.
 Changes here don't take effect on the flight controller until you hit
 Save.
 
+## Traditional and RATE
+
+Plain rate flight is **Traditional** by default: it needs no switch and
+zeroes the I-term so the model snaps back on stick release. Assign the
+**RATE** mode box (permanent box id 66) to get the I-term back in plain rate
+flight; it is required for the out-of-trim alert, Tune Advisor and
+Prop-Hang Relax. Angle, Attitude Hold, Trainer, GPS and failsafe modes
+always keep the I-term and suppress both. See
+[Traditional and RATE](../../flight-modes/traditional.md).
+
+The earlier **TRADITIONAL** mode box is retired (box id 65 remains reserved).
+A switch assignment left over from an older configuration is cleared when the
+flight controller loads the configuration.
+
 ## Choosing a training mode
 
 Use **ANGLE** for stick-commanded attitude and a return toward level when the

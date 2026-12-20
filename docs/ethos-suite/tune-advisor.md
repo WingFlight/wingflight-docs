@@ -1,6 +1,6 @@
 # Tune Advisor
 
-The Tune Advisor tells you how your model answers the sticks and what to change next. While you fly in rate
+The Tune Advisor tells you how your model answers the sticks and what to change next. While you fly in RATE
 mode, the flight controller measures each axis. Each time you disarm, the radio saves those measurements. The
 page combines your last few flights and suggests one change at a time for each axis. **Save** can write that
 change to the flight controller for you.
@@ -15,8 +15,8 @@ have been connected since the page opened. After that, the saved flights stay on
 
 ## Collecting flight data
 
-The flight controller counts only armed, airborne rate flight. Time in ANGLE, ATT HOLD, TRAINER, the GPS modes,
-failsafe, MANUAL or PASSTHROUGH is left out.
+The flight controller counts only armed, airborne rate flight in RATE mode. Time in Traditional, ANGLE, ATT HOLD,
+TRAINER, the GPS modes, failsafe, MANUAL or PASSTHROUGH is left out.
 
 What it needs:
 
@@ -25,7 +25,7 @@ What it needs:
 - **Stops** needs 10 stick releases: move the stick, then let it snap back to centre. Centre the stick after each
   input instead of reversing straight through.
 
-One flight may be enough, or it may take a few. Fly your normal rate-mode flying with clear inputs and
+One flight may be enough, or it may take a few. Fly in RATE mode with clear inputs and
 releases on each axis. On a wing, rudder data is often too uneven to judge, and that is normal.
 
 ## How flights are saved and combined
@@ -38,7 +38,7 @@ measured on its own. This happens whether or not the Tune Advisor page is open.
   flight. `<model>` is the flight controller's ID, the same one that names the flight log folders. A `logs.ini`
   beside it holds the model name.
 - Only the **last 5 flights** are kept.
-- A flight with no rate flight in it is not saved.
+- A flight with no RATE-mode flight in it is not saved.
 - If you disarm while the radio has lost the link, the flight is saved when it reconnects. That works as long as
   the flight controller has not been powered off in between: it keeps the numbers in memory until the radio
   reads them.
