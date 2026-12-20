@@ -12,8 +12,10 @@ holding attitude.
 
 Traditional is automatic in plain rate flight and needs no switch. The
 underlying I accumulator keeps running, relaxing and decaying normally while
-its output is masked, so I-term correction resumes smoothly -- with no jump
-or reset -- when RATE mode or a leveling or hold mode turns it back on.
+its output is masked, so the accumulator is not reset when RATE mode or a
+leveling or hold mode turns I back on. The output is switched back on rather
+than ramped, so any I-term still in the accumulator at that moment comes back
+straight away.
 
 ## Where it applies
 
@@ -22,7 +24,7 @@ Traditional turns off automatically whenever
 [Trainer](trainer.md), GPS Loiter/RTH, GPS Rescue or failsafe is active.
 Those modes shape the setpoint and need a sustained I-term to hold their
 target, so they keep I. When that mode is switched off, plain rate flight
-returns to Traditional.
+returns to Traditional, or to RATE if the RATE switch is on.
 
 The old **TRADITIONAL** mode box is retired. It no longer appears on the
 [Modes](../configurator/tabs/auxiliary.md) tab, any switch mapping left over

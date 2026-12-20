@@ -60,7 +60,7 @@ it starts" and "When it clears" are the callouts.
 | **SETUP ACTIVE** (amber) | (the flight mode callout says "Setup") | – | The model is in the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state): a setup tool is holding it, such as the Configurator's setup wizard or a servo, motor or mixer test override. The outputs aren't under normal control, and flight mode callouts pause until it ends. | Close the setup wizard or turn the override off in the Configurator. Arming is blocked meanwhile. |
 | **REBOOT REQUIRED** (amber) | – | – | A setting was changed that only takes effect after a reboot. | Power cycle the flight controller. |
 | **BLACKBOX FULL** (amber) | "Blackbox full" | – | The onboard [Blackbox](../configurator/tabs/blackbox.md) log storage is full, so this flight isn't being logged. | Download the logs if you want them, then erase the flash. |
-| **TRIM NOSE UP** or **TRIM NOSE DOWN**, **TRIM ROLL RIGHT** or **TRIM ROLL LEFT**, **TRIM RUDDER RIGHT** or **TRIM RUDDER LEFT** (amber) | "Trim nose up", "Trim roll left", "Trim rudder right", … | "Trim OK" | The model is out of trim on that axis; in RATE mode the stabiliser is holding the difference. See [Out of trim](#out-of-trim) below. | Trim the way it says until "Trim OK". |
+| **TRIM NOSE UP** or **TRIM NOSE DOWN**, **TRIM ROLL RIGHT** or **TRIM ROLL LEFT**, **TRIM RUDDER RIGHT** or **TRIM RUDDER LEFT** (amber) | "Trim nose up", "Trim roll left", "Trim rudder right", … | "Trim OK" | The model is out of trim on that axis; in RATE mode (or plain rate flight on older firmware) the stabiliser is holding the difference. See [Out of trim](#out-of-trim) below. | Trim the way it says until "Trim OK". |
 
 ### Out of trim
 
@@ -74,11 +74,12 @@ Passthrough don't use the I-term either, so the missing trim shows up there
 too.
 
 The flight controller watches the I-term while you fly hands-off and roughly
-level in RATE mode (not Traditional, Angle, Attitude Hold, GPS modes, Manual
-or Passthrough). Each axis counts only while its stick is centred and the
-model isn't rotating on it. If an axis's I-term holds more than about 4% of
-full surface travel, the callout tells you which way to trim. Once every axis
-is back below about 2%, you hear "Trim OK".
+level in RATE mode, and leaves out Traditional, Angle, Attitude Hold, GPS
+modes, Manual and Passthrough. On older firmware with no RATE box, plain rate
+flight is watched the same way. Each axis counts only while its stick is
+centred and the model isn't rotating on it. If an axis's I-term holds more
+than about 4% of full surface travel, the callout tells you which way to
+trim. Once every axis is back below about 2%, you hear "Trim OK".
 
 - Each flight is measured afresh, after about 3 s of qualifying flight. Until
   then, and after you land, the last report stays on the dashboard, so you can

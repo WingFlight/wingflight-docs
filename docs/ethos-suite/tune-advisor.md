@@ -1,9 +1,9 @@
 # Tune Advisor
 
 The Tune Advisor tells you how your model answers the sticks and what to change next. While you fly in RATE
-mode, the flight controller measures each axis. Each time you disarm, the radio saves those measurements. The
-page combines your last few flights and suggests one change at a time for each axis. **Save** can write that
-change to the flight controller for you.
+mode (or in plain rate flight on older firmware without the RATE box), the flight controller measures each
+axis. Each time you disarm, the radio saves those measurements. The page combines your last few flights and
+suggests one change at a time for each axis. **Save** can write that change to the flight controller for you.
 
 *Configuration* → *Flight Tuning* → *Tune Advisor*
 
@@ -15,8 +15,9 @@ have been connected since the page opened. After that, the saved flights stay on
 
 ## Collecting flight data
 
-The flight controller counts only armed, airborne rate flight in RATE mode. Time in Traditional, ANGLE, ATT HOLD,
-TRAINER, the GPS modes, failsafe, MANUAL or PASSTHROUGH is left out.
+The flight controller counts only armed, airborne rate flight in RATE mode. On firmware with MSP API 22.17 or
+later, time in Traditional, ANGLE, ATT HOLD, TRAINER, the GPS modes, failsafe, MANUAL or PASSTHROUGH is left
+out. Earlier firmware has no RATE box and counts plain rate flight as before.
 
 What it needs:
 
@@ -38,7 +39,7 @@ measured on its own. This happens whether or not the Tune Advisor page is open.
   flight. `<model>` is the flight controller's ID, the same one that names the flight log folders. A `logs.ini`
   beside it holds the model name.
 - Only the **last 5 flights** are kept.
-- A flight with no RATE-mode flight in it is not saved.
+- A flight with no qualifying rate flight in it is not saved.
 - If you disarm while the radio has lost the link, the flight is saved when it reconnects. That works as long as
   the flight controller has not been powered off in between: it keeps the numbers in memory until the radio
   reads them.
