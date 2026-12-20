@@ -1,0 +1,127 @@
+# DAMPED and RATE
+
+With no MANUAL, PASSTHROUGH or leveling mode active, the aircraft flies its
+**base mode**. There are two: **DAMPED** (the default) and **RATE**. Both use
+the same stick throw and expo, but they do different things with the stick:
+
+| Base mode | Stick to surface | Gyro |
+|---|---|---|
+| **DAMPED** | Moves the surface through the throw | Only damps rotation: P on the gyro plus D, capped by gyro authority |
+| **RATE** | Commands a rotation rate | The rate PID closes the loop on the commanded rate, with P, I, D, F and B |
+
+The base mode is selected by the **RATE** switch (box 66) unless
+**Rate by default** is on. The switch and the base mode settings are on the
+[Configuration](../configurator/tabs/configuration.md#base-mode) tab of the
+Configurator, or on the **Base Mode** page under *Flight Tuning* in the
+[Ethos Lua suite](../ethos-suite/flight-tuning.md#base-mode). No switch needs
+to be on for DAMPED, the default.
+
+## DAMPED
+
+In DAMPED the stick moves the control surface, the way it would on an aircraft
+without a gyro, and the gyro only damps rotation:
+
+- Full stick moves the surface by the axis **throw**, a percentage of its
+  PASSTHROUGH travel, shaped by **throw expo**. The defaults are 41% roll, 33%
+  pitch and 30% yaw, with 30% expo. Set them on the
+  [Rates](../configurator/tabs/rates.md#throws) tab, the **Throws** page in
+  the Ethos Lua suite, or with the CLI `throw` and `throw_expo` settings.
+- The gyro correction is P on the gyro rate plus D, capped by the axis's
+  **gyro authority** (5-100% of full surface travel, default 40%). It evens
+  out gusts and stops rotation without taking the stick's travel.
+- There is no I-term, so radio trims and deployed flaps are plain surface
+  offsets: nothing integrates them away and gives them back as a bump when
+  they change.
+- P, I, D, F, the master gain, gain curves and the rates do not change how far
+  the stick moves the surface. Throttle and GPS speed attenuation still scale
+  the whole surface command as before (100% with the defaults).
+- **MANUAL** is DAMPED without the gyro: the same throw and expo, with no
+  attenuation. See [Passthrough and Manual](setup-gyro-off.md).
+
+At the default throws, full stick in DAMPED gives the same travel MANUAL had
+before the throws were split out, so a model already set up at the defaults
+keeps its full-stick travel. A model with its own rates or F sets the throws
+once, for example by measuring what full stick gives in MANUAL.
+
+## RATE
+
+In RATE the stick commands a rotation rate. The rate PID runs with P, I, D, F
+and B as before, with two differences:
+
+- **F is a feedforward match in percent** (0-200%, default 65), not an
+  absolute gain. At 100 the feedforward alone gives the throw at the
+  full-stick rate, and P and I correct the rest. The same throw is used, so
+  RATE and DAMPED keep the same stick feel. Stored F values are kept and read
+  as percent; values above 200 are clamped when the configuration loads.
+- **B** adds stick feel in RATE only. It is off in DAMPED.
+
+The RATE box is permanent ID 66 (flight mode bit 15). Assign **RATE** on the
+[Modes](../configurator/tabs/auxiliary.md) tab, or choose it in the Setup
+Wizard. **TRADITIONAL** is retired: its box ID 65 and bit 14 stay reserved,
+and a leftover TRADITIONAL switch assignment is cleared when the
+configuration loads.
+
+### Rate by default
+
+**Rate by default** swaps the switch's meaning:
+
+| Rate by default | RATE switch off | RATE switch on |
+|---|---|---|
+| Off (default) | DAMPED | RATE |
+| On | RATE | DAMPED |
+
+Use it if you want the old rate-mode default with DAMPED available on a
+switch.
+
+### Flap interlock
+
+RATE is only flown while the flaps are retracted. The reason is the I-term:
+with flaps down it would take the flap's pitching moment and trim change for a
+disturbance, hold against it, and give it back as a bump when the flaps
+retract.
+
+- **Flap channel** is the channel the flaps are on. **Auto** (default) uses the
+  input of the flap compensation mixer rule the Setup Wizard creates. You can
+  also pick CH 1 to CH 24, or **None** to turn the interlock off.
+- **Flaps retracted** is the flap channel's position with the flaps up,
+  -100% to 100% (default -100%).
+- **Flap threshold** is how far the channel must move from the retracted
+  position to count as deployed, 1% to 100% (default 10%).
+
+While the flaps are deployed, RATE is blocked and the flight controller flies
+DAMPED. Arming with the flaps down is allowed. If the flaps take RATE away
+while armed, the beeper gives three short beeps.
+
+### Leveling and hold modes
+
+[ANGLE](../configurator/tabs/auxiliary.md) and the modes that level with it (failsafe, GPS
+rescue, LOITER and RTH) close the roll and pitch loop on either base mode.
+[Attitude Hold](atthold.md) and [Trainer](trainer.md) layer on top of the base
+mode: on DAMPED an axis tracks through the throw and gets P on the error and I
+only while holding or limiting. Neither is interlocked with the flaps.
+
+Changes between DAMPED and RATE fade over 150 ms, so no surface steps when the
+mode changes. Once I has faded out in DAMPED it is cleared, so engaging RATE
+or a hold starts from zero rather than a stale trim.
+
+The [Tune Advisor](../ethos-suite/tune-advisor.md) and the out-of-trim trim
+monitor only measure in RATE.
+
+## Settings
+
+| Setting | Scope | Range | Default | What it does |
+|---|---|---|---|---|
+| `throw` | rate profile | 10-100% | 41 / 33 / 30 | Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw |
+| `throw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Cubic expo on the stick path; 0 is linear |
+| `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
+| `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
+| `rate_default` | global | Off / On | Off | When On, RATE is the base mode and the RATE switch selects DAMPED |
+| `flap_channel` | global | Auto, 1-24, None | Auto | Channel used by the flap interlock; Auto follows the flap compensation mixer rule |
+| `flap_retracted` | global | -100 to 100% | -100 | Flap channel position with the flaps up |
+| `flap_threshold` | global | 1-100% | 10 | Movement from retracted that counts as deployed |
+
+These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
+gyro authority and I-term stick limit are on the
+[Profiles](../configurator/tabs/profiles.md#axis-feel) tab; the global base
+mode settings are on [Configuration](../configurator/tabs/configuration.md#base-mode).
+Saving them is refused while the model is armed.

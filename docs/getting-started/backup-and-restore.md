@@ -22,11 +22,16 @@ is the easiest route around a firmware update:
 - If the board isn't currently running WingFlight, the backup is still
   captured and saveable, but it isn't offered for automatic restore --
   another firmware's settings aren't guaranteed to carry over.
-- A backup made before the 24-servo firmware (MSP API 22.16) restores
-  servos 1-8 with their settings, apart from the per-servo Rate, which no
-  longer exists. Its lines for servo 9 and above are left out: they were
-  bus servos, numbered 8 higher than the bus channel they drove. After the
-  restore:
+- A backup made before MSP API 22.17 (the DAMPED base mode) is not restored
+  automatically: the base mode, flight modes, throws and feedforward gain
+  all changed, so the wizard skips it and recommends a fresh setup. In the
+  CLI tab, loading such a backup shows a re-setup warning and asks before
+  replaying it. Only replay one if you know which lines are still valid.
+- If you replay a backup made before the 24-servo firmware (MSP API 22.16)
+  by hand, it restores servos 1-8 with their settings, apart from the
+  per-servo Rate, which no longer exists. Its lines for servo 9 and above are
+  left out: they were bus servos, numbered 8 higher than the bus channel they
+  drove. After the restore:
     - Set those servos up again on the
       [Servos](../configurator/tabs/servos.md#bus-servos) tab, and recreate
       the mixer rules that drove them on the
@@ -62,8 +67,15 @@ dump all
 Save the output to a text file. To restore, paste the same commands back
 into the CLI followed by `save`.
 
-!!! warning
-    Don't paste a backup made before MSP API 22.16 back unchanged. Its
+!!! warning "Backups from before MSP API 22.17"
+    Don't paste a backup made before MSP API 22.17 back unchanged. The base
+    mode, flight modes, throws, axis feel and F gain changed, so the model
+    will probably fly wrong. Setting it up again with the Setup Wizard, or
+    copying individual settings over by hand, is safer. See
+    [DAMPED and RATE](../flight-modes/base-mode.md).
+
+!!! warning "Backups from before MSP API 22.16"
+    Don't paste a backup made before MSP API 22.16 back unchanged either. Its
     `servo`, `servo trim` and `mixer rule` lines for servo 9 and above use
     the old numbering and would set up a different servo. Leave those lines
     out and set those servos up again by hand; see the

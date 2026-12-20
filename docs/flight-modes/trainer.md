@@ -7,8 +7,8 @@ not an implementation of Spektrum's proprietary controller.
 
 ## Flying with Trainer
 
-Inside the configured limits, the sticks command rotation rate as in normal
-stabilized rate flight. Use aileron to establish a bank, center it to stop
+Inside the configured limits, the sticks command rotation rate as in RATE
+flight. Use aileron to establish a bank, center it to stop
 commanding roll, and apply opposite aileron to roll out. Centering the sticks
 does not command wings-level flight or capture an ATT HOLD target.
 
@@ -17,8 +17,8 @@ intervenes against commands that would carry the aircraft farther out. If an
 angle is already beyond the limit, it commands a return toward the boundary.
 Pilot input that helps return remains available.
 
-Trainer uses the normal rate PID controller. Each axis keeps normal I-term
-decay while its rate command passes through unchanged, including stronger
+Trainer uses the RATE PID controller. Each axis keeps its I-term decay
+while its rate command passes through unchanged, including stronger
 pilot input back into the envelope. I-term decay is suspended only on an
 axis whose command the limiter is changing, so it can sustain the correction
 at the limit.

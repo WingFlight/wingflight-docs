@@ -49,6 +49,28 @@ that's easy to get backwards:
 | Response feels flat/linear the whole way, no extra "kick" out near the stick ends | Raise Shape |
 | Changing Shape doesn't seem to do anything | Check Expo isn't at 0% -- Shape has no effect there |
 
+## Throws
+
+The **Throws** table below the rates sets the stick throw and expo for the
+active rate profile, in both **DAMPED** (the default base mode) and
+**MANUAL**. See [DAMPED and RATE](../../flight-modes/base-mode.md) for how the
+base mode uses them.
+
+| Column | Range | Default | What it does |
+|---|---|---|---|
+| **Throw [%]** | 10-100 | 41 roll, 33 pitch, 30 yaw | Full-stick surface travel, as a percentage of the PASSTHROUGH throw |
+| **Expo [%]** | 0-100 | 30 | Cubic expo on the stick path; 0 is linear and higher values soften the centre |
+
+The throws belong to the active rate profile, like the rates and expo above.
+In DAMPED and MANUAL the stick moves the surface through the throw and the
+PID gains do not change that travel; in RATE the same throw sets the
+feedforward match. Set each servo's full travel in PASSTHROUGH first, then
+choose the axis throws here.
+
+This table needs firmware with MSP API 22.17. The firmware clamps values to
+the ranges above, applies changes straight away, and refuses a save while the
+model is armed.
+
 ## Dynamics (expert mode)
 
 A few extra per-axis shaping options live under Dynamics, hidden unless

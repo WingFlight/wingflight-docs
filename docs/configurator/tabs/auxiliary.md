@@ -14,6 +14,11 @@ Each mode card shows the live channel position (a marker on the slider) so
 you can confirm a switch flip actually lands inside the range you've set,
 without needing to fly to find out.
 
+**RATE** (box 66) selects the RATE base mode; with the switch off the
+aircraft flies DAMPED. **TRADITIONAL** is retired: its box is reserved and a
+leftover TRADITIONAL assignment is cleared when the configuration loads. See
+[DAMPED and RATE](../../flight-modes/base-mode.md).
+
 ## Ranges and Links
 
 A mode activates from one of two kinds of assignment, and a single mode can
@@ -39,7 +44,7 @@ Save.
 ## Choosing a training mode
 
 Use **ANGLE** for stick-commanded attitude and a return toward level when the
-sticks are centered. Use **TRAINER** for normal rate control with pitch/bank
+sticks are centered. Use **TRAINER** for rate control with pitch/bank
 limits and no self-leveling. See [Trainer Mode](../../flight-modes/trainer.md)
 for a comparison and setup instructions.
 

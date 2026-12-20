@@ -64,16 +64,16 @@ it starts" and "When it clears" are the callouts.
 
 ### Out of trim
 
-In normal (rate) flight, the stabiliser's I-term quietly holds whatever
+In RATE flight, the stabiliser's I-term quietly holds whatever
 steady control surface deflection the model needs. A model that is out of
 trim still flies straight, and a trim press seems to do nothing, because the
-I-term backs off by the same amount. Manual and Passthrough don't use the
-I-term, so the missing trim shows up there: the model pitches, rolls or yaws
-away as soon as you switch.
+I-term backs off by the same amount. DAMPED has no I-term, and Manual and
+Passthrough don't use it, so the missing trim shows up there: the model
+pitches, rolls or yaws away as soon as you switch.
 
 The flight controller watches the I-term while you fly hands-off and roughly
-level in a stabilised rate mode (not Angle, Attitude Hold, GPS modes, Manual
-or Passthrough). Each axis counts only while its stick is centred and the
+level in RATE (not DAMPED, Angle, Attitude Hold, GPS modes, Manual or
+Passthrough). Each axis counts only while its stick is centred and the
 model isn't rotating on it. If an axis's I-term holds more than about 4% of
 full surface travel, the callout tells you which way to trim. Once every axis
 is back below about 2%, you hear "Trim OK".
@@ -115,7 +115,7 @@ These callouts have no banner:
 | "Trim captured" | [Auto Trim](../flight-modes/auto-trim.md) has measured the new trim. It's kept if you disarm with the Auto Trim switch still on. |
 | "Trim saved" | You disarmed with the new trim captured, and it's being saved. |
 | "Trim cancelled" | The Auto Trim switch went off before you disarmed, so the old trim is back. |
-| "Control limit" | The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in normal flight, increase the surface throws or reduce the gains. |
+| "Control limit" | The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in flight, increase the [throws](../configurator/tabs/rates.md#throws) or reduce the gains. |
 
 ## Flight mode and other callouts
 
@@ -124,7 +124,7 @@ These existed before the status alerts, and work the same way.
 | Callout | When |
 |---|---|
 | "Armed" / "Disarmed" | The model is armed or disarmed. |
-| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Normal", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. "Traditional" is announced when it's switched on. |
+| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Damped", "Rate", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. |
 | "Setup" | A setup tool starts holding the model (the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state)). Flight mode callouts pause until it ends, and then only a mode that changed meanwhile is announced. |
 | "GPS Fix" / "GPS Fix Lost" | The GPS gains or loses its position fix. Useful on the bench while you wait to arm. |
 | "Profile" + number, "Rates" + number, "Thrust Vector" + number | The PID, rate or thrust vector profile changes. |

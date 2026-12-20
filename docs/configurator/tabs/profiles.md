@@ -36,45 +36,43 @@ than a textbook definition:
   much and servos start to growl, buzz, or run hot -- D is by far the most
   noise-sensitive term, so if you're chasing heat/buzzing here, check
   [Gyro](gyro.md) filtering first.
-- **F** is what makes stick input feel instant instead of rubbery -- it
-  pushes toward where you're asking the plane to go the moment you move the
-  stick, rather than waiting for it to fall behind first. Too little feels
+- **F** is the feedforward match. In RATE it makes stick input feel instant
+  instead of rubbery -- it pushes toward where you're asking the plane to go
+  the moment you move the stick, rather than waiting for it to fall behind
+  first. It is a percentage: at 100 the feedforward alone gives the throw at
+  the full-stick rate, and P and I correct the rest. Too little feels
   delayed, and the plane keeps rotating briefly after you let go of the
   stick. Too much snaps past where you wanted and kicks back
   ("strikeback") as the stick returns to center.
 - **B** is a finishing touch on top of F, reacting to how *fast* you move
   the stick rather than how far. Too little and quick flicks feel
   soft/rounded; too much and quick flicks get twitchy, sharing D's noise
-  sensitivity.
+  sensitivity. B acts in RATE only.
 
-### F and MANUAL mode
+### F and the base mode
 
-F also sets how far the surfaces move in
-[MANUAL](../../flight-modes/setup-gyro-off.md) mode (stabilization off,
-your rates and expo kept; called GYRO OFF in firmware up to 0.0.32). MANUAL is
-scaled through the same F-term the stabilized loop uses -- "stabilized
-flight minus the gyro correction" -- so a well-tuned F puts its throw in
-the neighborhood of what the stabilized modes settle to in flight. Judge the
-match in the air: a stationary airframe on the bench never rotates, so
-normal mode's P and I keep adding deflection there and the two never look
-alike.
+F now means the feedforward match in percent, from **0 to 200%** (default
+**65**). Stored F values are kept and read as percent; a value above 200 is
+clamped when the flight controller starts. The range applies in the
+Configurator, the CLI, the Lua scripts and in-flight adjustments. Thrust
+Vector F gains have their own range and meaning.
 
-Full-stick throw in MANUAL is F × the full-stick rate. With the default F
-of 75 and 250 deg/s rates that is about 47% of full travel. Lower F or the
-rates and it shrinks, but never below 30% of full travel. Set your surface
-throws in [PASSTHROUGH](../../flight-modes/setup-gyro-off.md#passthrough-set-your-throws-here)
-mode, where full stick is full travel, not in MANUAL.
+In **RATE**, `Kf = F% × throw / full-stick rate`: at F = 100 the feedforward
+alone gives the throw at the full-stick rate, and P and I only correct what
+is left. This is why the 0% minimum is safe: in DAMPED and MANUAL the stick
+reaches the surface through the **throw**, not through F.
 
-F can't be set below **50** on roll, pitch or yaw. The minimum is for the
-stabilized modes, not MANUAL: F sets most of the surface deflection for a
-commanded rate, and P and I only correct what is left. I is capped (by
-`error_limit`), so with too little F the sticks run out of authority. With
-the default P and I and F at 0, full stick reaches only about 100 of a
-commanded 250 deg/s on roll and pitch, and only after a delay. At 50, I can
-still make up the rest. The minimum applies in the Configurator, the CLI,
-the Lua scripts and in-flight adjustments, and a saved profile below 50 is
-raised to 50 when the flight controller starts. Thrust Vector F gains have
-no minimum.
+In **DAMPED** (the default base mode) and **MANUAL**, the stick moves the
+surface through the per-axis throw and expo on the
+[Rates](rates.md#throws) tab. P, D, F, the master gain, gain curves and the
+rates do not change that travel. DAMPED adds the gyro's damping (P on the
+gyro plus D, capped by [gyro authority](#axis-feel)) and has no I; MANUAL is
+the same stick path with no gyro at all. See
+[DAMPED and RATE](../../flight-modes/base-mode.md) and
+[Passthrough and Manual](../../flight-modes/setup-gyro-off.md). Set each
+servo's full travel in
+[PASSTHROUGH](../../flight-modes/setup-gyro-off.md#passthrough-set-your-throws-here)
+first, then choose the axis throws.
 
 ### Quick troubleshooting
 
@@ -84,7 +82,7 @@ no minimum.
 | Bounces or buzzes right after a sharp stick input | Lower P (or raise D) |
 | Overshoots a gust or fast input before settling | Raise D |
 | Servos growl, buzz, or run hot | Lower D, check [Gyro](gyro.md) filtering |
-| Stick input feels laggy or rubbery | Raise F |
+| Stick input feels laggy or rubbery | Raise F in RATE, or check the throws in DAMPED/MANUAL |
 | Keeps drifting/rotating a moment after you center the stick | Lower I; if it's only on quick inputs, raise F instead |
 | Feels too locked in, pushes back after a manoeuvre (3D) | Shorten [I-Term Decay](#i-term-decay) |
 | Wanders with gusts, doesn't feel pinned | Lengthen [I-Term Decay](#i-term-decay) |
@@ -105,19 +103,19 @@ Out of the box:
 
 | | P | I | D | F | B |
 |---|---|---|---|---|---|
-| Roll | 50 | 16 | 0 | 75 | 35 |
-| Pitch | 50 | 16 | 0 | 75 | 35 |
-| Yaw | 80 | 20 | 0 | 75 | 35 |
+| Roll | 105 | 45 | 0 | 65 | 35 |
+| Pitch | 105 | 45 | 0 | 65 | 35 |
+| Yaw | 190 | 45 | 0 | 65 | 35 |
 
 The standout choice is **D = 0 on every axis**. A fixed-wing control
 surface doesn't live in a particularly noisy, high-vibration environment,
-so the default tune leans on Feedforward (F = 75 and B = 35 out of the
+so the default tune leans on Feedforward (F = 65 and B = 35 out of the
 box) for a responsive, instant-feeling stick rather than
 D-driven damping. Add D deliberately if a specific airframe overshoots or
 wallows in gusts -- and check [Gyro](gyro.md) filtering first, since D is
 the term most likely to expose noise once it's non-zero.
 
-I is also deliberately kept low relative to P (16-20 vs. 50-80) -- don't
+I is also deliberately kept below P (45 vs. 105-190) -- don't
 read that gap as I being "weak." I isn't left to accumulate freely the way
 a raw integrator would: [I-Term Decay](#i-term-decay) (0.60 s by default) continuously
 bleeds accumulated I-term error back off, capped by an I-Term Decay Max
@@ -129,20 +127,20 @@ hold a steady bias (wind, a CG offset) -- pushing I up to "match" P instead
 just reintroduces the slow wallowing oscillation the I-Term Decay and Relax defaults
 are there to avoid.
 
-Yaw runs a bit hotter than Roll/Pitch (P 80 vs. 50, I 20 vs. 16) since
+Yaw runs a bit hotter than Roll/Pitch (P 190 vs. 105) since
 rudder authority and yaw stability vary more from airframe to airframe than
 aileron/elevator response typically does.
 
-F and B are split 75 / 35 to cut bounce-back at the end of a roll or loop.
-F gives a steady surface deflection for as long as the stick is held, while B
-only acts while the stick is moving: it kicks the surface when the stick
-starts to move and kicks it the other way when the stick comes back to
-centre, which stops the rotation crisply. The lower F leaves less steady
-throw that has to unwind after the stick is released. If the stick feels
-sluggish, raise F; if starts and stops feel too sharp, lower B.
+F and B are split 65 / 35 to cut bounce-back at the end of a roll or loop.
+In RATE, F is the feedforward match: at 65 the feedforward alone gives 65%
+of the throw at the full-stick rate, while B only acts while the stick is
+moving. B kicks the surface when the stick starts to move and kicks it the
+other way when the stick comes back to centre, which stops the rotation
+crisply. If the stick feels sluggish in RATE, raise F; if starts and stops
+feel too sharp, lower B.
 
-F also sets MANUAL mode's throw (see [Passthrough and Manual](../../flight-modes/setup-gyro-off.md)), so
-lowering it reduces MANUAL deflection as well.
+In DAMPED and MANUAL, F does not set the stick's travel: the throws on the
+[Rates](rates.md#throws) tab do. See [F and the base mode](#f-and-the-base-mode).
 
 Flight Feel's Gain defaults to 100% (no scaling) with no curve on every axis,
 and the Throttle and Speed rows likewise default to 100% with no curve -- so the PID
@@ -264,7 +262,7 @@ I-Term Decay and I gain overlap: under a steady load, a longer I-Term Decay hold
 much as a higher I gain would. Set I gain for how firmly a gust is
 corrected, then use I-Term Decay for how long the correction lasts. The ANGLE
 and ATT HOLD modes manage this themselves while they are
-holding, so I-Term Decay mainly shapes normal rate flight.
+holding, so I-Term Decay mainly shapes RATE flight.
 
 In the CLI this is `iterm_decay_time`.
 Its maximum bleed rate, I-Term Decay Max Rate (35°/s), stays under PID
@@ -288,6 +286,21 @@ relax filter cutoff (`bounceback` in the CLI), from 50 Hz at 1 to 3 Hz at 10,
 with 5 = 10 Hz. The relax **level** (default 22°/s, lower = stronger) is
 under PID Settings in Expert Mode; leave it at the default unless
 I-Term Relax alone doesn't remove the bounce-back.
+
+## Axis feel
+
+Axis feel holds the per-axis damping and I-term limits for the active PID
+profile. It needs firmware with MSP API 22.17. See
+[DAMPED and RATE](../../flight-modes/base-mode.md) for how the base mode uses
+them.
+
+| Column | Range | Default | What it does |
+|---|---|---|---|
+| **Gyro authority [%]** | 5-100 | 40 | Cap on the P and D terms in DAMPED, as a percentage of full surface travel. 100 leaves them uncapped; lower values let the aircraft rotate more freely with the gyro only damping. |
+| **I-term stick limit [%]** | 0-100 | 0 | Stick deflection in RATE beyond which I stops building. Accumulation fades out from half the limit and stops at the limit; 0 turns it off. I already held stays and decays normally. Ignored on roll and pitch while a leveling mode shapes the axis. |
+
+Axis feel belongs to the active PID profile. Saving changes here is refused
+while the model is armed, like the base mode settings.
 
 ## Trainer (angle limits)
 
