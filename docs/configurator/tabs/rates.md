@@ -1,9 +1,8 @@
 # Rates
 
-The Rates tab configures the controller-side stick response: the RATE-mode
-rate, expo and shape, and the DAMPED and MANUAL throws. All rates, expo and
-throws are set here on the flight controller, not in the radio's channel
-mixer.
+The Rates tab configures the controller-side stick response: the Rate,
+Expo and DAMPED and MANUAL throws. All rates, expo and throws are set here
+on the flight controller, not in the radio's channel mixer.
 
 ![Rates tab](../../assets/images/configurator-rates.png)
 
@@ -32,32 +31,28 @@ For RATE, trim with the radio and use
 [Trim Capture](../../flight-modes/trim-capture.md) so the trim is applied as
 a surface offset rather than as a rotation command.
 
-## Rate, Shape, and Expo
+## Rate and Expo
 
-These values shape the RATE stick path. **Rate** also sets the maximum rate
-ANGLE, and the modes that level with it, can command on roll and pitch, so
-it still matters when RATE is not selected.
+These values shape the stick path. **Rate** sets the maximum rate ANGLE,
+and the modes that level with it, can command on roll and pitch, so it
+still matters when RATE is not selected. **Expo** is shared by the RATE
+curve and the DAMPED/MANUAL throw path.
 
-Each axis (Roll, Pitch, Yaw) has three values, and it's worth knowing
-exactly what each one changes, because two of them interact in a way
-that's easy to get backwards:
+Each axis (Roll, Pitch, Yaw) has two values:
 
-- **Rate** sets your top speed -- the rotation rate, in °/s, you get at
-  full stick deflection. It's shown directly in the **Max Vel** column, and
-  it's the *only* one of the three that changes it. Raise it for a faster,
-  more aerobatic top end; lower it for a calmer ceiling on how fast the
-  aircraft can rotate no matter how hard you throw the stick.
-- **Expo** softens the response right around center, for finer small
+- **Rate [%]** sets your top speed: the rotation rate at full stick as a
+  percentage of 500 °/s. 100% is 500 °/s, so the full-stick rate is Rate ×
+  5 °/s (1-200%, up to 1000 °/s). It is shown directly in the **Max Vel**
+  column in °/s. Raise it for a faster, more aerobatic top end; lower it
+  for a calmer ceiling on how fast the aircraft can rotate no matter how
+  hard you throw the stick.
+- **Expo [%]** softens the response right around center, for finer small
   corrections, without touching your top speed. At 0% Expo, the response
   is a dead straight line from center to max. Raising Expo bends more of
   the stick's throw into that straight line's shadow near center (gentler
-  small inputs) while still reaching the same Max Vel at full deflection.
-- **Shape** sets how sharply the curve bends within that softened region --
-  in other words, how much of the rate increase is saved up for the last
-  part of the stick throw versus spread evenly across it. Critically,
-  **Shape only does anything if Expo is above 0%** -- at 0% Expo the curve
-  is a straight line and Shape has no effect at all, since there's no curve
-  left for it to shape.
+  small inputs) while still reaching the same rate at full deflection. The
+  same cubic expo shapes the throw path in DAMPED and MANUAL, so one expo
+  per axis sets the feel in every mode.
 
 ### Quick troubleshooting
 
@@ -67,29 +62,27 @@ that's easy to get backwards:
 | Uncontrollable/overshoots on big stick inputs, feels dangerous at full deflection | Lower Rate |
 | Small corrections near center feel too sensitive or nervous | Raise Expo |
 | Feels numb/dead right around center, hard to make fine corrections | Lower Expo |
-| Response feels flat/linear the whole way, no extra "kick" out near the stick ends | Raise Shape |
-| Changing Shape doesn't seem to do anything | Check Expo isn't at 0% -- Shape has no effect there |
 
 ## Throws
 
-The **Throws** table below the rates sets the stick throw and expo for the
-active rate profile, in both **DAMPED** (the default base mode) and
-**MANUAL**. See [DAMPED and RATE](../../flight-modes/base-mode.md) for how the
-base mode uses them.
+The **Throws** table below the rates sets the stick throw for the active
+rate profile, in both **DAMPED** (the default base mode) and **MANUAL**.
+The throw is shaped by the shared axis **Expo** above. See
+[DAMPED and RATE](../../flight-modes/base-mode.md) for how the base mode
+uses them.
 
 | Column | Range | Default | What it does |
 |---|---|---|---|
 | **Throw [%]** | 10-100 | 41 roll, 33 pitch, 30 yaw | Full-stick surface travel, as a percentage of the PASSTHROUGH throw |
-| **Expo [%]** | 0-100 | 30 | Cubic expo on the DAMPED and MANUAL stick path; 0 is linear and higher values soften the centre |
 
-The throws belong to the active rate profile, like the rates and expo above.
-In DAMPED and MANUAL the stick moves the surface through the throw and the
-PID gains do not change that travel; in RATE the same throw sets the
-feedforward match, so at **F = 100** the feedforward alone gives the throw at
-full-stick rate. The DAMPED/MANUAL expo and the RATE expo are separate
-settings: set them to suit each mode, or match them if you want the two modes
-to feel closer around centre. Set each servo's full travel in PASSTHROUGH
-first, then choose the axis throws here.
+The throws belong to the active rate profile, like the rate and expo above.
+In DAMPED and MANUAL the stick moves the surface through the throw, shaped
+by the shared axis expo, and the PID gains do not change that travel; in
+RATE the same throw sets the feedforward match, so at **F = 100** the
+feedforward alone gives the throw at full-stick rate. Because the expo is
+shared, changing it affects both RATE and the DAMPED/MANUAL stick feel. Set
+each servo's full travel in PASSTHROUGH first, then choose the axis throws
+here.
 
 This table needs firmware with MSP API 22.17. The firmware clamps values to
 the ranges above, applies changes straight away, and refuses a save while the

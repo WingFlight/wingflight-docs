@@ -6,7 +6,7 @@ one of them is the right place to set up your surface throws.
 | Mode | Stick to surface | Full stick gives |
 |---|---|---|
 | **PASSTHROUGH** | Raw stick, no rates, no expo, no gyro | Full servo travel |
-| **MANUAL** | Your throw and expo, no gyro | The axis throw, as a percentage of full travel |
+| **MANUAL** | Your throw and shared expo, no gyro | The axis throw, as a percentage of full travel |
 
 Both are assigned to a switch on the [Modes](../configurator/tabs/auxiliary.md)
 tab. If both are on, PASSTHROUGH wins. If failsafe starts, it takes over from
@@ -46,7 +46,8 @@ tightened one of those limits, it only applies in the stabilized modes. Servo
 ## MANUAL: stabilization off, same stick path
 
 MANUAL uses the same stick path as DAMPED with the gyro correction removed:
-full stick moves the surface by the axis **throw**, shaped by **throw expo**.
+full stick moves the surface by the axis **throw**, shaped by the shared
+axis **Expo**.
 
 - The throw is a percentage of the PASSTHROUGH travel. The defaults are 41%
   roll, 33% pitch and 30% yaw, with 30% expo.
@@ -54,9 +55,10 @@ full stick moves the surface by the axis **throw**, shaped by **throw expo**.
   adjustment.
 - Throttle and GPS speed attenuation do not reduce it.
 - Set the throws on the [Rates tab](../configurator/tabs/rates.md#throws) or
-  the Ethos **Throws** page. Because throw is its own setting, set each
-  servo's travel in PASSTHROUGH first, then choose how much of it each axis
-  should use in DAMPED and MANUAL.
+  the Ethos **Throws** page, and the expo on the rate and expo table or the
+  Ethos **Rates** page. Because throw is its own setting, set each servo's
+  travel in PASSTHROUGH first, then choose how much of it each axis should
+  use in DAMPED and MANUAL.
 
 ### MANUAL and DAMPED on the bench
 

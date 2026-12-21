@@ -12,7 +12,7 @@ helicopter-focused mode set.
 | [Trim Capture](trim-capture.md) | Captures the radio trim in flight in MANUAL or DAMPED and keeps it in RAM until restart |
 | [Trainer Mode](trainer.md) | Rate control with pitch/bank limits, without self-leveling |
 | [DAMPED and RATE](base-mode.md) | The base mode: DAMPED (default) moves the surfaces through the throws with the gyro only damping, and RATE commands a rotation rate |
-| [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting servo travel; MANUAL keeps your throw and expo with stabilization off |
+| [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting servo travel; MANUAL keeps your throw and shared expo with stabilization off |
 | [Ready-to-Arm Wiggle](ready-to-arm-wiggle.md) | Visual servo-wiggle confirmation before arming |
 | [Cross-Axis Relax](cross-axis-relax.md) | Reduces unwanted coupling between control axes |
 | [Snap Relax](snap-relax.md) | Stops the gyro fighting pop tops, pinwheels and snaps |

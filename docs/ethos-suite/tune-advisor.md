@@ -46,7 +46,7 @@ measured on its own. This happens whether or not the Tune Advisor page is open.
 The page combines the flights like this:
 
 1. It starts from the **newest** flight and works backwards, up to 5 flights.
-2. It only combines flights flown on **the same tune** as the newest one: the same P, F, B, Relax and RC Rate on
+2. It only combines flights flown on **the same tune** as the newest one: the same P, F, B, Relax and Rate % on
    that axis, and the same throws and PID axis feel (gyro authority and I-term stick limit) on the profiles.
    It stops at the first older flight with a different tune. Advice worked out from flights on an old tune
    would be advice for settings you no longer fly.
@@ -73,7 +73,7 @@ of usable rate flight, from 2 of the 5 saved flights.
 | Flight data | How much rate flight was combined, and from how many of the last 5 flights. |
 | Response | How fast the model turns compared with what the stick asks for, for example *53% faster than asked*. |
 | Stops | How far the model bounces back after you centre the stick, as a share of the turn rate. |
-| Suggested changes | Up to three changes, each named by the page and setting and in the units that page shows, for example *PIDs > Roll > F: 65 -> 52*. |
+| Suggested changes | Up to three changes, each named by the page and setting and in the units that page shows, for example *PIDs > Roll > F: 65 -> 52* and *Rates > Roll > Rate %: 50 -> 63*. |
 | Why | The reason for each change, and a fact worth knowing when there is room. |
 
 ![Tune Advisor with nothing to change](../assets/images/ethos-suite/tune_advisor.png)
@@ -83,11 +83,11 @@ of usable rate flight, from 2 of the 5 saved flights.
 The flight controller only measures. The advice is worked out on the radio, so it can be improved without a
 firmware update.
 
-- **Turns faster or slower than asked** (more than 15% off): change F and RC Rate by the same amount in opposite
+- **Turns faster or slower than asked** (more than 15% off): change F and Rate % by the same amount in opposite
   directions. The stick still moves the surfaces as far as before, but now asks for the rate the model really
   flies. One step changes F by at most 20%, so you fly and check again rather than jump. If F would go outside
-  0-200 (the firmware's F range) or RC Rate past its maximum, neither change is suggested.
-- **Full stick asks for more roll rate than the model reaches**, with the surfaces at their limit: lower RC Rate
+  0-200 (the firmware's F range) or Rate % past 200, neither change is suggested.
+- **Full stick asks for more roll rate than the model reaches**, with the surfaces at their limit: lower Rate %
   toward what the model reaches, by at most 20% per step, or add surface throw.
 - **Stops bounce back 12% or more:**
   - If the I-term pushes the model back after the stop, raise *Flight Feel > Relax* by one.
@@ -99,7 +99,7 @@ firmware update.
     mechanics.* More P will not fix it.
 - **Turns faster at high throttle than at low** (or the reverse) by 25% or more is shown as a fact, with no change.
 - **A change would go past a setting's limit**: the page does not suggest it, or any change that goes with it
-  (F is never suggested without its RC Rate). The reasons say *The change needed goes past a setting's
+  (F is never suggested without its Rate %). The reasons say *The change needed goes past a setting's
   limit.* Look for the cause outside the tune, for example surface throw or linkages.
 
 ## Applying the changes
@@ -116,7 +116,7 @@ each step as it runs:
 1. **Reading current settings**: reads PIDs, Flight Feel and Rates from the flight controller. If a read fails,
    or a reply comes back short, it stops and nothing is changed.
 2. It checks that the flight controller still holds the tune the flights were flown with: the same PID and rate
-   profile, the same P, F, B, Relax and RC Rate on that axis, and the same throws and PID axis feel (gyro
+   profile, the same P, F, B, Relax and Rate % on that axis, and the same throws and PID axis feel (gyro
    authority and I-term stick limit) when the history recorded them. If anything differs it stops, and nothing is
    changed. That happens if you changed a setting by hand, switched profile, or already applied this advice.
    It also stops if a new value is out of range or the model has been armed.
@@ -149,7 +149,7 @@ new value. It is your record of what the advisor changed, so you can always set 
 ## Adjustment functions
 
 [Adjustments](../configurator/tabs/adjustments.md) let you change settings from a switch or knob while flying.
-Several of them change exactly what the Tune Advisor measures and writes: P, F, RC Rate and Relax per axis,
+Several of them change exactly what the Tune Advisor measures and writes: P, F, Rate % and Relax per axis,
 and the PID and rate profile. The firmware applies an adjustment straight away and saves it when you disarm.
 
 - **Adjusting during a flight mixes two tunes.** The flight controller checks the tune only when you arm. A
@@ -168,7 +168,7 @@ and the PID and rate profile. The firmware applies an adjustment straight away a
 ## Profiles
 
 The flight controller resets its measurements when it arms on a different PID or rate profile, throws or PID
-axis feel, and each saved flight records the P, F, B, Relax and RC Rate it was flown with together with the
+axis feel, and each saved flight records the P, F, B, Relax and Rate % it was flown with together with the
 throws and axis feel. Flights are combined only when those values match, so switching to a profile with a
 different tune starts the advice again. Two profiles with identical values on an axis count as the same tune
 for that axis.
@@ -185,5 +185,5 @@ CG, or after an in-flight adjustment.
   formulas, and every parameter **Save** can write.
 - [Profiles: PID Gains](../configurator/tabs/profiles.md#pid-gains) and
   [Flight Feel](../configurator/tabs/profiles.md#flight-feel) for what P, F, B and Relax do.
-- [Rates](../configurator/tabs/rates.md#rate-shape-and-expo) for RC Rate.
+- [Rates](../configurator/tabs/rates.md#rate-and-expo) for Rate %.
 - [Adjustments](../configurator/tabs/adjustments.md#mapped-vs-stepped) for *Mapped* and *Stepped*.
