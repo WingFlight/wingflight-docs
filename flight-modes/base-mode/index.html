@@ -2224,6 +2224,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#radio-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radio setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#damped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3809,6 +3820,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#radio-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radio setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#damped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3918,8 +3940,12 @@
 
 <h1 id="damped-and-rate">DAMPED and RATE<a class="headerlink" href="#damped-and-rate" title="Permanent link">&para;</a></h1>
 <p>With no MANUAL, PASSTHROUGH or leveling mode active, the aircraft flies its
-<strong>base mode</strong>. There are two: <strong>DAMPED</strong> (the default) and <strong>RATE</strong>. Both use
-the same stick throw and expo, but they do different things with the stick:</p>
+<strong>base mode</strong>. There are two: <strong>DAMPED</strong> (the default) and <strong>RATE</strong>. Both read
+the same flat stick channels and share the common stick conditioning
+(smoothing, response/accel limiting and yaw dynamic range), but they shape
+the stick differently: DAMPED uses the <strong>Throws</strong> (<code>throw</code> and <code>throw_expo</code>),
+while RATE uses the rate profile's <strong>Rates</strong> curve (<code>rc_rates</code>, <code>rc_expo</code> and
+<code>sRates</code>). They do different things with the stick:</p>
 <table>
 <thead>
 <tr>
@@ -3947,6 +3973,16 @@ the same stick throw and expo, but they do different things with the stick:</p>
 Configurator, or on the <strong>Base Mode</strong> page under <em>Flight Tuning</em> in the
 <a href="../../ethos-suite/flight-tuning/#base-mode">Ethos Lua suite</a>. No switch needs
 to be on for DAMPED, the default.</p>
+<h2 id="radio-setup">Radio setup<a class="headerlink" href="#radio-setup" title="Permanent link">&para;</a></h2>
+<p>Leave the transmitter's roll, pitch and yaw channels linear -- 100% weight,
+no dual rates, expo or custom curves -- and keep the same radio trims in both
+modes. All rates, expo, shape and throws are set in the flight controller, on
+the <a href="../../configurator/tabs/rates/">Rates</a> tab or the Ethos Lua pages. The
+RATE switch only chooses which base mode the controller flies; no radio mix
+or mode-specific rate curve is needed.</p>
+<p>Trim with the radio in MANUAL or DAMPED, then use
+<a href="../trim-capture/">Trim Capture</a> before flying RATE so the trim is applied as
+a surface offset rather than as a rotation command.</p>
 <h2 id="damped">DAMPED<a class="headerlink" href="#damped" title="Permanent link">&para;</a></h2>
 <p>In DAMPED the stick moves the control surface, the way it would on an aircraft
 without a gyro, and the gyro only damps rotation:</p>
@@ -3978,9 +4014,12 @@ and B as before, with two differences:</p>
 <ul>
 <li><strong>F is a feedforward match in percent</strong> (0-200%, default 65), not an
   absolute gain. At 100 the feedforward alone gives the throw at the
-  full-stick rate, and P and I correct the rest. The same throw is used, so
-  RATE and DAMPED keep the same stick feel. Stored F values are kept and read
-  as percent; values above 200 are clamped when the configuration loads.</li>
+  full-stick rate, and P and I correct the rest. The throw is shared with
+  DAMPED and MANUAL: it sets the surface travel RATE's feedforward matches at
+  full-stick rate. RATE's own stick shape comes from the rate profile's
+  Rates curve, while DAMPED uses throw expo; set the two expo values to suit
+  how closely the modes should feel. Stored F values are kept and read as
+  percent; values above 200 are clamped when the configuration loads.</li>
 <li><strong>B</strong> adds stick feel in RATE only. It is off in DAMPED.</li>
 </ul>
 <p>The RATE box is permanent ID 66 (flight mode bit 15). Assign <strong>RATE</strong> on the
@@ -4067,14 +4106,14 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>rate profile</td>
 <td>10-100%</td>
 <td>41 / 33 / 30</td>
-<td>Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw</td>
+<td>Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw; also RATE's full-stick feedforward reference</td>
 </tr>
 <tr>
 <td><code>throw_expo</code></td>
 <td>rate profile</td>
 <td>0-100%</td>
 <td>30 / 30 / 30</td>
-<td>Cubic expo on the stick path; 0 is linear</td>
+<td>Cubic expo on the DAMPED and MANUAL stick path; 0 is linear</td>
 </tr>
 <tr>
 <td><code>gyro_authority</code></td>
