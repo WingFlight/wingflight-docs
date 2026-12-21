@@ -16,6 +16,27 @@ radio trim is a stick input to the rate loop and keeps commanding a rotation.
 The Configurator groups **RATE** and **TRIM CAPTURE** together on the Modes tab
 and in the Setup Wizard, and the Ethos wizard lists them one after the other.
 
+## Coming from snapshot 0.0.46 or earlier
+
+Up to snapshot 0.0.46 the flight controller had its own servo trim, stepped
+by the radio's trim buttons on a spare channel, with **Trim** turned off in
+the radio's aileron, elevator and rudder mixes. Snapshot 0.0.47 (MSP API
+22.17) removed that trim. **Change your radio before you fly**, in this
+order:
+
+1. Delete the **TRIM** free mix that sent the trim buttons to the spare
+   channel.
+2. Set every trim to zero. The trim values kept moving while Trim was off in
+   the mixes, and your old servo trims were moved into the servo centers
+   when the backup was restored.
+3. Turn **Trim** back on in the **Ailerons**, **Elevator** and **Rudder**
+   mixes.
+4. On the bench, check that each trim click moves its surface the right way
+   in MANUAL or DAMPED.
+
+Until then the trim buttons do nothing. The full procedure is in
+[Upgrading to DAMPED](../getting-started/upgrading-to-damped.md).
+
 ## How to capture
 
 1. **Arm and fly in MANUAL or DAMPED.** Trim Capture only captures in those

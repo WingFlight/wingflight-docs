@@ -16,5 +16,9 @@ configured, flying aircraft.
 6. Once you have a working setup, take a [backup](backup-and-restore.md)
    before you start tuning.
 
+Coming from snapshot 0.0.46 or earlier? Read
+[Upgrading to DAMPED](upgrading-to-damped.md) before you flash: the base mode
+and the trims changed, and your radio needs changing too.
+
 If you get stuck at any point, the [WingFlight Discord](https://discord.gg/aEyyAJTXRw/)
 is the fastest place to get help.

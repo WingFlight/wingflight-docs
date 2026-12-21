@@ -34,6 +34,10 @@ is the easiest route around a firmware update:
   the default 40%. Removed Shape and servo-trim adjustments are dropped. The
   Expo shape, the profile pairing and the forced DAMPED base mode are
   approximations, so double-check every setting before flying.
+- The radio needs changing too: the trim buttons no longer reach the flight
+  controller on a spare channel, and the trims go back on the main mix. The
+  Restore step lists the radio changes and waits until you confirm them. See
+  [Upgrading to DAMPED](upgrading-to-damped.md#3-change-your-radio).
 - The Firmware Flasher shows this warning as a large red box before restoring
   and again when the update finishes. In the CLI tab, loading a backup made
   on older firmware, or one that still contains the removed `rate_default`
@@ -86,7 +90,9 @@ into the CLI followed by `save`.
     modes, throws, axis feel and F gain changed, so the model will probably
     fly wrong. Even after the Configurator's translation, check every setting
     before flying; setting the model up again with the Setup Wizard is safer.
-    See [DAMPED and RATE](../flight-modes/base-mode.md).
+    The radio's trim set-up has to change as well. See
+    [Upgrading to DAMPED](upgrading-to-damped.md) and
+    [DAMPED and RATE](../flight-modes/base-mode.md).
 
 !!! warning "Backups from before MSP API 22.16"
     Don't paste a backup made before MSP API 22.16 back unchanged either. Its

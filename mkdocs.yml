@@ -70,6 +70,7 @@ nav:
       - First Connection: getting-started/first-connection.md
       - Set Up Your Aircraft: getting-started/aircraft-setup.md
       - Backup & Restore: getting-started/backup-and-restore.md
+      - Upgrading to DAMPED (0.0.47): getting-started/upgrading-to-damped.md
       - Safety: getting-started/safety.md
   - Configurator:
       - configurator/index.md
