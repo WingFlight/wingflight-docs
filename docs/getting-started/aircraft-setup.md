@@ -52,10 +52,15 @@ through the receiver.
 | 11. Throws | Set how far each surface moves at full stick, with a throw meter or ruler on the surface. |
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
-| 14. Trim and gain | Choose how you will trim, and put the stabilizer gain on a knob. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches). |
-| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. |
+| 14. Gain | Put the stabilizer gain on a knob. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches). |
+| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. |
 | 16. Flying style | Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
+
+The Mode switches step groups **RATE** and **TRIM CAPTURE** together because
+RATE needs Trim Capture: capture the radio trim in MANUAL or DAMPED and RATE
+uses it as a surface offset instead of reading it as a rotation command. See
+[Trim Capture](../flight-modes/trim-capture.md).
 
 ## Servo bus
 
@@ -149,7 +154,7 @@ channel**. The wizard's **Detect** and **Assign** buttons watch the channels,
 so without that mix they find nothing. This is the most common reason the gain
 knob or a mode switch "doesn't work".
 
-![The radio mix guide on the Trim and gain step](../assets/images/configurator-wizard-radio-mix.png)
+![The radio mix guide on the Gain step](../assets/images/configurator-wizard-radio-mix.png)
 
 Both steps show how, with Ethos as the example. On the radio:
 
@@ -164,9 +169,6 @@ press **Assign** and flick the switch to its on position.
 
 On other radios (EdgeTX, OpenTX, Jeti and so on) do the same: one mix per
 control, with the control as its source and a spare channel as its output.
-
-The trim options on the Trim and gain step have their own radio guide on the
-step itself.
 
 ## After the wizard
 

@@ -168,9 +168,9 @@ wizard, or need a second one:
    [Curve](curves.md#mixer-curves) to the rule instead.
 
 Do this after you've already trimmed the plane for normal cruise flight
-(via [Auto Trim](../../flight-modes/auto-trim.md) or the Servos tab's
-[Trim](servos.md#trim) column) -- this rule is just for the extra pitch change flaps cause, not a
-replacement for trimming the airframe itself.
+(via [Trim Capture](../../flight-modes/trim-capture.md) or the radio's trims) --
+this rule is just for the extra pitch change flaps cause, not a replacement
+for trimming the airframe itself.
 
 Once tagged, the rule's Weight can also be mapped to a transmitter switch
 or pot on the [Adjustments](adjustments.md) tab (**Flap Compensation

@@ -335,7 +335,7 @@ servo <index> <mid> <min> <max> <rneg> <rpos> <speed> <flags>
 | `<flags>` | | 0 | Bit 0 reverse, bit 1 geometry correction |
 
 The signal sent to a servo stays within 880-2159 µs. `servo status`,
-`servo override`, `servo trim` and `servo name` use the same index.
+`servo override` and `servo name` use the same index.
 
 `servo name` lists the servos that have a name, `servo name <index> <name>`
 sets one and `servo name <index>` clears it. A name is up to 8 printable
@@ -356,9 +356,9 @@ include them.
 !!! note "Backups from before MSP API 22.16"
     The `servo` line had a ninth value, a rate per servo, between `<rpos>`
     and `<speed>`. Such a line is still accepted and its rate is ignored.
-    `bus_servo_clone_pwm` no longer exists. A `servo`, `servo trim` or
-    `mixer rule` line that names servo 9 or above meant a bus channel 8
-    lower than it does now, so don't paste those lines back as they are.
+    `bus_servo_clone_pwm` no longer exists. A `servo` or `mixer rule` line
+    that names servo 9 or above meant a bus channel 8 lower than it does
+    now, so don't paste those lines back as they are.
 
 ## Mixer rules
 

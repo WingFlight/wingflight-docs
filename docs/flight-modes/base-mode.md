@@ -57,9 +57,22 @@ and B as before, with two differences:
 
 The RATE box is permanent ID 66 (flight mode bit 15). Assign **RATE** on the
 [Modes](../configurator/tabs/auxiliary.md) tab, or choose it in the Setup
-Wizard. **TRADITIONAL** is retired: its box ID 65 and bit 14 stay reserved,
-and a leftover TRADITIONAL switch assignment is cleared when the
-configuration loads.
+Wizard. **TRADITIONAL** is retired: its box ID 65 and bit 14 stay reserved, and
+a leftover TRADITIONAL switch assignment is cleared when the configuration
+loads.
+
+### RATE + TRIM CAPTURE
+
+If you fly RATE, set up [Trim Capture](trim-capture.md) alongside it, on its
+own switch. The Configurator groups **RATE** and **TRIM CAPTURE** together on
+the Modes tab and in the Setup Wizard for this reason.
+
+RATE reads the stick as a rotation command, so a radio trim offset would keep
+commanding a turn. Trim Capture records the radio trim in MANUAL or DAMPED and
+applies it as a surface offset on the flight controller. The RATE stick input
+then sits at center with the surfaces trimmed, so radio trim is not read as a
+rotation command. The capture does not run in RATE, and the captured offset
+stays in RAM until restart.
 
 ### Rate by default
 
@@ -104,8 +117,7 @@ Changes between DAMPED and RATE fade over 150 ms, so no surface steps when the
 mode changes. Once I has faded out in DAMPED it is cleared, so engaging RATE
 or a hold starts from zero rather than a stale trim.
 
-The [Tune Advisor](../ethos-suite/tune-advisor.md) and the out-of-trim trim
-monitor only measure in RATE.
+The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 
 ## Settings
 

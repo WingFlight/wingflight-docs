@@ -76,9 +76,9 @@ into the CLI followed by `save`.
 
 !!! warning "Backups from before MSP API 22.16"
     Don't paste a backup made before MSP API 22.16 back unchanged either. Its
-    `servo`, `servo trim` and `mixer rule` lines for servo 9 and above use
-    the old numbering and would set up a different servo. Leave those lines
-    out and set those servos up again by hand; see the
+    `servo` and `mixer rule` lines for servo 9 and above use the old
+    numbering and would set up a different servo. Leave those lines out and
+    set those servos up again by hand; see the
     [CLI reference](../reference/cli-reference.md#servos).
 
 !!! tip

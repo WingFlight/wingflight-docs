@@ -9,7 +9,7 @@ helicopter-focused mode set.
 |---|---|
 | [Attitude Hold](atthold.md) | Holds commanded attitude per axis when that stick is released |
 | [Thrust Vector Attitude Hold](tv-hold.md) | Independent attitude/heading hold on the Thrust Vector loop only, decoupled from the main surfaces |
-| [Auto Trim](auto-trim.md) | Captures trim automatically from sustained stick input |
+| [Trim Capture](trim-capture.md) | Captures the radio trim in flight in MANUAL or DAMPED and keeps it in RAM until restart |
 | [Trainer Mode](trainer.md) | Rate control with pitch/bank limits, without self-leveling |
 | [DAMPED and RATE](base-mode.md) | The base mode: DAMPED (default) moves the surfaces through the throws with the gyro only damping, and RATE commands a rotation rate, blocked while the flaps are deployed |
 | [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting servo travel; MANUAL keeps your throw and expo with stabilization off |

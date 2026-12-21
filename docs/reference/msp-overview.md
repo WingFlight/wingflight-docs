@@ -14,12 +14,11 @@ MSP compatibility it can't verify.
 
 ## Version compatibility
 
-Additive changes, such as a new read-only command, don't change the API
-version: firmware that lacks a command answers it as unsupported, which is
-how the Configurator tells. `MSP_SERVO_TRIM`, which reports the live runtime
-servo trim, works this way. Appending fields to the end of a reply is
-additive too: firmware with saved servo trims appends them to
-`MSP_SERVO_TRIM`, and the Configurator tells from the reply length.
+Additive changes, such as a new read-only command or an optional field at
+the end of a reply, don't change the API version: firmware that lacks a
+command answers it as unsupported, which is how the Configurator tells, and
+a client reads an appended field only when the reply is long enough to
+carry it.
 
 Changes to an existing message's layout are different, because an old client
 would misparse the reply, or write shifted bytes into a profile. Those bump
@@ -37,9 +36,10 @@ write them; refused while armed), retires the TRADITIONAL mode in favour of
 RATE (box 66), and changes the F gain to 0–200%. See
 [DAMPED and RATE](../flight-modes/base-mode.md).
 
-Commands for features that were removed (VTX, camera control and the
-rangefinder) are gone too, so `MSP_SONAR_ALTITUDE` and the others now answer
-as unsupported instead of returning a constant.
+Commands for features that were removed (VTX, camera control, the
+rangefinder and the servo trims) are gone too, so `MSP_SONAR_ALTITUDE`,
+`MSP_SERVO_TRIM` and the others now answer as unsupported instead of
+returning a constant. Their command IDs are not reused.
 
 !!! note
     A full MSP command reference is planned as the project stabilizes --
