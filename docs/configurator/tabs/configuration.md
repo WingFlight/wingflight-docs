@@ -84,18 +84,3 @@ original value. If the horizon then reads off in the leveling modes, correct
 it with `acc_trim_pitch`, not with Mounting Trim. To confirm the fix, fly
 fast rolls with the rudder centred: yaw rate and rudder mixer output should
 stay near zero.
-
-## Base Mode
-
-The Base Mode section configures the default DAMPED base mode and the RATE
-switch. See [DAMPED and RATE](../../flight-modes/base-mode.md)
-for what the modes do and how to set up the throws and axis feel.
-
-| Setting | What it does |
-|---|---|
-| **Rate by default** | Off (default): the RATE switch selects RATE. On: RATE is the base mode and the RATE switch selects DAMPED. |
-
-This section needs firmware with MSP API 22.17. Saving base mode
-settings is refused while the model is armed. The per-profile throws and axis
-feel settings are on the [Rates](rates.md#throws) and
-[Profiles](profiles.md#axis-feel) tabs.

@@ -33,19 +33,21 @@ a surface offset rather than as a rotation command.
 
 ## Rate and Expo
 
-These values shape the stick path. **Rate** sets the maximum rate ANGLE,
-and the modes that level with it, can command on roll and pitch, so it
-still matters when RATE is not selected. **Expo** is shared by the RATE
-curve and the DAMPED/MANUAL throw path.
+These values shape the stick path. **Rate** sets the full-stick rotation
+rate in RATE and the maximum rate ANGLE, and the modes that level with it,
+can command on roll and pitch, so it still matters when RATE is not selected.
+**Expo** is shared by the RATE curve and the DAMPED/MANUAL throw path.
 
 Each axis (Roll, Pitch, Yaw) has two values:
 
-- **Rate [%]** sets your top speed: the rotation rate at full stick as a
-  percentage of 500 °/s. 100% is 500 °/s, so the full-stick rate is Rate ×
-  5 °/s (1-200%, up to 1000 °/s). It is shown directly in the **Max Vel**
-  column in °/s. Raise it for a faster, more aerobatic top end; lower it
-  for a calmer ceiling on how fast the aircraft can rotate no matter how
-  hard you throw the stick.
+- **Rate [°/s]** sets your top speed: the rotation rate at full stick in
+  degrees per second, from 5 to 1000 °/s in 5 °/s steps (default 250 roll,
+  200 pitch, 150 yaw). The firmware stores it as Rate % (1-200%,
+  100% = 500 °/s), and the Configurator, Ethos Lua page and EdgeTX Lua page
+  all show and edit the full-stick °/s. Raise it for a faster, more
+  aerobatic top end; lower it for a calmer ceiling on how fast the aircraft
+  can rotate no matter how hard you throw the stick. An **Active** badge
+  appears on the Rate row while RATE mode is active.
 - **Expo [%]** softens the response right around center, for finer small
   corrections, without touching your top speed. At 0% Expo, the response
   is a dead straight line from center to max. Raising Expo bends more of

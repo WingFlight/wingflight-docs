@@ -22,11 +22,22 @@ is the easiest route around a firmware update:
 - If the board isn't currently running WingFlight, the backup is still
   captured and saveable, but it isn't offered for automatic restore --
   another firmware's settings aren't guaranteed to carry over.
-- A backup made before MSP API 22.17 (the DAMPED base mode) is not restored
-  automatically: the base mode, flight modes, throws and feedforward gain
-  all changed, so the wizard skips it and recommends a fresh setup. In the
-  CLI tab, loading such a backup shows a re-setup warning and asks before
-  replaying it. Only replay one if you know which lines are still valid.
+- A backup made before MSP API 22.17 (the DAMPED base mode) is translated
+  when restored. Base mode is forced to the new default **DAMPED**
+  (`rate_default` is removed from the settings, and a `rate_default` line in
+  any backup is stripped); RATE is selected only by the RATE switch. An old
+  TRADITIONAL switch assignment (box 65) is dropped. Shape and Expo are
+  folded into the shared cubic Expo, throws are set from the old full-stick
+  travel, old F gains are converted to the 0-200% feedforward match, and
+  saved servo trims are folded into the servo centers. If the backup had a
+  TRADITIONAL switch, gyro authority is set to 100%; otherwise it stays at
+  the default 40%. Removed Shape and servo-trim adjustments are dropped. The
+  Expo shape, the profile pairing and the forced DAMPED base mode are
+  approximations, so double-check every setting before flying.
+- The Firmware Flasher shows this warning as a large red box before restoring
+  and again when the update finishes. In the CLI tab, loading a backup made
+  on older firmware, or one that still contains the removed `rate_default`
+  setting, shows the same warning before it is replayed.
 - If you replay a backup made before the 24-servo firmware (MSP API 22.16)
   by hand, it restores servos 1-8 with their settings, apart from the
   per-servo Rate, which no longer exists. Its lines for servo 9 and above are
@@ -68,11 +79,14 @@ Save the output to a text file. To restore, paste the same commands back
 into the CLI followed by `save`.
 
 !!! warning "Backups from before MSP API 22.17"
-    Don't paste a backup made before MSP API 22.17 back unchanged. The base
-    mode, flight modes, throws, axis feel and F gain changed, so the model
-    will probably fly wrong. Setting it up again with the Setup Wizard, or
-    copying individual settings over by hand, is safer. See
-    [DAMPED and RATE](../flight-modes/base-mode.md).
+    The Configurator translates a backup made before MSP API 22.17 when you
+    restore it from the Firmware Flasher or load it on the CLI tab. Pasting
+    one straight into the CLI by hand does not translate it: base mode is
+    forced to DAMPED, the retired TRADITIONAL switch is dropped, and flight
+    modes, throws, axis feel and F gain changed, so the model will probably
+    fly wrong. Even after the Configurator's translation, check every setting
+    before flying; setting the model up again with the Setup Wizard is safer.
+    See [DAMPED and RATE](../flight-modes/base-mode.md).
 
 !!! warning "Backups from before MSP API 22.16"
     Don't paste a backup made before MSP API 22.16 back unchanged either. Its

@@ -196,8 +196,8 @@ GPS only.
 
 ### DAMPED/RATE base mode (MSP API 22.17)
 
-The DAMPED base mode adds per-rate-profile throws, per-PID-profile axis
-settings and the global base mode setup. See
+The DAMPED base mode adds per-rate-profile throws and per-PID-profile axis
+settings; RATE is selected by the RATE switch. See
 [DAMPED and RATE](../flight-modes/base-mode.md).
 
 These are per rate profile (set them after selecting the rate profile; each is
@@ -216,11 +216,9 @@ These are per PID profile (arrays of roll, pitch and yaw values):
 | `gyro_authority` | 5-100 | 40,40,40 | Cap on the P and D terms in DAMPED, percent of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | 0-100 | 0,0,0 | Stick deflection in RATE beyond which I stops building, fading out from half the limit; 0 is off |
 
-These are global:
-
-| Setting | Range | Default | Description |
-|---|---|---|---|
-| `rate_default` | OFF / ON | OFF | When ON, RATE is the base mode and the RATE switch selects DAMPED |
+`rate_default` was removed: RATE is selected only by the RATE switch (box
+66), and a `rate_default` line in an older backup is stripped when the
+Configurator restores it.
 
 The F gains (`roll_f_gain`, `pitch_f_gain`, `yaw_f_gain`) are now 0-200 and
 read as the feed-forward match in percent; saved values above 200 are clamped
