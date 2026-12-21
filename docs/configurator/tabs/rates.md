@@ -1,8 +1,9 @@
 # Rates
 
-The Rates tab configures stick response: how far/fast the aircraft responds
-to full stick deflection, and how much expo is applied near center for
-smoother fine control.
+The Rates tab configures the controller-side stick response: the RATE-mode
+rate, expo and shape, and the DAMPED and MANUAL throws. All rates, expo and
+throws are set here on the flight controller, not in the radio's channel
+mixer.
 
 ![Rates tab](../../assets/images/configurator-rates.png)
 
@@ -15,7 +16,27 @@ between from the profile tabs at the top of the page, and copied from one
 to another -- the live curve chart and 3D preview update immediately so you
 can compare a change before committing to it.
 
+## Set rates and expo in Wingflight, not on the radio
+
+Leave the transmitter's roll, pitch and yaw channels linear: 100% weight,
+no dual rates, no expo and no custom curves. The radio is for channel
+endpoints, reversing and trims; Wingflight applies the stick shaping.
+
+This works the same whether you fly DAMPED, RATE, or switch between them.
+The radio always sends the same flat stick channels, and the RATE switch
+only changes how the flight controller interprets them. Shaping the stick
+in the radio would stack a second curve on top of the controller's and make
+the numbers here (and in the Ethos Lua pages) inaccurate.
+
+For RATE, trim with the radio and use
+[Trim Capture](../../flight-modes/trim-capture.md) so the trim is applied as
+a surface offset rather than as a rotation command.
+
 ## Rate, Shape, and Expo
+
+These values shape the RATE stick path. **Rate** also sets the maximum rate
+ANGLE, and the modes that level with it, can command on roll and pitch, so
+it still matters when RATE is not selected.
 
 Each axis (Roll, Pitch, Yaw) has three values, and it's worth knowing
 exactly what each one changes, because two of them interact in a way
@@ -59,13 +80,16 @@ base mode uses them.
 | Column | Range | Default | What it does |
 |---|---|---|---|
 | **Throw [%]** | 10-100 | 41 roll, 33 pitch, 30 yaw | Full-stick surface travel, as a percentage of the PASSTHROUGH throw |
-| **Expo [%]** | 0-100 | 30 | Cubic expo on the stick path; 0 is linear and higher values soften the centre |
+| **Expo [%]** | 0-100 | 30 | Cubic expo on the DAMPED and MANUAL stick path; 0 is linear and higher values soften the centre |
 
 The throws belong to the active rate profile, like the rates and expo above.
 In DAMPED and MANUAL the stick moves the surface through the throw and the
 PID gains do not change that travel; in RATE the same throw sets the
-feedforward match. Set each servo's full travel in PASSTHROUGH first, then
-choose the axis throws here.
+feedforward match, so at **F = 100** the feedforward alone gives the throw at
+full-stick rate. The DAMPED/MANUAL expo and the RATE expo are separate
+settings: set them to suit each mode, or match them if you want the two modes
+to feel closer around centre. Set each servo's full travel in PASSTHROUGH
+first, then choose the axis throws here.
 
 This table needs firmware with MSP API 22.17. The firmware clamps values to
 the ranges above, applies changes straight away, and refuses a save while the
@@ -80,12 +104,12 @@ expert mode is on:
   setpoint -- larger values add more smoothing (and more perceived lag), 0
   disables it. Useful for a twitchy transmitter/stick or a deliberately
   softer, more scale-like feel.
-- **Setpoint Boost Gain/Cutoff** sharpens the raw stick input for a
-  snappier feel, boosting it based on how fast the stick itself is moving.
-  This is a different mechanism from the **B** (Boost) column in
-  [PID Gains](profiles.md#pid-gains) -- this one reshapes the stick signal
-  itself, per rate profile, before it ever reaches the PID loop, rather
-  than boosting Feedforward inside the PID loop.
+- **Setpoint Boost Gain/Cutoff** sharpens the RATE stick path for a snappier
+  feel, boosting it based on how fast the stick itself is moving. It does not
+  affect DAMPED or MANUAL. This is a different mechanism from the **B**
+  (Boost) column in [PID Gains](profiles.md#pid-gains) -- this one reshapes
+  the stick signal itself, per rate profile, before it ever reaches the PID
+  loop, rather than boosting Feedforward inside the PID loop.
 - **Dynamic Ceiling Gain** (Yaw) reduces how much stick travel is needed to
   reach max yaw rate while the stick is moving rapidly toward full
   deflection -- useful for making a fast full-stick yaw flick reliably hit

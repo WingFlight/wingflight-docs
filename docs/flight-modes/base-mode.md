@@ -1,8 +1,12 @@
 # DAMPED and RATE
 
 With no MANUAL, PASSTHROUGH or leveling mode active, the aircraft flies its
-**base mode**. There are two: **DAMPED** (the default) and **RATE**. Both use
-the same stick throw and expo, but they do different things with the stick:
+**base mode**. There are two: **DAMPED** (the default) and **RATE**. Both read
+the same flat stick channels and share the common stick conditioning
+(smoothing, response/accel limiting and yaw dynamic range), but they shape
+the stick differently: DAMPED uses the **Throws** (`throw` and `throw_expo`),
+while RATE uses the rate profile's **Rates** curve (`rc_rates`, `rc_expo` and
+`sRates`). They do different things with the stick:
 
 | Base mode | Stick to surface | Gyro |
 |---|---|---|
@@ -15,6 +19,19 @@ The base mode is selected by the **RATE** switch (box 66) unless
 Configurator, or on the **Base Mode** page under *Flight Tuning* in the
 [Ethos Lua suite](../ethos-suite/flight-tuning.md#base-mode). No switch needs
 to be on for DAMPED, the default.
+
+## Radio setup
+
+Leave the transmitter's roll, pitch and yaw channels linear -- 100% weight,
+no dual rates, expo or custom curves -- and keep the same radio trims in both
+modes. All rates, expo, shape and throws are set in the flight controller, on
+the [Rates](../configurator/tabs/rates.md) tab or the Ethos Lua pages. The
+RATE switch only chooses which base mode the controller flies; no radio mix
+or mode-specific rate curve is needed.
+
+Trim with the radio in MANUAL or DAMPED, then use
+[Trim Capture](trim-capture.md) before flying RATE so the trim is applied as
+a surface offset rather than as a rotation command.
 
 ## DAMPED
 
@@ -50,9 +67,12 @@ and B as before, with two differences:
 
 - **F is a feedforward match in percent** (0-200%, default 65), not an
   absolute gain. At 100 the feedforward alone gives the throw at the
-  full-stick rate, and P and I correct the rest. The same throw is used, so
-  RATE and DAMPED keep the same stick feel. Stored F values are kept and read
-  as percent; values above 200 are clamped when the configuration loads.
+  full-stick rate, and P and I correct the rest. The throw is shared with
+  DAMPED and MANUAL: it sets the surface travel RATE's feedforward matches at
+  full-stick rate. RATE's own stick shape comes from the rate profile's
+  Rates curve, while DAMPED uses throw expo; set the two expo values to suit
+  how closely the modes should feel. Stored F values are kept and read as
+  percent; values above 200 are clamped when the configuration loads.
 - **B** adds stick feel in RATE only. It is off in DAMPED.
 
 The RATE box is permanent ID 66 (flight mode bit 15). Assign **RATE** on the
@@ -123,8 +143,8 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 
 | Setting | Scope | Range | Default | What it does |
 |---|---|---|---|---|
-| `throw` | rate profile | 10-100% | 41 / 33 / 30 | Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw |
-| `throw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Cubic expo on the stick path; 0 is linear |
+| `throw` | rate profile | 10-100% | 41 / 33 / 30 | Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw; also RATE's full-stick feedforward reference |
+| `throw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Cubic expo on the DAMPED and MANUAL stick path; 0 is linear |
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
 | `rate_default` | global | Off / On | Off | When On, RATE is the base mode and the RATE switch selects DAMPED |
