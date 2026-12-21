@@ -27,19 +27,19 @@ See [Profiles: PID Gains](../configurator/tabs/profiles.md#pid-gains).
 
 ## Rates
 
-RC Rate, Rate and RC Expo for each axis, for the active rate profile (the
-title shows its number).
+Rate % and Expo for each axis, for the active rate profile (the title shows
+its number).
 
 ![Rates page](../assets/images/ethos-suite/rates.png)
 
-See [Rates](../configurator/tabs/rates.md#rate-shape-and-expo).
+See [Rates](../configurator/tabs/rates.md#rate-and-expo).
 
 ## Throws
 
-Throw and expo for roll, pitch and yaw, for the active rate profile (the
-title shows its number). They set the stick travel in [DAMPED and
-RATE](../flight-modes/base-mode.md) and MANUAL. Needs firmware with MSP API
-22.17.
+Throw for roll, pitch and yaw, for the active rate profile (the title shows
+its number). It sets the stick travel in [DAMPED and
+RATE](../flight-modes/base-mode.md) and MANUAL, shaped by the shared axis
+expo on the Rates page. Needs firmware with MSP API 22.17.
 
 See [Rates: Throws](../configurator/tabs/rates.md#throws).
 

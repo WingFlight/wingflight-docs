@@ -63,9 +63,9 @@ is left. This is why the 0% minimum is safe: in DAMPED and MANUAL the stick
 reaches the surface through the **throw**, not through F.
 
 In **DAMPED** (the default base mode) and **MANUAL**, the stick moves the
-surface through the per-axis throw and expo on the
-[Rates](rates.md#throws) tab. P, D, F, the master gain, gain curves and the
-rates do not change that travel. DAMPED adds the gyro's damping (P on the
+surface through the per-axis throw and the shared axis expo on the
+[Rates](rates.md) tab. P, D, F, the master gain, gain curves and the rates do
+not change that travel. DAMPED adds the gyro's damping (P on the
 gyro plus D, capped by [gyro authority](#axis-feel)) and has no I; MANUAL is
 the same stick path with no gyro at all. See
 [DAMPED and RATE](../../flight-modes/base-mode.md) and

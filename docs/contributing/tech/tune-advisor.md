@@ -146,10 +146,9 @@ saved and is lost at power-off. It is reset when:
 - the model arms on a **different tune**. At each arm, and after a tune change
   in flight, the firmware hashes the PID profile's gains (P, I, D, F, B, O),
   Master Gain, I-term Relax, PID mode, gyro cutoff and axis feel
-  (`gyro_authority`, `iterm_stick_limit`), and the rate profile's RC rates,
-  expo and super rates and throws and expo (`throw`, `throw_expo`), along with
-  the active profile numbers. If the hash differs from the previous arm, the
-  statistics start again.
+  (`gyro_authority`, `iterm_stick_limit`), and the rate profile's Rate %,
+  expo and throws (`throw`), along with the active profile numbers. If the
+  hash differs from the previous arm, the statistics start again.
 
 The tune is only checked at arming. A setting changed in flight (for example
 by an adjustment function) is not noticed until the next arm.
@@ -175,7 +174,7 @@ counts saturate at 65535; all values little-endian.
 | 2 | U16 | Seconds of valid flight |
 | 4 | U32 | P, F and B gains (current PID profile), 10 bits each: P in bits 0–9, F in 10–19, B in 20–29 |
 | 8 | U8 | I-term Relax score for this axis (1–10) |
-| 9 | U8 | RC rate for this axis (raw; the Rates page shows raw × 5 deg/s) |
+| 9 | U8 | Rate % for this axis (raw; 100 % = 500 deg/s at full stick) |
 | 10 | U16 | `ffCount` |
 | 12 | U8 | `ffGain` × 64 (0–3.98) |
 | 13 | S8 | `ffCorr` × 100 |
@@ -259,9 +258,9 @@ controller's ID (the same one that names the flight log folders):
 
 For each axis separately, the page starts from the newest flight and goes
 back up to 5 flights, stopping at the first flight whose **tune** on that axis
-differs from the newest one. The tune is: P, F, B, Relax and RC rate for that
-axis, plus the base mode config's `throwConfig` (throw and expo) and
-`axisConfig` (gyro authority and I-term stick limit). A history row with
+differs from the newest one. The tune is: P, F, B, Relax and Rate % for that
+axis, plus the base mode config's `throwConfig` (throws) and `axisConfig`
+(gyro authority and I-term stick limit). A history row with
 `-1` in either config key never combines with another flight; `0` is firmware
 without the base mode config.
 
@@ -287,7 +286,7 @@ reasons are shown; a change and its reason are added together or not at all.
 
 A change is never clamped into the setting's range. If a new value would fall
 outside what the flight controller accepts, that change is not suggested, nor
-any change tied to it (F and RC Rate go together or not at all), and the
+any change tied to it (F and Rate % go together or not at all), and the
 reasons say "The change needed goes past a setting's limit" once.
 
 ### Thresholds
@@ -296,12 +295,12 @@ reasons say "The change needed goes past a setting's limit" once.
 | --- | --- | --- |
 | Response data needed | `ffCount` ≥ 1000 (10 s) | Judging the response at all |
 | Consistent enough | `ffCorr` ≥ 0.85 | Judging the response at all |
-| Too fast / too slow | `ffGain` > 1.15 / < 0.85 | F and RC Rate change |
+| Too fast / too slow | `ffGain` > 1.15 / < 0.85 | F and Rate % change |
 | F step limit | ±20% per step | F change |
-| Full stick data needed | `fullCount` ≥ 100 | Full-stick RC Rate change |
-| Surfaces at their limit | `fullSatCount` ≥ 50% of `fullCount` | Full-stick RC Rate change |
-| Rate not reached | `fullMaxRate` < 80% of the rate asked | Full-stick RC Rate change |
-| Full-stick step limit | −20% per step | Full-stick RC Rate change |
+| Full stick data needed | `fullCount` ≥ 100 | Full-stick Rate % change |
+| Surfaces at their limit | `fullSatCount` ≥ 50% of `fullCount` | Full-stick Rate % change |
+| Rate not reached | `fullMaxRate` < 80% of the rate asked | Full-stick Rate % change |
+| Full-stick step limit | −20% per step | Full-stick Rate % change |
 | Stops needed | `releases` ≥ 10 | Judging stops at all |
 | Bounce too big | `meanRebound` ≥ 0.12 | Stop changes |
 | I-term pushing back | `meanIterm` ≥ 0.03 | Relax change |
@@ -315,20 +314,20 @@ Checked in this order:
 1. `ffCount` < 1000: **Needs more flying** (shown as a percentage of 1000).
    The page asks for rolls, pitch inputs or rudder inputs. No change.
 2. `ffCorr` < 0.85: **Too uneven to judge**. No change. Common on rudder.
-3. `ffGain` above 1.15 or below 0.85: change **F and RC Rate together**:
+3. `ffGain` above 1.15 or below 0.85: change **F and Rate % together**:
     - new F = round(F × clamp(1 / `ffGain`, 0.8, 1.2))
-    - new RC Rate = round(RC Rate × old F / new F)
+    - new Rate % = round(Rate % × old F / new F)
 
-    If new F is outside 0–200 (the firmware's F range) or new RC Rate outside
+    If new F is outside 0–200 (the firmware's F range) or new Rate % outside
     1–200, neither is suggested.
 
-    F × RC Rate is kept the same, so the stick feel stays the same; the
+    F × Rate % is kept the same, so the stick feel stays the same; the
     setpoint now matches what the model does. This applies to yaw too.
 4. Otherwise the response matches. Then, on **roll only**, if the full-stick
-   conditions above all hold, RC Rate is lowered toward what the model
-   reaches, at most 20% per step: new RC Rate = round(RC Rate ×
+   conditions above all hold, Rate % is lowered toward what the model
+   reaches, at most 20% per step: new Rate % = round(Rate % ×
    max(`fullMaxRate` / rate asked, 0.8)), given only if it is within 1–200.
-   The rate asked is RC Rate × 5 deg/s. Pitch is left out because 3D flying parks at full
+   The rate asked is Rate % × 5 deg/s. Pitch is left out because 3D flying parks at full
    elevator on purpose.
 
 ### Stops
@@ -352,7 +351,7 @@ Checked in this order:
       past a setting's limit". The page also mentions B as an alternative but
       never changes B.
 
-F with RC Rate is two changes, so a Relax change can still be added next to
+F with Rate % is two changes, so a Relax change can still be added next to
 them.
 
 ### Throttle fact
@@ -373,12 +372,12 @@ only parameters it can ever change:
 | PIDs > *axis* > P | `roll_p_gain`, `pitch_p_gain`, `yaw_p_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_p` | 0–1000 |
 | PIDs > *axis* > F | `roll_f_gain`, `pitch_f_gain`, `yaw_f_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_f` | 0–200 |
 | Flight Feel > *axis* > Relax | `iterm_relax` (one value per axis) | `MSP_SET_PID_PROFILE` (95), I-term Relax for the axis | 1–10 |
-| Rates > *axis* > RC Rate | `roll_rc_rate`, `pitch_rc_rate`, `yaw_rc_rate` | `MSP_SET_RC_TUNING` (204), `rcRates_<1-3>` | 1–200 |
+| Rates > *axis* > Rate % | `roll_rc_rate`, `pitch_rc_rate`, `yaw_rc_rate` | `MSP_SET_RC_TUNING` (204), `rcRates_<1-3>` | 1–200 |
 
 All of them belong to the **active** PID or rate profile. Save never changes
-I, D, B, Master Gain, expo, super rate, filters or any other setting, and
-never touches another axis or profile. It also reads the base mode config to
-check the flight's throws and PID axis settings, but never writes it.
+I, D, B, Master Gain, expo, filters or any other setting, and never touches
+another axis or profile. It also reads the base mode config to check the
+flight's throws and PID axis settings, but never writes it.
 
 ### The write sequence
 
@@ -389,11 +388,11 @@ check the flight's throws and PID axis settings, but never writes it.
 3. **Check**, and stop with nothing changed if any of these fail:
     - the model is disarmed;
     - the active PID and rate profile are the same as when Save was pressed;
-    - P, F, B, Relax and RC Rate on that axis are exactly the values of the
+    - P, F, B, Relax and Rate % on that axis are exactly the values of the
       newest flight the advice came from (so a hand edit, a profile switch or
       advice already applied stops it);
-    - when the newest flight recorded them, its throws/expo and PID axis
-      settings still match the base mode config, which is read for this check;
+    - when the newest flight recorded them, its throws and PID axis settings
+      still match the base mode config, which is read for this check;
     - every value about to change still holds its expected old value, and
       every new value is in range.
 4. **Write** only the messages that contain a change, in the order PID tuning,

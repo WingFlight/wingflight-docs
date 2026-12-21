@@ -591,8 +591,9 @@ H acc_1G:4096
 H vbatscale:110
 ```
 
-WingFlight's own headers include `throw` and `throw_expo` (per rate
-profile), `base_mode`, `iterm_stick_limit` and `gyro_authority`; the firmware
+WingFlight's own headers include `throw` (per rate profile), `base_mode`,
+`iterm_stick_limit` and `gyro_authority`; the shared axis expo is in
+`rc_expo`. The separate `throw_expo` header is no longer written. The firmware
 source ([blackbox.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c))
 is the reference for the full set.
 
