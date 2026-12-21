@@ -591,10 +591,11 @@ H acc_1G:4096
 H vbatscale:110
 ```
 
-WingFlight's own headers include `throw` (per rate profile), `base_mode`,
+WingFlight's own headers include `throw` (per rate profile),
 `iterm_stick_limit` and `gyro_authority`; the shared axis expo is in
-`rc_expo`. The separate `throw_expo` header is no longer written. The firmware
-source ([blackbox.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c))
+`rc_expo`. The separate `throw_expo` header is no longer written. Older logs
+may also have the retired `base_mode` header, which held `rate_default`. The
+firmware source ([blackbox.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c))
 is the reference for the full set.
 
 ### Log payload

@@ -13,12 +13,15 @@ the **Throws** (`throw`), while RATE uses the rate profile's **Rates** curve
 | **DAMPED** | Moves the surface through the throw | Only damps rotation: P on the gyro plus D, capped by gyro authority |
 | **RATE** | Commands a rotation rate | The rate PID closes the loop on the commanded rate, with P, I, D, F and B |
 
-The base mode is selected by the **RATE** switch (box 66) unless
-**Rate by default** is on. The switch and the base mode settings are on the
-[Configuration](../configurator/tabs/configuration.md#base-mode) tab of the
-Configurator, or on the **Base Mode** page under *Flight Tuning* in the
-[Ethos Lua suite](../ethos-suite/flight-tuning.md#base-mode). No switch needs
-to be on for DAMPED, the default.
+The base mode is selected by the **RATE** switch (box 66). With no RATE
+switch assigned, or the switch off, the aircraft flies **DAMPED**, the
+default. Assign **RATE** on the [Modes](../configurator/tabs/auxiliary.md)
+tab of the Configurator, or on the **Modes** page under *Flight Tuning* in
+the [Ethos Lua suite](../ethos-suite/flight-tuning.md#flight-modes). The
+throws, rate and expo are on the [Rates](../configurator/tabs/rates.md) tab,
+or the **Rates** page in the Ethos Lua suite; gyro authority and I-term stick
+limit are on the [Profiles](../configurator/tabs/profiles.md#axis-feel) tab,
+or the **Base Mode** page in the Ethos Lua suite.
 
 ## Radio setup
 
@@ -41,10 +44,10 @@ without a gyro, and the gyro only damps rotation:
 - Full stick moves the surface by the axis **throw**, a percentage of its
   PASSTHROUGH travel, shaped by the shared axis **Expo**. The defaults are
   41% roll, 33% pitch and 30% yaw, with 30% expo. Set the throws on the
-  [Rates](../configurator/tabs/rates.md#throws) tab, the **Throws** page in
+  [Rates](../configurator/tabs/rates.md#throws) tab, the **Rates** page in
   the Ethos Lua suite, or with the CLI `throw` setting; set the expo on the
-  Rate and Expo table or with the CLI `roll_expo`, `pitch_expo` and
-  `yaw_expo` settings.
+  Rates table or with the CLI `roll_expo`, `pitch_expo` and `yaw_expo`
+  settings.
 - The gyro correction is P on the gyro rate plus D, capped by the axis's
   **gyro authority** (5-100% of full surface travel, default 40%). It evens
   out gusts and stops rotation without taking the stick's travel.
@@ -118,18 +121,6 @@ aircraft pitches and needs stick correction in RATE. Tune
 [flap-to-elevator compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation)
 so the airframe does not pitch when the flaps go down, or fly flaps in DAMPED.
 
-### Rate by default
-
-**Rate by default** swaps the switch's meaning:
-
-| Rate by default | RATE switch off | RATE switch on |
-|---|---|---|
-| Off (default) | DAMPED | RATE |
-| On | RATE | DAMPED |
-
-Use it if you want the old rate-mode default with DAMPED available on a
-switch.
-
 ### Leveling and hold modes
 
 [ANGLE](../configurator/tabs/auxiliary.md) and the modes that level with it (failsafe, GPS
@@ -152,12 +143,13 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `roll_expo` / `pitch_expo` / `yaw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Shared cubic expo on the RATE curve and the DAMPED/MANUAL throw path; 0 is linear |
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
-| `rate_default` | global | Off / On | Off | When On, RATE is the base mode and the RATE switch selects DAMPED |
 
 These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
-gyro authority and I-term stick limit are on the
-[Profiles](../configurator/tabs/profiles.md#axis-feel) tab; the global base
-mode settings are on [Configuration](../configurator/tabs/configuration.md#base-mode).
-Saving them is refused while the model is armed. Earlier snapshots had a
-separate `throw_expo` setting; it is removed and the throws use the shared
-axis expo above.
+throws and shared expo are per rate profile and are on the
+[Rates](../configurator/tabs/rates.md) tab; the gyro authority and I-term
+stick limit are per PID profile and are on the
+[Profiles](../configurator/tabs/profiles.md#axis-feel) tab. Saving them is
+refused while the model is armed. `rate_default` was removed: RATE is
+selected only by the RATE switch. Earlier snapshots also had a separate
+`throw_expo` setting; it is removed and the throws use the shared axis expo
+above.

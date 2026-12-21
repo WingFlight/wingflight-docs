@@ -27,21 +27,15 @@ See [Profiles: PID Gains](../configurator/tabs/profiles.md#pid-gains).
 
 ## Rates
 
-Rate % and Expo for each axis, for the active rate profile (the title shows
-its number).
+Throw, Rate and Expo for each axis, for the active rate profile (the title
+shows its number). Rate is shown in full-stick °/s (5-1000 in 5 °/s steps)
+and stored as Rate %; Expo is shared by the throw and the rate. The Throw row
+is hidden when the firmware does not support the base mode config.
 
 ![Rates page](../assets/images/ethos-suite/rates.png)
 
-See [Rates](../configurator/tabs/rates.md#rate-and-expo).
-
-## Throws
-
-Throw for roll, pitch and yaw, for the active rate profile (the title shows
-its number). It sets the stick travel in [DAMPED and
-RATE](../flight-modes/base-mode.md) and MANUAL, shaped by the shared axis
-expo on the Rates page. Needs firmware with MSP API 22.17.
-
-See [Rates: Throws](../configurator/tabs/rates.md#throws).
+See [Rates](../configurator/tabs/rates.md#rate-and-expo) and
+[Rates: Throws](../configurator/tabs/rates.md#throws).
 
 ## Flight Feel
 
@@ -53,12 +47,10 @@ See [Profiles: Flight Feel](../configurator/tabs/profiles.md#flight-feel).
 
 ## Base Mode
 
-Rate default and the per-axis gyro authority and I-term stick limit for the
-active PID profile (the title shows its number). Needs firmware with MSP API
-22.17.
+The per-axis gyro authority and I-term stick limit for the active PID
+profile (the title shows its number). Needs firmware with MSP API 22.17.
 
-See [Configuration: Base Mode](../configurator/tabs/configuration.md#base-mode),
-[Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
+See [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
 [DAMPED and RATE](../flight-modes/base-mode.md).
 
 ## Tune Advisor

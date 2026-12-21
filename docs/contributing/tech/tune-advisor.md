@@ -42,8 +42,7 @@ plus the throttle (0 to 1).
 A sample is **valid** only if, in every PID loop of its block:
 
 - the model is armed, airborne and flying in the **RATE** base mode
-  (`RATE_MODE`: the RATE switch is on, or `rate_default` is on and the RATE
-  switch is off), and
+  (`RATE_MODE`: the RATE switch is on), and
 - none of ANGLE, ATT HOLD, TRAINER, GPS rescue, LOITER, RTH, failsafe,
   PASSTHROUGH or MANUAL is active.
 
@@ -174,7 +173,7 @@ counts saturate at 65535; all values little-endian.
 | 2 | U16 | Seconds of valid flight |
 | 4 | U32 | P, F and B gains (current PID profile), 10 bits each: P in bits 0–9, F in 10–19, B in 20–29 |
 | 8 | U8 | I-term Relax score for this axis (1–10) |
-| 9 | U8 | Rate % for this axis (raw; 100 % = 500 deg/s at full stick) |
+| 9 | U8 | Rate % for this axis (raw; 100 % = 500 deg/s at full stick; the radio shows it in °/s, Rate % × 5) |
 | 10 | U16 | `ffCount` |
 | 12 | U8 | `ffGain` × 64 (0–3.98) |
 | 13 | S8 | `ffCorr` × 100 |
@@ -289,6 +288,11 @@ outside what the flight controller accepts, that change is not suggested, nor
 any change tied to it (F and Rate % go together or not at all), and the
 reasons say "The change needed goes past a setting's limit" once.
 
+The advice rules work in raw Rate % (1–200), as stored by the firmware. The
+action line shown on the radio displays the Rate change in full-stick °/s
+(Rate % × 5), matching the Rates page; the calculations, range checks and
+`changes.csv` values stay in raw Rate %.
+
 ### Thresholds
 
 | Name | Value | Used for |
@@ -372,7 +376,7 @@ only parameters it can ever change:
 | PIDs > *axis* > P | `roll_p_gain`, `pitch_p_gain`, `yaw_p_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_p` | 0–1000 |
 | PIDs > *axis* > F | `roll_f_gain`, `pitch_f_gain`, `yaw_f_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_f` | 0–200 |
 | Flight Feel > *axis* > Relax | `iterm_relax` (one value per axis) | `MSP_SET_PID_PROFILE` (95), I-term Relax for the axis | 1–10 |
-| Rates > *axis* > Rate % | `roll_rc_rate`, `pitch_rc_rate`, `yaw_rc_rate` | `MSP_SET_RC_TUNING` (204), `rcRates_<1-3>` | 1–200 |
+| Rates > *axis* > Rate °/s | `roll_rc_rate`, `pitch_rc_rate`, `yaw_rc_rate` | `MSP_SET_RC_TUNING` (204), `rcRates_<1-3>` | 1–200 % (5–1000 °/s) |
 
 All of them belong to the **active** PID or rate profile. Save never changes
 I, D, B, Master Gain, expo, filters or any other setting, and never touches
