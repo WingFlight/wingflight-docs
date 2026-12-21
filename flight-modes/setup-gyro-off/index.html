@@ -3869,7 +3869,7 @@ one of them is the right place to set up your surface throws.</p>
 </tr>
 <tr>
 <td><strong>MANUAL</strong></td>
-<td>Your throw and expo, no gyro</td>
+<td>Your throw and shared expo, no gyro</td>
 <td>The axis throw, as a percentage of full travel</td>
 </tr>
 </tbody>
@@ -3905,7 +3905,8 @@ tightened one of those limits, it only applies in the stabilized modes. Servo
 <strong>Min</strong> / <strong>Max</strong> still apply in every mode.</p>
 <h2 id="manual-stabilization-off-same-stick-path">MANUAL: stabilization off, same stick path<a class="headerlink" href="#manual-stabilization-off-same-stick-path" title="Permanent link">&para;</a></h2>
 <p>MANUAL uses the same stick path as DAMPED with the gyro correction removed:
-full stick moves the surface by the axis <strong>throw</strong>, shaped by <strong>throw expo</strong>.</p>
+full stick moves the surface by the axis <strong>throw</strong>, shaped by the shared
+axis <strong>Expo</strong>.</p>
 <ul>
 <li>The throw is a percentage of the PASSTHROUGH travel. The defaults are 41%
   roll, 33% pitch and 30% yaw, with 30% expo.</li>
@@ -3913,9 +3914,10 @@ full stick moves the surface by the axis <strong>throw</strong>, shaped by <stro
   adjustment.</li>
 <li>Throttle and GPS speed attenuation do not reduce it.</li>
 <li>Set the throws on the <a href="../../configurator/tabs/rates/#throws">Rates tab</a> or
-  the Ethos <strong>Throws</strong> page. Because throw is its own setting, set each
-  servo's travel in PASSTHROUGH first, then choose how much of it each axis
-  should use in DAMPED and MANUAL.</li>
+  the Ethos <strong>Throws</strong> page, and the expo on the rate and expo table or the
+  Ethos <strong>Rates</strong> page. Because throw is its own setting, set each servo's
+  travel in PASSTHROUGH first, then choose how much of it each axis should
+  use in DAMPED and MANUAL.</li>
 </ul>
 <h3 id="manual-and-damped-on-the-bench">MANUAL and DAMPED on the bench<a class="headerlink" href="#manual-and-damped-on-the-bench" title="Permanent link">&para;</a></h3>
 <p>DAMPED and MANUAL use the same stick path. DAMPED adds the gyro's damping,

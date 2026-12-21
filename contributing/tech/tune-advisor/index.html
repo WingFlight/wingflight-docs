@@ -4425,10 +4425,9 @@ saved and is lost at power-off. It is reset when:</p>
 <li>the model arms on a <strong>different tune</strong>. At each arm, and after a tune change
   in flight, the firmware hashes the PID profile's gains (P, I, D, F, B, O),
   Master Gain, I-term Relax, PID mode, gyro cutoff and axis feel
-  (<code>gyro_authority</code>, <code>iterm_stick_limit</code>), and the rate profile's RC rates,
-  expo and super rates and throws and expo (<code>throw</code>, <code>throw_expo</code>), along with
-  the active profile numbers. If the hash differs from the previous arm, the
-  statistics start again.</li>
+  (<code>gyro_authority</code>, <code>iterm_stick_limit</code>), and the rate profile's Rate %,
+  expo and throws (<code>throw</code>), along with the active profile numbers. If the
+  hash differs from the previous arm, the statistics start again.</li>
 </ul>
 <p>The tune is only checked at arming. A setting changed in flight (for example
 by an adjustment function) is not noticed until the next arm.</p>
@@ -4499,7 +4498,7 @@ counts saturate at 65535; all values little-endian.</p>
 <tr>
 <td>9</td>
 <td>U8</td>
-<td>RC rate for this axis (raw; the Rates page shows raw × 5 deg/s)</td>
+<td>Rate % for this axis (raw; 100 % = 500 deg/s at full stick)</td>
 </tr>
 <tr>
 <td>10</td>
@@ -4656,9 +4655,9 @@ controller's ID (the same one that names the flight log folders):</p>
 <h3 id="combining-flights">Combining flights<a class="headerlink" href="#combining-flights" title="Permanent link">&para;</a></h3>
 <p>For each axis separately, the page starts from the newest flight and goes
 back up to 5 flights, stopping at the first flight whose <strong>tune</strong> on that axis
-differs from the newest one. The tune is: P, F, B, Relax and RC rate for that
-axis, plus the base mode config's <code>throwConfig</code> (throw and expo) and
-<code>axisConfig</code> (gyro authority and I-term stick limit). A history row with
+differs from the newest one. The tune is: P, F, B, Relax and Rate % for that
+axis, plus the base mode config's <code>throwConfig</code> (throws) and <code>axisConfig</code>
+(gyro authority and I-term stick limit). A history row with
 <code>-1</code> in either config key never combines with another flight; <code>0</code> is firmware
 without the base mode config.</p>
 <ul>
@@ -4680,7 +4679,7 @@ radio.</p>
 reasons are shown; a change and its reason are added together or not at all.</p>
 <p>A change is never clamped into the setting's range. If a new value would fall
 outside what the flight controller accepts, that change is not suggested, nor
-any change tied to it (F and RC Rate go together or not at all), and the
+any change tied to it (F and Rate % go together or not at all), and the
 reasons say "The change needed goes past a setting's limit" once.</p>
 <h3 id="thresholds">Thresholds<a class="headerlink" href="#thresholds" title="Permanent link">&para;</a></h3>
 <table>
@@ -4705,7 +4704,7 @@ reasons say "The change needed goes past a setting's limit" once.</p>
 <tr>
 <td>Too fast / too slow</td>
 <td><code>ffGain</code> &gt; 1.15 / &lt; 0.85</td>
-<td>F and RC Rate change</td>
+<td>F and Rate % change</td>
 </tr>
 <tr>
 <td>F step limit</td>
@@ -4715,22 +4714,22 @@ reasons say "The change needed goes past a setting's limit" once.</p>
 <tr>
 <td>Full stick data needed</td>
 <td><code>fullCount</code> ≥ 100</td>
-<td>Full-stick RC Rate change</td>
+<td>Full-stick Rate % change</td>
 </tr>
 <tr>
 <td>Surfaces at their limit</td>
 <td><code>fullSatCount</code> ≥ 50% of <code>fullCount</code></td>
-<td>Full-stick RC Rate change</td>
+<td>Full-stick Rate % change</td>
 </tr>
 <tr>
 <td>Rate not reached</td>
 <td><code>fullMaxRate</code> &lt; 80% of the rate asked</td>
-<td>Full-stick RC Rate change</td>
+<td>Full-stick Rate % change</td>
 </tr>
 <tr>
 <td>Full-stick step limit</td>
 <td>−20% per step</td>
-<td>Full-stick RC Rate change</td>
+<td>Full-stick Rate % change</td>
 </tr>
 <tr>
 <td>Stops needed</td>
@@ -4766,20 +4765,20 @@ reasons say "The change needed goes past a setting's limit" once.</p>
    The page asks for rolls, pitch inputs or rudder inputs. No change.</li>
 <li><code>ffCorr</code> &lt; 0.85: <strong>Too uneven to judge</strong>. No change. Common on rudder.</li>
 <li>
-<p><code>ffGain</code> above 1.15 or below 0.85: change <strong>F and RC Rate together</strong>:</p>
+<p><code>ffGain</code> above 1.15 or below 0.85: change <strong>F and Rate % together</strong>:</p>
 <ul>
 <li>new F = round(F × clamp(1 / <code>ffGain</code>, 0.8, 1.2))</li>
-<li>new RC Rate = round(RC Rate × old F / new F)</li>
+<li>new Rate % = round(Rate % × old F / new F)</li>
 </ul>
-<p>If new F is outside 0–200 (the firmware's F range) or new RC Rate outside
+<p>If new F is outside 0–200 (the firmware's F range) or new Rate % outside
 1–200, neither is suggested.</p>
-<p>F × RC Rate is kept the same, so the stick feel stays the same; the
+<p>F × Rate % is kept the same, so the stick feel stays the same; the
 setpoint now matches what the model does. This applies to yaw too.
 4. Otherwise the response matches. Then, on <strong>roll only</strong>, if the full-stick
-   conditions above all hold, RC Rate is lowered toward what the model
-   reaches, at most 20% per step: new RC Rate = round(RC Rate ×
+   conditions above all hold, Rate % is lowered toward what the model
+   reaches, at most 20% per step: new Rate % = round(Rate % ×
    max(<code>fullMaxRate</code> / rate asked, 0.8)), given only if it is within 1–200.
-   The rate asked is RC Rate × 5 deg/s. Pitch is left out because 3D flying parks at full
+   The rate asked is Rate % × 5 deg/s. Pitch is left out because 3D flying parks at full
    elevator on purpose.</p>
 </li>
 </ol>
@@ -4806,7 +4805,7 @@ setpoint now matches what the model does. This applies to yaw too.
 </ul>
 </li>
 </ol>
-<p>F with RC Rate is two changes, so a Relax change can still be added next to
+<p>F with Rate % is two changes, so a Relax change can still be added next to
 them.</p>
 <h3 id="throttle-fact">Throttle fact<a class="headerlink" href="#throttle-fact" title="Permanent link">&para;</a></h3>
 <p>If the response is judged and both the low and high throttle bands have at
@@ -4846,7 +4845,7 @@ only parameters it can ever change:</p>
 <td>1–10</td>
 </tr>
 <tr>
-<td>Rates &gt; <em>axis</em> &gt; RC Rate</td>
+<td>Rates &gt; <em>axis</em> &gt; Rate %</td>
 <td><code>roll_rc_rate</code>, <code>pitch_rc_rate</code>, <code>yaw_rc_rate</code></td>
 <td><code>MSP_SET_RC_TUNING</code> (204), <code>rcRates_&lt;1-3&gt;</code></td>
 <td>1–200</td>
@@ -4854,9 +4853,9 @@ only parameters it can ever change:</p>
 </tbody>
 </table>
 <p>All of them belong to the <strong>active</strong> PID or rate profile. Save never changes
-I, D, B, Master Gain, expo, super rate, filters or any other setting, and
-never touches another axis or profile. It also reads the base mode config to
-check the flight's throws and PID axis settings, but never writes it.</p>
+I, D, B, Master Gain, expo, filters or any other setting, and never touches
+another axis or profile. It also reads the base mode config to check the
+flight's throws and PID axis settings, but never writes it.</p>
 <h3 id="the-write-sequence">The write sequence<a class="headerlink" href="#the-write-sequence" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Confirm.</strong> The dialog lists every change exactly as the page shows it.</li>
@@ -4866,11 +4865,11 @@ check the flight's throws and PID axis settings, but never writes it.</p>
 <li><strong>Check</strong>, and stop with nothing changed if any of these fail:<ul>
 <li>the model is disarmed;</li>
 <li>the active PID and rate profile are the same as when Save was pressed;</li>
-<li>P, F, B, Relax and RC Rate on that axis are exactly the values of the
+<li>P, F, B, Relax and Rate % on that axis are exactly the values of the
   newest flight the advice came from (so a hand edit, a profile switch or
   advice already applied stops it);</li>
-<li>when the newest flight recorded them, its throws/expo and PID axis
-  settings still match the base mode config, which is read for this check;</li>
+<li>when the newest flight recorded them, its throws and PID axis settings
+  still match the base mode config, which is read for this check;</li>
 <li>every value about to change still holds its expected old value, and
   every new value is in range.</li>
 </ul>

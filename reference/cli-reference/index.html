@@ -4451,16 +4451,11 @@ an array of roll, pitch and yaw values):</p>
 <td><code>throw</code></td>
 <td>10-100</td>
 <td>41,33,30</td>
-<td>Full-stick travel in DAMPED and MANUAL, percent of the PASSTHROUGH throw</td>
-</tr>
-<tr>
-<td><code>throw_expo</code></td>
-<td>0-100</td>
-<td>30,30,30</td>
-<td>Cubic expo on the stick path; 0 is linear</td>
+<td>Full-stick travel in DAMPED and MANUAL, percent of the PASSTHROUGH throw, shaped by the shared axis expo</td>
 </tr>
 </tbody>
 </table>
+<p>The throws use the shared per-axis expo (<code>roll_expo</code>, <code>pitch_expo</code>, <code>yaw_expo</code>, in the rate profile). The separate <code>throw_expo</code> setting and the <code>roll_srate</code>, <code>pitch_srate</code> and <code>yaw_srate</code> Shape settings were removed in the rate simplification (MSP API 22.17).</p>
 <p>These are per PID profile (arrays of roll, pitch and yaw values):</p>
 <table>
 <thead>
