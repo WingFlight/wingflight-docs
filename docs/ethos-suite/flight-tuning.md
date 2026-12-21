@@ -34,6 +34,15 @@ title shows its number).
 
 See [Rates](../configurator/tabs/rates.md#rate-shape-and-expo).
 
+## Throws
+
+Throw and expo for roll, pitch and yaw, for the active rate profile (the
+title shows its number). They set the stick travel in [DAMPED and
+RATE](../flight-modes/base-mode.md) and MANUAL. Needs firmware with MSP API
+22.17.
+
+See [Rates: Throws](../configurator/tabs/rates.md#throws).
+
 ## Flight Feel
 
 Gain, Decay and Relax per axis, plus the overall Throttle and Speed gains.
@@ -42,10 +51,20 @@ Gain, Decay and Relax per axis, plus the overall Throttle and Speed gains.
 
 See [Profiles: Flight Feel](../configurator/tabs/profiles.md#flight-feel).
 
+## Base Mode
+
+Rate default, the flap interlock, and the per-axis gyro authority and I-term
+stick limit for the active PID profile (the title shows its number). Needs
+firmware with MSP API 22.17.
+
+See [Configuration: Base Mode](../configurator/tabs/configuration.md#base-mode),
+[Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
+[DAMPED and RATE](../flight-modes/base-mode.md).
+
 ## Tune Advisor
 
 Unlike the other pages, the Tune Advisor is the radio's own. While you fly in
-rate mode, the flight controller measures how the model answers the sticks,
+RATE mode, the flight controller measures how the model answers the sticks,
 and each time you disarm the radio stores that flight's results. Pick an axis
 to see how it responds and stops, and what the advisor suggests changing and
 why. **Save** writes the suggested changes for that axis to the flight

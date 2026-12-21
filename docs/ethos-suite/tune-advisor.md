@@ -1,6 +1,6 @@
 # Tune Advisor
 
-The Tune Advisor tells you how your model answers the sticks and what to change next. While you fly in rate
+The Tune Advisor tells you how your model answers the sticks and what to change next. While you fly in RATE
 mode, the flight controller measures each axis. Each time you disarm, the radio saves those measurements. The
 page combines your last few flights and suggests one change at a time for each axis. **Save** can write that
 change to the flight controller for you.
@@ -15,8 +15,8 @@ have been connected since the page opened. After that, the saved flights stay on
 
 ## Collecting flight data
 
-The flight controller counts only armed, airborne rate flight. Time in ANGLE, ATT HOLD, TRAINER, the GPS modes,
-failsafe, MANUAL or PASSTHROUGH is left out.
+The flight controller counts only armed, airborne RATE flight. RATE is blocked while the flaps are deployed,
+and time in DAMPED, ANGLE, ATT HOLD, TRAINER, the GPS modes, failsafe, MANUAL or PASSTHROUGH is left out.
 
 What it needs:
 
@@ -25,7 +25,7 @@ What it needs:
 - **Stops** needs 10 stick releases: move the stick, then let it snap back to centre. Centre the stick after each
   input instead of reversing straight through.
 
-One flight may be enough, or it may take a few. Fly your normal rate-mode flying with clear inputs and
+One flight may be enough, or it may take a few. Fly your RATE-mode flying with clear inputs and
 releases on each axis. On a wing, rudder data is often too uneven to judge, and that is normal.
 
 ## How flights are saved and combined
@@ -47,14 +47,18 @@ The page combines the flights like this:
 
 1. It starts from the **newest** flight and works backwards, up to 5 flights.
 2. It only combines flights flown on **the same tune** as the newest one: the same P, F, B, Relax and RC Rate on
-   that axis. It stops at the first older flight with a different tune. Advice worked out from flights on an
-   old tune would be advice for settings you no longer fly.
+   that axis, and the same throws and PID axis feel (gyro authority and I-term stick limit) on the profiles.
+   It stops at the first older flight with a different tune. Advice worked out from flights on an old tune
+   would be advice for settings you no longer fly.
 3. Counts add up: seconds of data, stick releases, full-stick moments.
 4. Each measurement is averaged across the flights, weighted by how much data it came from. A long flight
    counts for more than a short one.
 
 The flight controller weights its own response figure slightly differently inside a flight, so the combined
 response is a close estimate rather than an exact one. The stop figures combine exactly.
+
+The history file has extra columns for the throws and PID axis feel after the update to MSP API 22.17.
+A file saved by an older suite version is started again on the first saved flight after the update.
 
 Each axis is combined on its own. Changing roll does not throw away the pitch or yaw flights.
 
@@ -81,8 +85,8 @@ firmware update.
 
 - **Turns faster or slower than asked** (more than 15% off): change F and RC Rate by the same amount in opposite
   directions. The stick still moves the surfaces as far as before, but now asks for the rate the model really
-  flies. One step changes F by at most 20%, so you fly and check again rather than jump. If F would go below
-  50 (the lowest F the firmware allows) or RC Rate past its maximum, neither change is suggested.
+  flies. One step changes F by at most 20%, so you fly and check again rather than jump. If F would go outside
+  0-200 (the firmware's F range) or RC Rate past its maximum, neither change is suggested.
 - **Full stick asks for more roll rate than the model reaches**, with the surfaces at their limit: lower RC Rate
   toward what the model reaches, by at most 20% per step, or add surface throw.
 - **Stops bounce back 12% or more:**
@@ -112,7 +116,8 @@ each step as it runs:
 1. **Reading current settings**: reads PIDs, Flight Feel and Rates from the flight controller. If a read fails,
    or a reply comes back short, it stops and nothing is changed.
 2. It checks that the flight controller still holds the tune the flights were flown with: the same PID and rate
-   profile, and the same P, F, B, Relax and RC Rate on that axis. If anything differs it stops, and nothing is
+   profile, the same P, F, B, Relax and RC Rate on that axis, and the same throws and PID axis feel (gyro
+   authority and I-term stick limit) when the history recorded them. If anything differs it stops, and nothing is
    changed. That happens if you changed a setting by hand, switched profile, or already applied this advice.
    It also stops if a new value is out of range or the model has been armed.
 3. **Writing changes**: only the advised settings change. Everything else is written back exactly as it was read.
@@ -162,10 +167,11 @@ and the PID and rate profile. The firmware applies an adjustment straight away a
 
 ## Profiles
 
-The flight controller resets its measurements when it arms on a different PID or rate profile, and each saved
-flight records the P, F, B, Relax and RC Rate it was flown with. Flights are combined only when those values
-match, so switching to a profile with a different tune starts the advice again. Two profiles with identical
-values on an axis count as the same tune for that axis.
+The flight controller resets its measurements when it arms on a different PID or rate profile, throws or PID
+axis feel, and each saved flight records the P, F, B, Relax and RC Rate it was flown with together with the
+throws and axis feel. Flights are combined only when those values match, so switching to a profile with a
+different tune starts the advice again. Two profiles with identical values on an axis count as the same tune
+for that axis.
 
 ## Clearing the data
 

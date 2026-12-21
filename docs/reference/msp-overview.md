@@ -31,6 +31,12 @@ Rotorflight's helicopter code were removed from `MSP_RC_TUNING`,
 Configurator and Lua suites from the same snapshot as the firmware. An older
 client that doesn't know 22.3 falls back to CLI-only mode.
 
+MSP API **22.17** adds `MSP2_WING_BASE_MODE_CONFIG` (0x5F3E, read the base
+mode settings and status) and `MSP2_WING_SET_BASE_MODE_CONFIG` (0x5F3F,
+write them; refused while armed), retires the TRADITIONAL mode in favour of
+RATE (box 66), and changes the F gain to 0–200%. See
+[DAMPED and RATE](../flight-modes/base-mode.md).
+
 Commands for features that were removed (VTX, camera control and the
 rangefinder) are gone too, so `MSP_SONAR_ALTITUDE` and the others now answer
 as unsupported instead of returning a constant.

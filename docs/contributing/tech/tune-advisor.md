@@ -41,7 +41,9 @@ plus the throttle (0 to 1).
 
 A sample is **valid** only if, in every PID loop of its block:
 
-- the model is armed and airborne, and
+- the model is armed, airborne and flying in the **RATE** base mode
+  (`RATE_MODE`: the RATE switch is on and the flaps are retracted, or
+  `rate_default` is on and the RATE switch is off), and
 - none of ANGLE, ATT HOLD, TRAINER, GPS rescue, LOITER, RTH, failsafe,
   PASSTHROUGH or MANUAL is active.
 
@@ -141,10 +143,12 @@ saved and is lost at power-off. It is reset when:
 
 - `MSP2_WING_TUNE_ADVISOR_CLEAR` is received (the radio sends it after saving
   each flight), or
-- the model arms on a **different tune**. At each arm the firmware hashes the
-  current PID and rate profile numbers, every PID gain (P, I, D, F, B, O) of
-  the PID profile, Master Gain, I-term Relax, PID mode, and the RC rates, expo
-  and super rates of all axes. If the hash differs from the previous arm, the
+- the model arms on a **different tune**. At each arm, and after a tune change
+  in flight, the firmware hashes the PID profile's gains (P, I, D, F, B, O),
+  Master Gain, I-term Relax, PID mode, gyro cutoff and axis feel
+  (`gyro_authority`, `iterm_stick_limit`), and the rate profile's RC rates,
+  expo and super rates and throws and expo (`throw`, `throw_expo`), along with
+  the active profile numbers. If the hash differs from the previous arm, the
   statistics start again.
 
 The tune is only checked at arming. A setting changed in flight (for example
@@ -207,19 +211,26 @@ On each **disarm**:
 
 1. Wait **5 s** (the flight-stats sync goes first).
 2. Read roll, then pitch, then yaw, with **2 s** between one answer and the
-   next request. Over S.Port and FBUS each reply takes about 15 telemetry
-   frames, so the gaps keep sensors updating.
-3. If a read fails, ask again for that axis only after **5 s**; axes already
-   read are kept. Each read is sent at most 3 times. After **3** link errors
-   the capture stops until the next disarm. The flight controller still holds
-   the numbers, so that disarm saves them. If the flight controller answers
-   with an MSP error (firmware without the Tune Advisor), the capture stops
-   until the next disarm.
-4. If the three replies report different flight times, the flight controller
-   restarted or flew between reads, and the capture starts again.
+   next request. Then read the profiles the flight was flown on and the base
+   mode config (`MSP2_WING_BASE_MODE_CONFIG`) for the throws and PID axis
+   settings. Over S.Port and FBUS each reply takes about 15 telemetry frames,
+   so the gaps keep sensors updating.
+3. If a read fails, ask again for that request only after **5 s**; replies
+   already read are kept. Each read is sent at most 3 times. After **3** link
+   errors the capture stops until the next disarm. The flight controller still
+   holds the numbers, so that disarm saves them. If the flight controller
+   answers with an MSP error (firmware without the Tune Advisor), the capture
+   stops until the next disarm.
+4. If the three axis replies report different flight times, the flight
+   controller restarted or flew between reads, and the capture starts again.
 5. Save the three axes as one flight, unless the flight time is 0 (no valid
    flight) or the same as the last flight saved for this model (the previous
-   clear never arrived and nothing new was flown).
+   clear never arrived and nothing new was flown). Each row carries the
+   flight's PID and rate profile numbers, `throwConfig` and `axisConfig`:
+   encoded by `lib/msp_base_mode_config.lua` as two base-101 integers from the
+   base mode reply. `0` means firmware without the base mode config. `-1`
+   means the base mode config could not be tied to the flight's profiles (the
+   flight ended on another profile than it was flown on).
 6. Send `MSP2_WING_TUNE_ADVISOR_CLEAR`, so the next flight is measured on its
    own.
 
@@ -240,7 +251,7 @@ controller's ID (the same one that names the flight log folders):
 
 | File | Contents |
 | --- | --- |
-| `history.csv` | One row per axis per flight, newest last. Only the last **5 flights** are kept. Columns: `date`, `flight_seconds`, `axis`, then every reply field in the order above (`p`, `f`, `b`, `relax`, `rc_rate`, `ff_count`, …, `thr0_gain`, …, `mean_iterm`). A file with a different header is started again. |
+| `history.csv` | One row per axis per flight, newest last. Only the last **5 flights** are kept. Columns: `date`, `flight_seconds`, `axis`, then every reply field in the order above (`p`, `f`, `b`, `relax`, `rc_rate`, `ff_count`, …, `thr0_gain`, …, `mean_iterm`), then `throw_config` and `axis_config`. A file with a different header is started again. |
 | `logs.ini` | The model name. |
 | `changes.csv` | Every value **Save** wrote: `date,axis,setting,from,to`, raw values as the flight controller stores them. Appended, never trimmed, never erased by the page. |
 
@@ -249,7 +260,10 @@ controller's ID (the same one that names the flight log folders):
 For each axis separately, the page starts from the newest flight and goes
 back up to 5 flights, stopping at the first flight whose **tune** on that axis
 differs from the newest one. The tune is: P, F, B, Relax and RC rate for that
-axis.
+axis, plus the base mode config's `throwConfig` (throw and expo) and
+`axisConfig` (gyro authority and I-term stick limit). A history row with
+`-1` in either config key never combines with another flight; `0` is firmware
+without the base mode config.
 
 - Counts are added (`ffCount`, band counts, `fullCount`, `fullSatCount`,
   `releases`, `bigRebounds`, seconds).
@@ -261,9 +275,10 @@ axis.
 The firmware's gains are weighted by setpoint² within a flight, so the
 combined response is a close estimate. The stop figures combine exactly.
 
-Only those five values decide which flights are combined. A change to I, D,
-Master Gain or expo resets the flight controller's measurements at the next
-arm, but flights before and after it are still combined on the radio.
+Only those values decide which flights are combined. A change to I, D,
+Master Gain, expo or gyro cutoff resets the flight controller's measurements
+at the next arm, but flights before and after it are still combined on the
+radio.
 
 ## Radio: the advice rules
 
@@ -304,12 +319,11 @@ Checked in this order:
     - new F = round(F × clamp(1 / `ffGain`, 0.8, 1.2))
     - new RC Rate = round(RC Rate × old F / new F)
 
-    If new F is outside 50–1000 (50 is the firmware's lowest F: MANUAL flies
-    on F) or new RC Rate outside 1–200, neither is suggested.
+    If new F is outside 0–200 (the firmware's F range) or new RC Rate outside
+    1–200, neither is suggested.
 
-    F × rate is what sets how far the stick moves the surfaces, so that stays
-    the same; the setpoint now matches what the model does. This applies to
-    yaw too.
+    F × RC Rate is kept the same, so the stick feel stays the same; the
+    setpoint now matches what the model does. This applies to yaw too.
 4. Otherwise the response matches. Then, on **roll only**, if the full-stick
    conditions above all hold, RC Rate is lowered toward what the model
    reaches, at most 20% per step: new RC Rate = round(RC Rate ×
@@ -357,13 +371,14 @@ only parameters it can ever change:
 | Setting (as the page names it) | CLI parameter | MSP message, field | Accepted range |
 | --- | --- | --- | --- |
 | PIDs > *axis* > P | `roll_p_gain`, `pitch_p_gain`, `yaw_p_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_p` | 0–1000 |
-| PIDs > *axis* > F | `roll_f_gain`, `pitch_f_gain`, `yaw_f_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_f` | 50–1000 |
+| PIDs > *axis* > F | `roll_f_gain`, `pitch_f_gain`, `yaw_f_gain` | `MSP_SET_PID_TUNING` (202), `<axis>_f` | 0–200 |
 | Flight Feel > *axis* > Relax | `iterm_relax` (one value per axis) | `MSP_SET_PID_PROFILE` (95), I-term Relax for the axis | 1–10 |
 | Rates > *axis* > RC Rate | `roll_rc_rate`, `pitch_rc_rate`, `yaw_rc_rate` | `MSP_SET_RC_TUNING` (204), `rcRates_<1-3>` | 1–200 |
 
 All of them belong to the **active** PID or rate profile. Save never changes
 I, D, B, Master Gain, expo, super rate, filters or any other setting, and
-never touches another axis or profile.
+never touches another axis or profile. It also reads the base mode config to
+check the flight's throws and PID axis settings, but never writes it.
 
 ### The write sequence
 
@@ -377,6 +392,8 @@ never touches another axis or profile.
     - P, F, B, Relax and RC Rate on that axis are exactly the values of the
       newest flight the advice came from (so a hand edit, a profile switch or
       advice already applied stops it);
+    - when the newest flight recorded them, its throws/expo and PID axis
+      settings still match the base mode config, which is read for this check;
     - every value about to change still holds its expected old value, and
       every new value is in range.
 4. **Write** only the messages that contain a change, in the order PID tuning,

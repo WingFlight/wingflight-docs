@@ -591,6 +591,11 @@ H acc_1G:4096
 H vbatscale:110
 ```
 
+WingFlight's own headers include `throw` and `throw_expo` (per rate
+profile), `base_mode`, `iterm_stick_limit` and `gyro_authority`; the firmware
+source ([blackbox.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c))
+is the reference for the full set.
+
 ### Log payload
 
 The log payload is a concatenated sequence of logged frames. Each frame type which is present in the log payload must
