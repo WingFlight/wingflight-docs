@@ -96,11 +96,26 @@ stays in RAM until restart.
 
 ### Flaps
 
-Flaps are not interlocked with the base mode. In DAMPED a deployed flap is a
-plain surface offset. In RATE the I-term takes the flap's pitching moment and
-trim change for a disturbance, holds against it, and gives it back as a bump
-when the flaps retract, so fly RATE with the flaps retracted or use DAMPED.
-Mixer flap compensation still cancels the airframe's pitch change.
+Flaps are not interlocked with the base mode: lowering them does not switch
+modes or beep. The mixer moves the flap surfaces, and any
+[flap-to-elevator compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation),
+in either mode. What changes is what the gyro does about the pitch change the
+flaps cause:
+
+- **DAMPED:** there is no I-term, so a deployed flap is a plain surface offset,
+  as on an aircraft without a gyro.
+- **RATE:** with the stick centred the loop commands zero pitch rate, so the
+  flap's pitching moment is seen as a rate error. P and D resist it, and I
+  absorbs part of an uncompensated moment. I is capped by its error limit and
+  decays (default 0.6 s time constant), so it settles while the flaps stay
+  down rather than winding up, and its small contribution fades out as a brief
+  bump when they retract. With flap compensation tuned to cancel the pitch
+  change in the mixer, only the short deployment transient reaches the loop.
+
+RATE is a rate command, not an attitude hold. With uncompensated flaps the
+aircraft pitches and needs stick correction in RATE. Tune
+[flap-to-elevator compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation)
+so the airframe does not pitch when the flaps go down, or fly flaps in DAMPED.
 
 ### Rate by default
 
