@@ -1853,17 +1853,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#throws" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Throws
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#flight-feel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3891,17 +3880,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#throws" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Throws
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#flight-feel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4054,26 +4032,21 @@ follows.</p>
 <p><img alt="PIDs page" src="../../assets/images/ethos-suite/pids.png" /></p>
 <p>See <a href="../../configurator/tabs/profiles/#pid-gains">Profiles: PID Gains</a>.</p>
 <h2 id="rates">Rates<a class="headerlink" href="#rates" title="Permanent link">&para;</a></h2>
-<p>Rate % and Expo for each axis, for the active rate profile (the title shows
-its number).</p>
+<p>Throw, Rate and Expo for each axis, for the active rate profile (the title
+shows its number). Rate is shown in full-stick °/s (5-1000 in 5 °/s steps)
+and stored as Rate %; Expo is shared by the throw and the rate. The Throw row
+is hidden when the firmware does not support the base mode config.</p>
 <p><img alt="Rates page" src="../../assets/images/ethos-suite/rates.png" /></p>
-<p>See <a href="../../configurator/tabs/rates/#rate-and-expo">Rates</a>.</p>
-<h2 id="throws">Throws<a class="headerlink" href="#throws" title="Permanent link">&para;</a></h2>
-<p>Throw for roll, pitch and yaw, for the active rate profile (the title shows
-its number). It sets the stick travel in <a href="../../flight-modes/base-mode/">DAMPED and
-RATE</a> and MANUAL, shaped by the shared axis
-expo on the Rates page. Needs firmware with MSP API 22.17.</p>
-<p>See <a href="../../configurator/tabs/rates/#throws">Rates: Throws</a>.</p>
+<p>See <a href="../../configurator/tabs/rates/#rate-and-expo">Rates</a> and
+<a href="../../configurator/tabs/rates/#throws">Rates: Throws</a>.</p>
 <h2 id="flight-feel">Flight Feel<a class="headerlink" href="#flight-feel" title="Permanent link">&para;</a></h2>
 <p>Gain, Decay and Relax per axis, plus the overall Throttle and Speed gains.</p>
 <p><img alt="Flight Feel page" src="../../assets/images/ethos-suite/master_gains.png" /></p>
 <p>See <a href="../../configurator/tabs/profiles/#flight-feel">Profiles: Flight Feel</a>.</p>
 <h2 id="base-mode">Base Mode<a class="headerlink" href="#base-mode" title="Permanent link">&para;</a></h2>
-<p>Rate default and the per-axis gyro authority and I-term stick limit for the
-active PID profile (the title shows its number). Needs firmware with MSP API
-22.17.</p>
-<p>See <a href="../../configurator/tabs/configuration/#base-mode">Configuration: Base Mode</a>,
-<a href="../../configurator/tabs/profiles/#axis-feel">Profiles: Axis feel</a> and
+<p>The per-axis gyro authority and I-term stick limit for the active PID
+profile (the title shows its number). Needs firmware with MSP API 22.17.</p>
+<p>See <a href="../../configurator/tabs/profiles/#axis-feel">Profiles: Axis feel</a> and
 <a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
 <h2 id="tune-advisor">Tune Advisor<a class="headerlink" href="#tune-advisor" title="Permanent link">&para;</a></h2>
 <p>Unlike the other pages, the Tune Advisor is the radio's own. While you fly in

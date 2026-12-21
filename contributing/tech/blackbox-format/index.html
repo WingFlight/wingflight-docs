@@ -5574,10 +5574,11 @@ H gyro.scale:0x3d79c190
 H acc_1G:4096
 H vbatscale:110
 </code></pre></div>
-<p>WingFlight's own headers include <code>throw</code> (per rate profile), <code>base_mode</code>,
+<p>WingFlight's own headers include <code>throw</code> (per rate profile),
 <code>iterm_stick_limit</code> and <code>gyro_authority</code>; the shared axis expo is in
-<code>rc_expo</code>. The separate <code>throw_expo</code> header is no longer written. The firmware
-source (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c">blackbox.c</a>)
+<code>rc_expo</code>. The separate <code>throw_expo</code> header is no longer written. Older logs
+may also have the retired <code>base_mode</code> header, which held <code>rate_default</code>. The
+firmware source (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c">blackbox.c</a>)
 is the reference for the full set.</p>
 <h3 id="log-payload">Log payload<a class="headerlink" href="#log-payload" title="Permanent link">&para;</a></h3>
 <p>The log payload is a concatenated sequence of logged frames. Each frame type which is present in the log payload must

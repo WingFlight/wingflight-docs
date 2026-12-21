@@ -4293,8 +4293,7 @@ holds, per axis (roll, pitch, yaw):</p>
 <p>A sample is <strong>valid</strong> only if, in every PID loop of its block:</p>
 <ul>
 <li>the model is armed, airborne and flying in the <strong>RATE</strong> base mode
-  (<code>RATE_MODE</code>: the RATE switch is on, or <code>rate_default</code> is on and the RATE
-  switch is off), and</li>
+  (<code>RATE_MODE</code>: the RATE switch is on), and</li>
 <li>none of ANGLE, ATT HOLD, TRAINER, GPS rescue, LOITER, RTH, failsafe,
   PASSTHROUGH or MANUAL is active.</li>
 </ul>
@@ -4498,7 +4497,7 @@ counts saturate at 65535; all values little-endian.</p>
 <tr>
 <td>9</td>
 <td>U8</td>
-<td>Rate % for this axis (raw; 100 % = 500 deg/s at full stick)</td>
+<td>Rate % for this axis (raw; 100 % = 500 deg/s at full stick; the radio shows it in °/s, Rate % × 5)</td>
 </tr>
 <tr>
 <td>10</td>
@@ -4681,6 +4680,10 @@ reasons are shown; a change and its reason are added together or not at all.</p>
 outside what the flight controller accepts, that change is not suggested, nor
 any change tied to it (F and Rate % go together or not at all), and the
 reasons say "The change needed goes past a setting's limit" once.</p>
+<p>The advice rules work in raw Rate % (1–200), as stored by the firmware. The
+action line shown on the radio displays the Rate change in full-stick °/s
+(Rate % × 5), matching the Rates page; the calculations, range checks and
+<code>changes.csv</code> values stay in raw Rate %.</p>
 <h3 id="thresholds">Thresholds<a class="headerlink" href="#thresholds" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4845,10 +4848,10 @@ only parameters it can ever change:</p>
 <td>1–10</td>
 </tr>
 <tr>
-<td>Rates &gt; <em>axis</em> &gt; Rate %</td>
+<td>Rates &gt; <em>axis</em> &gt; Rate °/s</td>
 <td><code>roll_rc_rate</code>, <code>pitch_rc_rate</code>, <code>yaw_rc_rate</code></td>
 <td><code>MSP_SET_RC_TUNING</code> (204), <code>rcRates_&lt;1-3&gt;</code></td>
-<td>1–200</td>
+<td>1–200 % (5–1000 °/s)</td>
 </tr>
 </tbody>
 </table>

@@ -4432,8 +4432,8 @@ accelerometer, altitude is the filtered measurement on its own.</p>
 <code>position_alt_source</code>. Before this, it had none unless the source was set to
 GPS only.</p>
 <h3 id="dampedrate-base-mode-msp-api-2217">DAMPED/RATE base mode (MSP API 22.17)<a class="headerlink" href="#dampedrate-base-mode-msp-api-2217" title="Permanent link">&para;</a></h3>
-<p>The DAMPED base mode adds per-rate-profile throws, per-PID-profile axis
-settings and the global base mode setup. See
+<p>The DAMPED base mode adds per-rate-profile throws and per-PID-profile axis
+settings; RATE is selected by the RATE switch. See
 <a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
 <p>These are per rate profile (set them after selecting the rate profile; each is
 an array of roll, pitch and yaw values):</p>
@@ -4481,25 +4481,9 @@ an array of roll, pitch and yaw values):</p>
 </tr>
 </tbody>
 </table>
-<p>These are global:</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Range</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>rate_default</code></td>
-<td>OFF / ON</td>
-<td>OFF</td>
-<td>When ON, RATE is the base mode and the RATE switch selects DAMPED</td>
-</tr>
-</tbody>
-</table>
+<p><code>rate_default</code> was removed: RATE is selected only by the RATE switch (box
+66), and a <code>rate_default</code> line in an older backup is stripped when the
+Configurator restores it.</p>
 <p>The F gains (<code>roll_f_gain</code>, <code>pitch_f_gain</code>, <code>yaw_f_gain</code>) are now 0-200 and
 read as the feed-forward match in percent; saved values above 200 are clamped
 on load. <strong>TRADITIONAL</strong> (box 65) is retired and <strong>RATE</strong> is box 66; a

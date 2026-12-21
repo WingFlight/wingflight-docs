@@ -2280,17 +2280,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rate-by-default" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rate by default
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#leveling-and-hold-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3876,17 +3865,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rate-by-default" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rate by default
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#leveling-and-hold-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3967,12 +3945,15 @@ the <strong>Throws</strong> (<code>throw</code>), while RATE uses the rate profi
 </tr>
 </tbody>
 </table>
-<p>The base mode is selected by the <strong>RATE</strong> switch (box 66) unless
-<strong>Rate by default</strong> is on. The switch and the base mode settings are on the
-<a href="../../configurator/tabs/configuration/#base-mode">Configuration</a> tab of the
-Configurator, or on the <strong>Base Mode</strong> page under <em>Flight Tuning</em> in the
-<a href="../../ethos-suite/flight-tuning/#base-mode">Ethos Lua suite</a>. No switch needs
-to be on for DAMPED, the default.</p>
+<p>The base mode is selected by the <strong>RATE</strong> switch (box 66). With no RATE
+switch assigned, or the switch off, the aircraft flies <strong>DAMPED</strong>, the
+default. Assign <strong>RATE</strong> on the <a href="../../configurator/tabs/auxiliary/">Modes</a>
+tab of the Configurator, or on the <strong>Modes</strong> page under <em>Flight Tuning</em> in
+the <a href="../../ethos-suite/flight-tuning/#flight-modes">Ethos Lua suite</a>. The
+throws, rate and expo are on the <a href="../../configurator/tabs/rates/">Rates</a> tab,
+or the <strong>Rates</strong> page in the Ethos Lua suite; gyro authority and I-term stick
+limit are on the <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab,
+or the <strong>Base Mode</strong> page in the Ethos Lua suite.</p>
 <h2 id="radio-setup">Radio setup<a class="headerlink" href="#radio-setup" title="Permanent link">&para;</a></h2>
 <p>Leave the transmitter's roll, pitch and yaw channels linear -- 100% weight,
 no dual rates, expo or custom curves -- and keep the same radio trims in both
@@ -3990,10 +3971,10 @@ without a gyro, and the gyro only damps rotation:</p>
 <li>Full stick moves the surface by the axis <strong>throw</strong>, a percentage of its
   PASSTHROUGH travel, shaped by the shared axis <strong>Expo</strong>. The defaults are
   41% roll, 33% pitch and 30% yaw, with 30% expo. Set the throws on the
-  <a href="../../configurator/tabs/rates/#throws">Rates</a> tab, the <strong>Throws</strong> page in
+  <a href="../../configurator/tabs/rates/#throws">Rates</a> tab, the <strong>Rates</strong> page in
   the Ethos Lua suite, or with the CLI <code>throw</code> setting; set the expo on the
-  Rate and Expo table or with the CLI <code>roll_expo</code>, <code>pitch_expo</code> and
-  <code>yaw_expo</code> settings.</li>
+  Rates table or with the CLI <code>roll_expo</code>, <code>pitch_expo</code> and <code>yaw_expo</code>
+  settings.</li>
 <li>The gyro correction is P on the gyro rate plus D, capped by the axis's
   <strong>gyro authority</strong> (5-100% of full surface travel, default 40%). It evens
   out gusts and stops rotation without taking the stick's travel.</li>
@@ -4059,31 +4040,6 @@ flaps cause:</p>
 aircraft pitches and needs stick correction in RATE. Tune
 <a href="../../configurator/tabs/mixer/#flap-to-elevator-compensation">flap-to-elevator compensation</a>
 so the airframe does not pitch when the flaps go down, or fly flaps in DAMPED.</p>
-<h3 id="rate-by-default">Rate by default<a class="headerlink" href="#rate-by-default" title="Permanent link">&para;</a></h3>
-<p><strong>Rate by default</strong> swaps the switch's meaning:</p>
-<table>
-<thead>
-<tr>
-<th>Rate by default</th>
-<th>RATE switch off</th>
-<th>RATE switch on</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Off (default)</td>
-<td>DAMPED</td>
-<td>RATE</td>
-</tr>
-<tr>
-<td>On</td>
-<td>RATE</td>
-<td>DAMPED</td>
-</tr>
-</tbody>
-</table>
-<p>Use it if you want the old rate-mode default with DAMPED available on a
-switch.</p>
 <h3 id="leveling-and-hold-modes">Leveling and hold modes<a class="headerlink" href="#leveling-and-hold-modes" title="Permanent link">&para;</a></h3>
 <p><a href="../../configurator/tabs/auxiliary/">ANGLE</a> and the modes that level with it (failsafe, GPS
 rescue, LOITER and RTH) close the roll and pitch loop on either base mode.
@@ -4134,22 +4090,17 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>0 / 0 / 0</td>
 <td>Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off</td>
 </tr>
-<tr>
-<td><code>rate_default</code></td>
-<td>global</td>
-<td>Off / On</td>
-<td>Off</td>
-<td>When On, RATE is the base mode and the RATE switch selects DAMPED</td>
-</tr>
 </tbody>
 </table>
 <p>These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
-gyro authority and I-term stick limit are on the
-<a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab; the global base
-mode settings are on <a href="../../configurator/tabs/configuration/#base-mode">Configuration</a>.
-Saving them is refused while the model is armed. Earlier snapshots had a
-separate <code>throw_expo</code> setting; it is removed and the throws use the shared
-axis expo above.</p>
+throws and shared expo are per rate profile and are on the
+<a href="../../configurator/tabs/rates/">Rates</a> tab; the gyro authority and I-term
+stick limit are per PID profile and are on the
+<a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab. Saving them is
+refused while the model is armed. <code>rate_default</code> was removed: RATE is
+selected only by the RATE switch. Earlier snapshots also had a separate
+<code>throw_expo</code> setting; it is removed and the throws use the shared axis expo
+above.</p>
 
 
 

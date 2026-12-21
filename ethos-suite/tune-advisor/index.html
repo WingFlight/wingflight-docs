@@ -4021,8 +4021,8 @@ measured on its own. This happens whether or not the Tune Advisor page is open.<
 <p>The page combines the flights like this:</p>
 <ol>
 <li>It starts from the <strong>newest</strong> flight and works backwards, up to 5 flights.</li>
-<li>It only combines flights flown on <strong>the same tune</strong> as the newest one: the same P, F, B, Relax and Rate % on
-   that axis, and the same throws and PID axis feel (gyro authority and I-term stick limit) on the profiles.
+<li>It only combines flights flown on <strong>the same tune</strong> as the newest one: the same P, F, B, Relax and Rate (°/s)
+   on that axis, and the same throws and PID axis feel (gyro authority and I-term stick limit) on the profiles.
    It stops at the first older flight with a different tune. Advice worked out from flights on an old tune
    would be advice for settings you no longer fly.</li>
 <li>Counts add up: seconds of data, stick releases, full-stick moments.</li>
@@ -4063,7 +4063,7 @@ of usable rate flight, from 2 of the 5 saved flights.</p>
 </tr>
 <tr>
 <td>Suggested changes</td>
-<td>Up to three changes, each named by the page and setting and in the units that page shows, for example <em>PIDs &gt; Roll &gt; F: 65 -&gt; 52</em> and <em>Rates &gt; Roll &gt; Rate %: 50 -&gt; 63</em>.</td>
+<td>Up to three changes, each named by the page and setting and in the units that page shows, for example <em>PIDs &gt; Roll &gt; F: 65 -&gt; 52</em> and <em>Rates &gt; Roll &gt; Rate °/s: 250 -&gt; 315</em>.</td>
 </tr>
 <tr>
 <td>Why</td>
@@ -4076,12 +4076,12 @@ of usable rate flight, from 2 of the 5 saved flights.</p>
 <p>The flight controller only measures. The advice is worked out on the radio, so it can be improved without a
 firmware update.</p>
 <ul>
-<li><strong>Turns faster or slower than asked</strong> (more than 15% off): change F and Rate % by the same amount in opposite
-  directions. The stick still moves the surfaces as far as before, but now asks for the rate the model really
-  flies. One step changes F by at most 20%, so you fly and check again rather than jump. If F would go outside
-  0-200 (the firmware's F range) or Rate % past 200, neither change is suggested.</li>
-<li><strong>Full stick asks for more roll rate than the model reaches</strong>, with the surfaces at their limit: lower Rate %
-  toward what the model reaches, by at most 20% per step, or add surface throw.</li>
+<li><strong>Turns faster or slower than asked</strong> (more than 15% off): change F and Rate (°/s) by the same amount in
+  opposite directions. The stick still moves the surfaces as far as before, but now asks for the rate the model
+  really flies. One step changes F by at most 20%, so you fly and check again rather than jump. If F would go
+  outside 0-200 (the firmware's F range) or Rate (°/s) past 1000 °/s, neither change is suggested.</li>
+<li><strong>Full stick asks for more roll rate than the model reaches</strong>, with the surfaces at their limit: lower Rate
+  (°/s) toward what the model reaches, by at most 20% per step, or add surface throw.</li>
 <li><strong>Stops bounce back 12% or more:</strong></li>
 <li>If the I-term pushes the model back after the stop, raise <em>Flight Feel &gt; Relax</em> by one.</li>
 <li>If F does not match yet, fix F first and check again.</li>
@@ -4092,7 +4092,7 @@ firmware update.</p>
     mechanics.</em> More P will not fix it.</li>
 <li><strong>Turns faster at high throttle than at low</strong> (or the reverse) by 25% or more is shown as a fact, with no change.</li>
 <li><strong>A change would go past a setting's limit</strong>: the page does not suggest it, or any change that goes with it
-  (F is never suggested without its Rate %). The reasons say <em>The change needed goes past a setting's
+  (F is never suggested without its Rate (°/s)). The reasons say <em>The change needed goes past a setting's
   limit.</em> Look for the cause outside the tune, for example surface throw or linkages.</li>
 </ul>
 <h2 id="applying-the-changes">Applying the changes<a class="headerlink" href="#applying-the-changes" title="Permanent link">&para;</a></h2>
@@ -4106,7 +4106,7 @@ each step as it runs:</p>
 <li><strong>Reading current settings</strong>: reads PIDs, Flight Feel and Rates from the flight controller. If a read fails,
    or a reply comes back short, it stops and nothing is changed.</li>
 <li>It checks that the flight controller still holds the tune the flights were flown with: the same PID and rate
-   profile, the same P, F, B, Relax and Rate % on that axis, and the same throws and PID axis feel (gyro
+   profile, the same P, F, B, Relax and Rate (°/s) on that axis, and the same throws and PID axis feel (gyro
    authority and I-term stick limit) when the history recorded them. If anything differs it stops, and nothing is
    changed. That happens if you changed a setting by hand, switched profile, or already applied this advice.
    It also stops if a new value is out of range or the model has been armed.</li>
@@ -4159,7 +4159,7 @@ new value. It is your record of what the advisor changed, so you can always set 
 <em>Rates</em> or <em>Flight Feel</em>. <strong>Tool</strong> does not erase it.</p>
 <h2 id="adjustment-functions">Adjustment functions<a class="headerlink" href="#adjustment-functions" title="Permanent link">&para;</a></h2>
 <p><a href="../../configurator/tabs/adjustments/">Adjustments</a> let you change settings from a switch or knob while flying.
-Several of them change exactly what the Tune Advisor measures and writes: P, F, Rate % and Relax per axis,
+Several of them change exactly what the Tune Advisor measures and writes: P, F, Rate (°/s) and Relax per axis,
 and the PID and rate profile. The firmware applies an adjustment straight away and saves it when you disarm.</p>
 <ul>
 <li><strong>Adjusting during a flight mixes two tunes.</strong> The flight controller checks the tune only when you arm. A
@@ -4177,7 +4177,7 @@ and the PID and rate profile. The firmware applies an adjustment straight away a
 </ul>
 <h2 id="profiles">Profiles<a class="headerlink" href="#profiles" title="Permanent link">&para;</a></h2>
 <p>The flight controller resets its measurements when it arms on a different PID or rate profile, throws or PID
-axis feel, and each saved flight records the P, F, B, Relax and Rate % it was flown with together with the
+axis feel, and each saved flight records the P, F, B, Relax and Rate (°/s) it was flown with together with the
 throws and axis feel. Flights are combined only when those values match, so switching to a profile with a
 different tune starts the advice again. Two profiles with identical values on an axis count as the same tune
 for that axis.</p>
@@ -4191,7 +4191,7 @@ CG, or after an in-flight adjustment.</p>
   formulas, and every parameter <strong>Save</strong> can write.</li>
 <li><a href="../../configurator/tabs/profiles/#pid-gains">Profiles: PID Gains</a> and
   <a href="../../configurator/tabs/profiles/#flight-feel">Flight Feel</a> for what P, F, B and Relax do.</li>
-<li><a href="../../configurator/tabs/rates/#rate-and-expo">Rates</a> for Rate %.</li>
+<li><a href="../../configurator/tabs/rates/#rate-and-expo">Rates</a> for Rate (°/s).</li>
 <li><a href="../../configurator/tabs/adjustments/#mapped-vs-stepped">Adjustments</a> for <em>Mapped</em> and <em>Stepped</em>.</li>
 </ul>
 
