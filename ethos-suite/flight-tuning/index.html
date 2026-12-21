@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1853,10 +1853,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#throws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throws
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#flight-feel" class="md-nav__link">
     <span class="md-ellipsis">
       
         Flight Feel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Mode
       
     </span>
   </a>
@@ -2332,14 +2354,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/traditional/" class="md-nav__link">
+      <a href="../../flight-modes/base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -3869,10 +3891,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#throws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throws
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#flight-feel" class="md-nav__link">
     <span class="md-ellipsis">
       
         Flight Feel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Mode
       
     </span>
   </a>
@@ -4014,13 +4058,26 @@ follows.</p>
 title shows its number).</p>
 <p><img alt="Rates page" src="../../assets/images/ethos-suite/rates.png" /></p>
 <p>See <a href="../../configurator/tabs/rates/#rate-shape-and-expo">Rates</a>.</p>
+<h2 id="throws">Throws<a class="headerlink" href="#throws" title="Permanent link">&para;</a></h2>
+<p>Throw and expo for roll, pitch and yaw, for the active rate profile (the
+title shows its number). They set the stick travel in <a href="../../flight-modes/base-mode/">DAMPED and
+RATE</a> and MANUAL. Needs firmware with MSP API
+22.17.</p>
+<p>See <a href="../../configurator/tabs/rates/#throws">Rates: Throws</a>.</p>
 <h2 id="flight-feel">Flight Feel<a class="headerlink" href="#flight-feel" title="Permanent link">&para;</a></h2>
 <p>Gain, Decay and Relax per axis, plus the overall Throttle and Speed gains.</p>
 <p><img alt="Flight Feel page" src="../../assets/images/ethos-suite/master_gains.png" /></p>
 <p>See <a href="../../configurator/tabs/profiles/#flight-feel">Profiles: Flight Feel</a>.</p>
+<h2 id="base-mode">Base Mode<a class="headerlink" href="#base-mode" title="Permanent link">&para;</a></h2>
+<p>Rate default, the flap interlock, and the per-axis gyro authority and I-term
+stick limit for the active PID profile (the title shows its number). Needs
+firmware with MSP API 22.17.</p>
+<p>See <a href="../../configurator/tabs/configuration/#base-mode">Configuration: Base Mode</a>,
+<a href="../../configurator/tabs/profiles/#axis-feel">Profiles: Axis feel</a> and
+<a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
 <h2 id="tune-advisor">Tune Advisor<a class="headerlink" href="#tune-advisor" title="Permanent link">&para;</a></h2>
 <p>Unlike the other pages, the Tune Advisor is the radio's own. While you fly in
-rate mode, the flight controller measures how the model answers the sticks,
+RATE mode, the flight controller measures how the model answers the sticks,
 and each time you disarm the radio stores that flight's results. Pick an axis
 to see how it responds and stops, and what the advisor suggests changing and
 why. <strong>Save</strong> writes the suggested changes for that axis to the flight

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2159,14 +2159,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/traditional/" class="md-nav__link">
+      <a href="../../flight-modes/base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -2688,6 +2688,17 @@
     <span class="md-ellipsis">
       
         Altitude estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dampedrate-base-mode-msp-api-2217" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAMPED/RATE base mode (MSP API 22.17)
       
     </span>
   </a>
@@ -3986,6 +3997,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#dampedrate-base-mode-msp-api-2217" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAMPED/RATE base mode (MSP API 22.17)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4409,6 +4431,104 @@ accelerometer, altitude is the filtered measurement on its own.</p>
 <p>A board without a barometer gets its altitude from GPS with the default
 <code>position_alt_source</code>. Before this, it had none unless the source was set to
 GPS only.</p>
+<h3 id="dampedrate-base-mode-msp-api-2217">DAMPED/RATE base mode (MSP API 22.17)<a class="headerlink" href="#dampedrate-base-mode-msp-api-2217" title="Permanent link">&para;</a></h3>
+<p>The DAMPED base mode adds per-rate-profile throws, per-PID-profile axis
+settings and the global base mode setup. See
+<a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
+<p>These are per rate profile (set them after selecting the rate profile; each is
+an array of roll, pitch and yaw values):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Range</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>throw</code></td>
+<td>10-100</td>
+<td>41,33,30</td>
+<td>Full-stick travel in DAMPED and MANUAL, percent of the PASSTHROUGH throw</td>
+</tr>
+<tr>
+<td><code>throw_expo</code></td>
+<td>0-100</td>
+<td>30,30,30</td>
+<td>Cubic expo on the stick path; 0 is linear</td>
+</tr>
+</tbody>
+</table>
+<p>These are per PID profile (arrays of roll, pitch and yaw values):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Range</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gyro_authority</code></td>
+<td>5-100</td>
+<td>40,40,40</td>
+<td>Cap on the P and D terms in DAMPED, percent of full surface travel; 100 leaves them uncapped</td>
+</tr>
+<tr>
+<td><code>iterm_stick_limit</code></td>
+<td>0-100</td>
+<td>0,0,0</td>
+<td>Stick deflection in RATE beyond which I stops building, fading out from half the limit; 0 is off</td>
+</tr>
+</tbody>
+</table>
+<p>These are global:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Range</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rate_default</code></td>
+<td>OFF / ON</td>
+<td>OFF</td>
+<td>When ON, RATE is the base mode and the RATE switch selects DAMPED</td>
+</tr>
+<tr>
+<td><code>flap_channel</code></td>
+<td>0-255</td>
+<td>0</td>
+<td>Flap interlock channel: 0 auto (the flap compensation rule's input), 1-24 a channel, 255 none</td>
+</tr>
+<tr>
+<td><code>flap_retracted</code></td>
+<td>-100 to 100</td>
+<td>-100</td>
+<td>Flap channel position with the flaps up, percent</td>
+</tr>
+<tr>
+<td><code>flap_threshold</code></td>
+<td>1-100</td>
+<td>10</td>
+<td>Movement from retracted that counts as deployed, percent</td>
+</tr>
+</tbody>
+</table>
+<p>The F gains (<code>roll_f_gain</code>, <code>pitch_f_gain</code>, <code>yaw_f_gain</code>) are now 0-200 and
+read as the feed-forward match in percent; saved values above 200 are clamped
+on load. <strong>TRADITIONAL</strong> (box 65) is retired and <strong>RATE</strong> is box 66; a
+leftover TRADITIONAL switch assignment is cleared when the configuration
+loads. A backup made before MSP API 22.17 does not contain these settings;
+they take their defaults.</p>
 <h2 id="debug-modes">Debug modes<a class="headerlink" href="#debug-modes" title="Permanent link">&para;</a></h2>
 <p><code>debug_mode</code> modes that no longer record anything are named <code>UNUSED_&lt;n&gt;</code>,
 where <code>&lt;n&gt;</code> is the mode's number. The numbers are unchanged, so older logs
@@ -4466,7 +4586,9 @@ is rejected as an invalid value. Set <code>debug_mode = NONE</code> instead.</p>
 </table>
 <p>For Wingflight's own diagnostics use <code>ATTHOLD</code>, <code>TVHOLD</code>,
 <code>AIRBORNE</code>, <code>ALTITUDE</code>, <code>GAIN_ATTEN</code>, <code>SNAP_RELAX</code> or <code>PROP_HANG</code>. The first two log one axis at a
-time, picked with <code>debug_axis</code>.</p>
+time, picked with <code>debug_axis</code>. With MSP API 22.17, <code>ITERM_RELAX</code> field 7 is
+P's share of the setpoint in use (x1000), and <code>SETPOINT</code> field 6 is the throw
+setpoint.</p>
 <p><code>GAIN_ATTEN</code> shows the throttle (TPA) and GPS speed (SPA) gain attenuation
 that scales P, D, F and B (their product is floored at 25%):</p>
 <table>
@@ -4545,7 +4667,7 @@ that scales P, D, F and B (their product is floored at 25%):</p>
 </tr>
 <tr>
 <td>2</td>
-<td>Vertical speed, cm/s</td>
+<td>Smoothed vertical speed, cm/s</td>
 </tr>
 <tr>
 <td>3</td>
@@ -4558,6 +4680,10 @@ that scales P, D, F and B (their product is floored at 25%):</p>
 <tr>
 <td>5</td>
 <td>Plain rate flight (1 = no leveling or hold mode active)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Yaw I-term relax during a fast torque roll, x1000</td>
 </tr>
 </tbody>
 </table>

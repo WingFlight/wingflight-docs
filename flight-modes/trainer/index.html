@@ -16,14 +16,14 @@
         <link rel="prev" href="../auto-trim/">
       
       
-        <link rel="next" href="../traditional/">
+        <link rel="next" href="../base-mode/">
       
       
         
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2261,14 +2261,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../traditional/" class="md-nav__link">
+      <a href="../base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -3856,16 +3856,16 @@ self-leveling. It is the closest Wingflight equivalent to the behavior Spektrum
 calls SAFE Intermediate or Envelope mode. This is a behavioral comparison,
 not an implementation of Spektrum's proprietary controller.</p>
 <h2 id="flying-with-trainer">Flying with Trainer<a class="headerlink" href="#flying-with-trainer" title="Permanent link">&para;</a></h2>
-<p>Inside the configured limits, the sticks command rotation rate as in normal
-stabilized rate flight. Use aileron to establish a bank, center it to stop
+<p>Inside the configured limits, the sticks command rotation rate as in RATE
+flight. Use aileron to establish a bank, center it to stop
 commanding roll, and apply opposite aileron to roll out. Centering the sticks
 does not command wings-level flight or capture an ATT HOLD target.</p>
 <p>Near a limit, Trainer uses the current gyro rate to anticipate overshoot and
 intervenes against commands that would carry the aircraft farther out. If an
 angle is already beyond the limit, it commands a return toward the boundary.
 Pilot input that helps return remains available.</p>
-<p>Trainer uses the normal rate PID controller. Each axis keeps normal I-term
-decay while its rate command passes through unchanged, including stronger
+<p>Trainer uses the RATE PID controller. Each axis keeps its I-term decay
+while its rate command passes through unchanged, including stronger
 pilot input back into the envelope. I-term decay is suspended only on an
 axis whose command the limiter is changing, so it can sustain the correction
 at the limit.</p>
@@ -4001,13 +4001,13 @@ output, so cutting throttle does not disable its limits during a glide.</p>
         
         
           
-          <a href="../traditional/" class="md-footer__link md-footer__link--next" aria-label="Next: Traditional">
+          <a href="../base-mode/" class="md-footer__link md-footer__link--next" aria-label="Next: DAMPED and RATE">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Traditional
+                DAMPED and RATE
               </div>
             </div>
             <div class="md-footer__button md-icon">

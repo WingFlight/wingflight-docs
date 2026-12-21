@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2164,14 +2164,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../traditional/" class="md-nav__link">
+      <a href="../base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -3827,16 +3827,20 @@ torque can roll the model again. It is on by default.</p>
 <ul>
 <li><strong>Detection.</strong> A hang is all of these at once, for half a second:</li>
 <li>the nose within the <strong>Angle</strong> of straight up,</li>
-<li>the model neither climbing nor sinking faster than 2 m/s, which is what
-    tells a hang from a vertical up-line,</li>
+<li>the model neither climbing nor sinking faster than 2 m/s (vertical speed
+    is smoothed over about a second first, so a barometer's short swings do
+    not hide the hang), which is what tells a hang from a vertical up-line,</li>
 <li>plain rate flight: not Angle mode, Attitude Hold, Trainer, GPS Rescue,
     RTH, Loiter or failsafe, which all need the roll I-term to hold their
     target.</li>
 <li><strong>While hanging.</strong> Roll I stops building up, and the roll I it was already
   holding drains away over about half a second, so the ailerons stop holding
   the model against the torque. P and the stick still work: you can stop or
-  steer the torque roll, and a gust is still damped. Roll only: the rudder
-  and elevator keep steering the nose.</li>
+  steer the torque roll, and a gust is still damped. During a fast torque
+  roll (over 200°/s) yaw I also stops building, because coning makes the
+  roll rate look like yaw rate to the gyro; the yaw I already held is kept,
+  so existing rudder trim stays, and the rudder and stick still steer the
+  nose.</li>
 <li><strong>Exit.</strong> When the hang ends, the roll I-term comes back over the
   <strong>Fade-out</strong> time.</li>
 </ul>

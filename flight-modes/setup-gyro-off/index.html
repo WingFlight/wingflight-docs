@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://doc.wingflight.org/flight-modes/setup-gyro-off/">
       
       
-        <link rel="prev" href="../traditional/">
+        <link rel="prev" href="../base-mode/">
       
       
         <link rel="next" href="../ready-to-arm-wiggle/">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2164,14 +2164,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../traditional/" class="md-nav__link">
+      <a href="../base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -2263,22 +2263,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#manual-stabilization-off-same-sticks" class="md-nav__link">
+  <a href="#manual-stabilization-off-same-stick-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        MANUAL: stabilization off, same sticks
+        MANUAL: stabilization off, same stick path
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="MANUAL: stabilization off, same sticks">
+    <nav class="md-nav" aria-label="MANUAL: stabilization off, same stick path">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#why-manual-looks-smaller-than-normal-mode-on-the-bench" class="md-nav__link">
+  <a href="#manual-and-damped-on-the-bench" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why MANUAL looks smaller than normal mode on the bench
+        MANUAL and DAMPED on the bench
       
     </span>
   </a>
@@ -3787,22 +3787,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#manual-stabilization-off-same-sticks" class="md-nav__link">
+  <a href="#manual-stabilization-off-same-stick-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        MANUAL: stabilization off, same sticks
+        MANUAL: stabilization off, same stick path
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="MANUAL: stabilization off, same sticks">
+    <nav class="md-nav" aria-label="MANUAL: stabilization off, same stick path">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#why-manual-looks-smaller-than-normal-mode-on-the-bench" class="md-nav__link">
+  <a href="#manual-and-damped-on-the-bench" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why MANUAL looks smaller than normal mode on the bench
+        MANUAL and DAMPED on the bench
       
     </span>
   </a>
@@ -3869,8 +3869,8 @@ one of them is the right place to set up your surface throws.</p>
 </tr>
 <tr>
 <td><strong>MANUAL</strong></td>
-<td>Your rates and expo, no gyro</td>
-<td>Less than full travel, set by F and the rates</td>
+<td>Your throw and expo, no gyro</td>
+<td>The axis throw, as a percentage of full travel</td>
 </tr>
 </tbody>
 </table>
@@ -3903,31 +3903,28 @@ and yaw mixer inputs (the min and max set with the CLI <code>mixer input</code>
 command). That is deliberate, so a bail-out always has the full throw. If you
 tightened one of those limits, it only applies in the stabilized modes. Servo
 <strong>Min</strong> / <strong>Max</strong> still apply in every mode.</p>
-<h2 id="manual-stabilization-off-same-sticks">MANUAL: stabilization off, same sticks<a class="headerlink" href="#manual-stabilization-off-same-sticks" title="Permanent link">&para;</a></h2>
-<p>MANUAL keeps your rates and expo but drops the gyro correction. It flies
-the feedforward (F) part of normal flight on its own:</p>
+<h2 id="manual-stabilization-off-same-stick-path">MANUAL: stabilization off, same stick path<a class="headerlink" href="#manual-stabilization-off-same-stick-path" title="Permanent link">&para;</a></h2>
+<p>MANUAL uses the same stick path as DAMPED with the gyro correction removed:
+full stick moves the surface by the axis <strong>throw</strong>, shaped by <strong>throw expo</strong>.</p>
 <ul>
-<li>Full-stick throw is <code>F × full-stick rate</code>. With the default F (75) and
-  rates (250 °/s roll and pitch, 350 °/s yaw), that is about 47% of full
-  travel on roll and pitch and 66% on yaw.</li>
-<li>It never drops below 30% of full travel at full stick, whatever F, the
-  rates or an in-flight adjustment are set to.</li>
+<li>The throw is a percentage of the PASSTHROUGH travel. The defaults are 41%
+  roll, 33% pitch and 30% yaw, with 30% expo.</li>
+<li>It does not depend on F, the rates, the master gain or an in-flight
+  adjustment.</li>
 <li>Throttle and GPS speed attenuation do not reduce it.</li>
+<li>Set the throws on the <a href="../../configurator/tabs/rates/#throws">Rates tab</a> or
+  the Ethos <strong>Throws</strong> page. Because throw is its own setting, set each
+  servo's travel in PASSTHROUGH first, then choose how much of it each axis
+  should use in DAMPED and MANUAL.</li>
 </ul>
-<p>Because its throw follows F and the rates, don't use MANUAL to measure or
-set throws.</p>
-<h3 id="why-manual-looks-smaller-than-normal-mode-on-the-bench">Why MANUAL looks smaller than normal mode on the bench<a class="headerlink" href="#why-manual-looks-smaller-than-normal-mode-on-the-bench" title="Permanent link">&para;</a></h3>
-<p>On the bench, normal mode moves the surfaces further than MANUAL, and
-the gap grows while you hold the stick. Normal mode adds P and I to F, and
-a model sitting still never rotates at the commanded rate, so P keeps
-pushing and I keeps building. With the default tune, roll and pitch go from
-about 0.55 to about 0.70 of full travel within a fraction of a second, and
-yaw goes straight to full travel.</p>
-<p>In flight the aircraft does rotate, P and I fall away, and normal mode
-settles close to F × rate. That is what MANUAL gives, so the two feel
-alike in the air. If normal mode still needs much more deflection than
-MANUAL to reach the commanded rate in flight, F is too low for that
-aircraft. See <a href="../../configurator/tabs/profiles/#f-and-manual-mode">Profiles</a>.</p>
+<h3 id="manual-and-damped-on-the-bench">MANUAL and DAMPED on the bench<a class="headerlink" href="#manual-and-damped-on-the-bench" title="Permanent link">&para;</a></h3>
+<p>DAMPED and MANUAL use the same stick path. DAMPED adds the gyro's damping,
+which only reacts when the model moves and is capped by the axis gyro
+authority; on a stationary bench the two look the same. In flight DAMPED can
+add surface deflection to stop rotation, up to the gyro authority. If DAMPED
+is not holding the rotation you want, check the <a href="../base-mode/#damped">throws</a>
+before changing PID gains: the gains do not change the stick's travel in
+DAMPED. See <a href="../base-mode/">DAMPED and RATE</a>.</p>
 <p>The I-term is not built up while PASSTHROUGH or MANUAL is active, so
 switching back to a stabilized mode doesn't kick the aircraft.</p>
 <h2 id="the-setup-state">The setup state<a class="headerlink" href="#the-setup-state" title="Permanent link">&para;</a></h2>
@@ -3980,7 +3977,7 @@ or motor test override. While it lasts:</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../traditional/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Traditional">
+          <a href="../base-mode/" class="md-footer__link md-footer__link--prev" aria-label="Previous: DAMPED and RATE">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3990,7 +3987,7 @@ or motor test override. While it lasts:</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Traditional
+                DAMPED and RATE
               </div>
             </div>
           </a>

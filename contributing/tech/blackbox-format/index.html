@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2159,14 +2159,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/traditional/" class="md-nav__link">
+      <a href="../../../flight-modes/base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -5574,6 +5574,10 @@ H gyro.scale:0x3d79c190
 H acc_1G:4096
 H vbatscale:110
 </code></pre></div>
+<p>WingFlight's own headers include <code>throw</code> and <code>throw_expo</code> (per rate
+profile), <code>base_mode</code>, <code>iterm_stick_limit</code> and <code>gyro_authority</code>; the firmware
+source (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/blackbox/blackbox.c">blackbox.c</a>)
+is the reference for the full set.</p>
 <h3 id="log-payload">Log payload<a class="headerlink" href="#log-payload" title="Permanent link">&para;</a></h3>
 <p>The log payload is a concatenated sequence of logged frames. Each frame type which is present in the log payload must
 have been previously described in the log header (with Frame X name, etc. headers). Each frame begins with a single

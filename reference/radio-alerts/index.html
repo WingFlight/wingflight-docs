@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2159,14 +2159,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/traditional/" class="md-nav__link">
+      <a href="../../flight-modes/base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -4062,15 +4062,15 @@ it starts" and "When it clears" are the callouts.</p>
 </tbody>
 </table>
 <h3 id="out-of-trim">Out of trim<a class="headerlink" href="#out-of-trim" title="Permanent link">&para;</a></h3>
-<p>In normal (rate) flight, the stabiliser's I-term quietly holds whatever
+<p>In RATE flight, the stabiliser's I-term quietly holds whatever
 steady control surface deflection the model needs. A model that is out of
 trim still flies straight, and a trim press seems to do nothing, because the
-I-term backs off by the same amount. Manual and Passthrough don't use the
-I-term, so the missing trim shows up there: the model pitches, rolls or yaws
-away as soon as you switch.</p>
+I-term backs off by the same amount. DAMPED has no I-term, and Manual and
+Passthrough don't use it, so the missing trim shows up there: the model
+pitches, rolls or yaws away as soon as you switch.</p>
 <p>The flight controller watches the I-term while you fly hands-off and roughly
-level in a stabilised rate mode (not Angle, Attitude Hold, GPS modes, Manual
-or Passthrough). Each axis counts only while its stick is centred and the
+level in RATE (not DAMPED, Angle, Attitude Hold, GPS modes, Manual or
+Passthrough). Each axis counts only while its stick is centred and the
 model isn't rotating on it. If an axis's I-term holds more than about 4% of
 full surface travel, the callout tells you which way to trim. Once every axis
 is back below about 2%, you hear "Trim OK".</p>
@@ -4125,7 +4125,7 @@ chatter.</p>
 </tr>
 <tr>
 <td>"Control limit"</td>
-<td>The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in normal flight, increase the surface throws or reduce the gains.</td>
+<td>The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in flight, increase the <a href="../../configurator/tabs/rates/#throws">throws</a> or reduce the gains.</td>
 </tr>
 </tbody>
 </table>
@@ -4144,8 +4144,8 @@ chatter.</p>
 <td>The model is armed or disarmed.</td>
 </tr>
 <tr>
-<td>Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Normal", …)</td>
-<td>The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. "Traditional" is announced when it's switched on.</td>
+<td>Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Damped", "Rate", …)</td>
+<td>The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage.</td>
 </tr>
 <tr>
 <td>"Setup"</td>

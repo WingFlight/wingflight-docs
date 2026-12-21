@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1185,6 +1185,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#throws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throws
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dynamics-expert-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2250,14 +2261,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/traditional/" class="md-nav__link">
+      <a href="../../../flight-modes/base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -3793,6 +3804,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#throws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throws
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dynamics-expert-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3897,6 +3919,43 @@ that's easy to get backwards:</p>
 </tr>
 </tbody>
 </table>
+<h2 id="throws">Throws<a class="headerlink" href="#throws" title="Permanent link">&para;</a></h2>
+<p>The <strong>Throws</strong> table below the rates sets the stick throw and expo for the
+active rate profile, in both <strong>DAMPED</strong> (the default base mode) and
+<strong>MANUAL</strong>. See <a href="../../../flight-modes/base-mode/">DAMPED and RATE</a> for how the
+base mode uses them.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Range</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Throw [%]</strong></td>
+<td>10-100</td>
+<td>41 roll, 33 pitch, 30 yaw</td>
+<td>Full-stick surface travel, as a percentage of the PASSTHROUGH throw</td>
+</tr>
+<tr>
+<td><strong>Expo [%]</strong></td>
+<td>0-100</td>
+<td>30</td>
+<td>Cubic expo on the stick path; 0 is linear and higher values soften the centre</td>
+</tr>
+</tbody>
+</table>
+<p>The throws belong to the active rate profile, like the rates and expo above.
+In DAMPED and MANUAL the stick moves the surface through the throw and the
+PID gains do not change that travel; in RATE the same throw sets the
+feedforward match. Set each servo's full travel in PASSTHROUGH first, then
+choose the axis throws here.</p>
+<p>This table needs firmware with MSP API 22.17. The firmware clamps values to
+the ranges above, applies changes straight away, and refuses a save while the
+model is armed.</p>
 <h2 id="dynamics-expert-mode">Dynamics (expert mode)<a class="headerlink" href="#dynamics-expert-mode" title="Permanent link">&para;</a></h2>
 <p>A few extra per-axis shaping options live under Dynamics, hidden unless
 expert mode is on:</p>

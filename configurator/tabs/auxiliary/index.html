@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2233,14 +2233,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/traditional/" class="md-nav__link">
+      <a href="../../../flight-modes/base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -3806,6 +3806,10 @@ supported by the firmware.</p>
 <p>Each mode card shows the live channel position (a marker on the slider) so
 you can confirm a switch flip actually lands inside the range you've set,
 without needing to fly to find out.</p>
+<p><strong>RATE</strong> (box 66) selects the RATE base mode; with the switch off the
+aircraft flies DAMPED. <strong>TRADITIONAL</strong> is retired: its box is reserved and a
+leftover TRADITIONAL assignment is cleared when the configuration loads. See
+<a href="../../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
 <h2 id="ranges-and-links">Ranges and Links<a class="headerlink" href="#ranges-and-links" title="Permanent link">&para;</a></h2>
 <p>A mode activates from one of two kinds of assignment, and a single mode can
 have several of either:</p>
@@ -3827,7 +3831,7 @@ conditions are true, or when <em>at least one</em> OR condition is true.</p>
 Save.</p>
 <h2 id="choosing-a-training-mode">Choosing a training mode<a class="headerlink" href="#choosing-a-training-mode" title="Permanent link">&para;</a></h2>
 <p>Use <strong>ANGLE</strong> for stick-commanded attitude and a return toward level when the
-sticks are centered. Use <strong>TRAINER</strong> for normal rate control with pitch/bank
+sticks are centered. Use <strong>TRAINER</strong> for rate control with pitch/bank
 limits and no self-leveling. See <a href="../../../flight-modes/trainer/">Trainer Mode</a>
 for a comparison and setup instructions.</p>
 <p>TRAINER is available without Expert Mode in updated Configurators; older

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2222,14 +2222,14 @@
   
   
     <li class="md-nav__item">
-      <a href="traditional/" class="md-nav__link">
+      <a href="base-mode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Traditional
+    DAMPED and RATE
   
 
     
@@ -3802,12 +3802,12 @@ helicopter-focused mode set.</p>
 <td>Rate control with pitch/bank limits, without self-leveling</td>
 </tr>
 <tr>
-<td><a href="traditional/">Traditional</a></td>
-<td>Zeroes the I-term for a snappy, no-hold rate-gyro feel, layered on top of any other stabilization</td>
+<td><a href="base-mode/">DAMPED and RATE</a></td>
+<td>The base mode: DAMPED (default) moves the surfaces through the throws with the gyro only damping, and RATE commands a rotation rate, blocked while the flaps are deployed</td>
 </tr>
 <tr>
 <td><a href="setup-gyro-off/">Passthrough and Manual</a></td>
-<td>PASSTHROUGH sends raw stick to the surfaces at full travel, for setting throws; MANUAL keeps your rates and expo with stabilization off</td>
+<td>PASSTHROUGH sends raw stick to the surfaces at full travel, for setting servo travel; MANUAL keeps your throw and expo with stabilization off</td>
 </tr>
 <tr>
 <td><a href="ready-to-arm-wiggle/">Ready-to-Arm Wiggle</a></td>
@@ -3855,8 +3855,8 @@ Disarm after landing to restore ground behavior; landing while still armed
 does not automatically clear the flight state.</p>
 <p>This changes the flight evidence, not the controllers: ANGLE, Attitude
 Hold and TV hold retain their existing 25% correction before flight is
-detected. Normal rate/manual control and Trainer do not use this
-state. Normal rate stabilization is available before flight detection.</p>
+detected. DAMPED and RATE control and MANUAL do not use this state.
+DAMPED and RATE stabilization is available before flight detection.</p>
 <p>The thresholds need bench and flight validation. Hand movement following a
 stick command can imitate flight, while a launch without a qualifying command
 and response can remain undetected. Do not rely on this as a ground safety
