@@ -2188,14 +2188,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/auto-trim/" class="md-nav__link">
+      <a href="../../../flight-modes/trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -3823,9 +3823,8 @@ reconnecting the Configurator. Useful for fine-tuning while flying, or for
 A/B comparing two settings values in the air.</p>
 <p><img alt="Adjustments tab" src="../../../assets/images/configurator-adjustments.png" /></p>
 <p>Adjustable functions are grouped by category -- <a href="../profiles/#flight-feel">Flight Feel</a>
-(Master Gain, I-Term Decay and I-Term Relax), <a href="../servos/#trimming-in-flight">Servo Trims</a>
-(roll/pitch/yaw), Accelerometer Trim, Setpoint Boost, PID/Rate/TV Profile
-switching, <a href="../mixer/#rule-roles">Mixer</a> (Flap Compensation Gain,
+(Master Gain, I-Term Decay and I-Term Relax), Accelerometer Trim, Setpoint Boost,
+PID/Rate/TV Profile switching, <a href="../mixer/#rule-roles">Mixer</a> (Flap Compensation Gain,
 Differential Thrust Yaw Gain), and others -- and any function currently
 under live adjustment control shows its effective value on the owning tab
 while the switch/channel is active.</p>
@@ -3876,10 +3875,6 @@ the value up and down by one step every loop, which would otherwise cause a
 config write, a beep and a blackbox event each time and make PID values
 wander. Deliberate, slow movement still gets through, because the reference
 only moves once that small window is exceeded. Stepped is not affected.</p>
-<p>For <a href="../servos/#trim">Servo Trims</a> the two modes differ in more than how
-you drive them: Stepped changes the servo's saved trim, one step per press,
-while Mapped sets a live trim that is never saved. Neither changes the
-servo's Mid, and both together are limited to 20% of the servo's Scale.</p>
 
 
 

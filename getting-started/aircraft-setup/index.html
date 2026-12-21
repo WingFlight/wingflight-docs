@@ -2260,14 +2260,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/auto-trim/" class="md-nav__link">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -4055,12 +4055,12 @@ through the receiver.</p>
 <td>Tilt the model by hand: the surfaces should push back toward level.</td>
 </tr>
 <tr>
-<td>14. Trim and gain</td>
-<td>Choose how you will trim, and put the stabilizer gain on a knob. See <a href="#radio-mixes-for-a-gain-knob-and-mode-switches">Radio mixes</a>.</td>
+<td>14. Gain</td>
+<td>Put the stabilizer gain on a knob. See <a href="#radio-mixes-for-a-gain-knob-and-mode-switches">Radio mixes</a>.</td>
 </tr>
 <tr>
 <td>15. Mode switches</td>
-<td>Put ARM, and any other modes you want, on switches. Only ARM is required.</td>
+<td>Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both.</td>
 </tr>
 <tr>
 <td>16. Flying style</td>
@@ -4072,6 +4072,10 @@ through the receiver.</p>
 </tr>
 </tbody>
 </table>
+<p>The Mode switches step groups <strong>RATE</strong> and <strong>TRIM CAPTURE</strong> together because
+RATE needs Trim Capture: capture the radio trim in MANUAL or DAMPED and RATE
+uses it as a surface offset instead of reading it as a rotation command. See
+<a href="../../flight-modes/trim-capture/">Trim Capture</a>.</p>
 <h2 id="servo-bus">Servo bus<a class="headerlink" href="#servo-bus" title="Permanent link">&para;</a></h2>
 <p>A flight controller has a fixed number of servo pins. Servos on an <strong>F.Bus</strong>
 or <strong>SBUS</strong> line plug into a serial port instead, which gives the model more
@@ -4149,7 +4153,7 @@ in the ESC's settings.</p>
 channel</strong>. The wizard's <strong>Detect</strong> and <strong>Assign</strong> buttons watch the channels,
 so without that mix they find nothing. This is the most common reason the gain
 knob or a mode switch "doesn't work".</p>
-<p><img alt="The radio mix guide on the Trim and gain step" src="../../assets/images/configurator-wizard-radio-mix.png" /></p>
+<p><img alt="The radio mix guide on the Gain step" src="../../assets/images/configurator-wizard-radio-mix.png" /></p>
 <p>Both steps show how, with Ethos as the example. On the radio:</p>
 <ol>
 <li><strong>Model → Mixes</strong>: press <strong>+</strong> and choose <strong>Free mix</strong>.</li>
@@ -4162,8 +4166,6 @@ knob or a mode switch "doesn't work".</p>
 press <strong>Assign</strong> and flick the switch to its on position.</p>
 <p>On other radios (EdgeTX, OpenTX, Jeti and so on) do the same: one mix per
 control, with the control as its source and a spare channel as its output.</p>
-<p>The trim options on the Trim and gain step have their own radio guide on the
-step itself.</p>
 <h2 id="after-the-wizard">After the wizard<a class="headerlink" href="#after-the-wizard" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Take a <a href="../backup-and-restore/">backup</a> before you start tuning.</li>

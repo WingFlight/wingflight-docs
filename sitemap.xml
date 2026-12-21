@@ -245,10 +245,6 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://doc.wingflight.org/flight-modes/auto-trim/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
          <loc>https://doc.wingflight.org/flight-modes/backup-rx-input/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -290,6 +286,10 @@
     </url>
     <url>
          <loc>https://doc.wingflight.org/flight-modes/trainer/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://doc.wingflight.org/flight-modes/trim-capture/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

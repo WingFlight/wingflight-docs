@@ -2108,14 +2108,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../auto-trim/" class="md-nav__link">
+      <a href="../trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -2245,6 +2245,17 @@
   
     <nav class="md-nav" aria-label="RATE">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rate-trim-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RATE + TRIM CAPTURE
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#rate-by-default" class="md-nav__link">
@@ -3821,6 +3832,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#rate-trim-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RATE + TRIM CAPTURE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#rate-by-default" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3963,9 +3985,19 @@ and B as before, with two differences:</p>
 </ul>
 <p>The RATE box is permanent ID 66 (flight mode bit 15). Assign <strong>RATE</strong> on the
 <a href="../../configurator/tabs/auxiliary/">Modes</a> tab, or choose it in the Setup
-Wizard. <strong>TRADITIONAL</strong> is retired: its box ID 65 and bit 14 stay reserved,
-and a leftover TRADITIONAL switch assignment is cleared when the
-configuration loads.</p>
+Wizard. <strong>TRADITIONAL</strong> is retired: its box ID 65 and bit 14 stay reserved, and
+a leftover TRADITIONAL switch assignment is cleared when the configuration
+loads.</p>
+<h3 id="rate-trim-capture">RATE + TRIM CAPTURE<a class="headerlink" href="#rate-trim-capture" title="Permanent link">&para;</a></h3>
+<p>If you fly RATE, set up <a href="../trim-capture/">Trim Capture</a> alongside it, on its
+own switch. The Configurator groups <strong>RATE</strong> and <strong>TRIM CAPTURE</strong> together on
+the Modes tab and in the Setup Wizard for this reason.</p>
+<p>RATE reads the stick as a rotation command, so a radio trim offset would keep
+commanding a turn. Trim Capture records the radio trim in MANUAL or DAMPED and
+applies it as a surface offset on the flight controller. The RATE stick input
+then sits at center with the surfaces trimmed, so radio trim is not read as a
+rotation command. The capture does not run in RATE, and the captured offset
+stays in RAM until restart.</p>
 <h3 id="rate-by-default">Rate by default<a class="headerlink" href="#rate-by-default" title="Permanent link">&para;</a></h3>
 <p><strong>Rate by default</strong> swaps the switch's meaning:</p>
 <table>
@@ -4017,8 +4049,7 @@ only while holding or limiting. Neither is interlocked with the flaps.</p>
 <p>Changes between DAMPED and RATE fade over 150 ms, so no surface steps when the
 mode changes. Once I has faded out in DAMPED it is cleared, so engaging RATE
 or a hold starts from zero rather than a stale trim.</p>
-<p>The <a href="../../ethos-suite/tune-advisor/">Tune Advisor</a> and the out-of-trim trim
-monitor only measure in RATE.</p>
+<p>The <a href="../../ethos-suite/tune-advisor/">Tune Advisor</a> only measures in RATE.</p>
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

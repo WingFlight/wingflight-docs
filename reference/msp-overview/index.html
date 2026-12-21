@@ -2103,14 +2103,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/auto-trim/" class="md-nav__link">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -3784,12 +3784,11 @@ Configurator build supports, the Configurator falls back to
 <a href="../../getting-started/first-connection/">CLI-only mode</a> rather than assuming
 MSP compatibility it can't verify.</p>
 <h2 id="version-compatibility">Version compatibility<a class="headerlink" href="#version-compatibility" title="Permanent link">&para;</a></h2>
-<p>Additive changes, such as a new read-only command, don't change the API
-version: firmware that lacks a command answers it as unsupported, which is
-how the Configurator tells. <code>MSP_SERVO_TRIM</code>, which reports the live runtime
-servo trim, works this way. Appending fields to the end of a reply is
-additive too: firmware with saved servo trims appends them to
-<code>MSP_SERVO_TRIM</code>, and the Configurator tells from the reply length.</p>
+<p>Additive changes, such as a new read-only command or an optional field at
+the end of a reply, don't change the API version: firmware that lacks a
+command answers it as unsupported, which is how the Configurator tells, and
+a client reads an appended field only when the reply is long enough to
+carry it.</p>
 <p>Changes to an existing message's layout are different, because an old client
 would misparse the reply, or write shifted bytes into a profile. Those bump
 the API version and the client picks the layout from it. Snapshot <strong>0.0.25</strong>
@@ -3804,9 +3803,10 @@ mode settings and status) and <code>MSP2_WING_SET_BASE_MODE_CONFIG</code> (0x5F3
 write them; refused while armed), retires the TRADITIONAL mode in favour of
 RATE (box 66), and changes the F gain to 0–200%. See
 <a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
-<p>Commands for features that were removed (VTX, camera control and the
-rangefinder) are gone too, so <code>MSP_SONAR_ALTITUDE</code> and the others now answer
-as unsupported instead of returning a constant.</p>
+<p>Commands for features that were removed (VTX, camera control, the
+rangefinder and the servo trims) are gone too, so <code>MSP_SONAR_ALTITUDE</code>,
+<code>MSP_SERVO_TRIM</code> and the others now answer as unsupported instead of
+returning a constant. Their command IDs are not reused.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A full MSP command reference is planned as the project stabilizes --

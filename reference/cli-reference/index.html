@@ -2103,14 +2103,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/auto-trim/" class="md-nav__link">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -4825,7 +4825,7 @@ sets one:</p>
 </tbody>
 </table>
 <p>The signal sent to a servo stays within 880-2159 µs. <code>servo status</code>,
-<code>servo override</code>, <code>servo trim</code> and <code>servo name</code> use the same index.</p>
+<code>servo override</code> and <code>servo name</code> use the same index.</p>
 <p><code>servo name</code> lists the servos that have a name, <code>servo name &lt;index&gt; &lt;name&gt;</code>
 sets one and <code>servo name &lt;index&gt;</code> clears it. A name is up to 8 printable
 characters and may contain spaces:</p>
@@ -4856,9 +4856,9 @@ include them.</p>
 <p class="admonition-title">Backups from before MSP API 22.16</p>
 <p>The <code>servo</code> line had a ninth value, a rate per servo, between <code>&lt;rpos&gt;</code>
 and <code>&lt;speed&gt;</code>. Such a line is still accepted and its rate is ignored.
-<code>bus_servo_clone_pwm</code> no longer exists. A <code>servo</code>, <code>servo trim</code> or
-<code>mixer rule</code> line that names servo 9 or above meant a bus channel 8
-lower than it does now, so don't paste those lines back as they are.</p>
+<code>bus_servo_clone_pwm</code> no longer exists. A <code>servo</code> or <code>mixer rule</code> line
+that names servo 9 or above meant a bus channel 8 lower than it does
+now, so don't paste those lines back as they are.</p>
 </div>
 <h2 id="mixer-rules">Mixer rules<a class="headerlink" href="#mixer-rules" title="Permanent link">&para;</a></h2>
 <p>The <code>mixer rule</code> command takes an optional last argument, the rule's

@@ -2103,14 +2103,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/auto-trim/" class="md-nav__link">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -4457,7 +4457,7 @@ as a signed number.</p>
 </tr>
 <tr>
 <td>22-23</td>
-<td>Auto Trim: 0 idle, 1 capturing, 2 captured, saved on disarm</td>
+<td>Trim Capture: 0 idle, 1 capturing, 2 captured (in RAM until restart)</td>
 </tr>
 <tr>
 <td>24</td>
@@ -4539,16 +4539,8 @@ as a signed number.</p>
 <td>Motor RPM telemetry present</td>
 </tr>
 <tr>
-<td>23-24</td>
-<td>Out of trim, roll: 0 in trim, 1 trim right, 2 trim left</td>
-</tr>
-<tr>
-<td>25-26</td>
-<td>Out of trim, pitch: 0 in trim, 1 trim nose up, 2 trim nose down</td>
-</tr>
-<tr>
-<td>27-28</td>
-<td>Out of trim, yaw: 0 in trim, 1 trim right, 2 trim left</td>
+<td>23-28</td>
+<td>Spare (were the out-of-trim monitor axes)</td>
 </tr>
 </tbody>
 </table>

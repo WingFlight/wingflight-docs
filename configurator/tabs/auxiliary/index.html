@@ -2177,14 +2177,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/auto-trim/" class="md-nav__link">
+      <a href="../../../flight-modes/trim-capture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Auto Trim
+    Trim Capture
   
 
     
@@ -3799,7 +3799,7 @@
 switchable features onto transmitter auxiliary channels -- defining which
 switch position(s) activate ARM,
 <a href="../../../flight-modes/atthold/">Attitude Hold</a>,
-<a href="../../../flight-modes/auto-trim/">Auto Trim</a>,
+<a href="../../../flight-modes/trim-capture/">Trim Capture</a>,
 <a href="../../../flight-modes/trainer/">Trainer Mode</a>, and any other mode
 supported by the firmware.</p>
 <p><img alt="Modes tab" src="../../../assets/images/configurator-auxiliary.png" /></p>
@@ -3807,9 +3807,17 @@ supported by the firmware.</p>
 you can confirm a switch flip actually lands inside the range you've set,
 without needing to fly to find out.</p>
 <p><strong>RATE</strong> (box 66) selects the RATE base mode; with the switch off the
-aircraft flies DAMPED. <strong>TRADITIONAL</strong> is retired: its box is reserved and a
-leftover TRADITIONAL assignment is cleared when the configuration loads. See
+aircraft flies DAMPED. <strong>TRIM CAPTURE</strong> (box 60) captures the radio trim in
+MANUAL or DAMPED and keeps it in RAM until restart. The two are grouped
+together as <strong>RATE + TRIM CAPTURE</strong>, because if you fly RATE you need Trim
+Capture so the radio trim is applied as a surface offset instead of a rotation
+command. <strong>TRADITIONAL</strong> is retired: its box is reserved and a leftover
+TRADITIONAL assignment is cleared when the configuration loads. See
 <a href="../../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
+<p>For <a href="../../../flight-modes/trim-capture/">Trim Capture</a>, the card's <strong>?</strong> help
+and the <strong>Add mode</strong> description explain the capture steps: arm in MANUAL or
+DAMPED, trim with the radio, keep the sticks still and hold the switch until
+captured. The captured trim stays in RAM until restart.</p>
 <h2 id="ranges-and-links">Ranges and Links<a class="headerlink" href="#ranges-and-links" title="Permanent link">&para;</a></h2>
 <p>A mode activates from one of two kinds of assignment, and a single mode can
 have several of either:</p>
