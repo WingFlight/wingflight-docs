@@ -83,7 +83,7 @@ as a signed number.
 | 19 | Accelerometer not calibrated |
 | 20 | Setup state: a setup tool is holding the model (setup wizard, forced mode, servo probe, or servo, mixer or motor override) |
 | 21 | A flight aid is holding (Attitude Hold, thrust vector hold, or the Trainer limiting) |
-| 22-23 | Auto Trim: 0 idle, 1 capturing, 2 captured, saved on disarm |
+| 22-23 | Trim Capture: 0 idle, 1 capturing, 2 captured (in RAM until restart) |
 | 24 | Blackbox logging |
 | 25-28 | Logic conditions 1-4 |
 
@@ -106,9 +106,7 @@ as a signed number.
 | 20 | Backup receiver configured |
 | 21 | Blackbox full |
 | 22 | Motor RPM telemetry present |
-| 23-24 | Out of trim, roll: 0 in trim, 1 trim right, 2 trim left |
-| 25-26 | Out of trim, pitch: 0 in trim, 1 trim nose up, 2 trim nose down |
-| 27-28 | Out of trim, yaw: 0 in trim, 1 trim right, 2 trim left |
+| 23-28 | Spare (were the out-of-trim monitor axes) |
 
 **Manual decoding examples**
 

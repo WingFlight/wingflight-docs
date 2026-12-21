@@ -4,7 +4,7 @@ The Modes tab maps flight modes and other
 switchable features onto transmitter auxiliary channels -- defining which
 switch position(s) activate ARM,
 [Attitude Hold](../../flight-modes/atthold.md),
-[Auto Trim](../../flight-modes/auto-trim.md),
+[Trim Capture](../../flight-modes/trim-capture.md),
 [Trainer Mode](../../flight-modes/trainer.md), and any other mode
 supported by the firmware.
 
@@ -13,6 +13,20 @@ supported by the firmware.
 Each mode card shows the live channel position (a marker on the slider) so
 you can confirm a switch flip actually lands inside the range you've set,
 without needing to fly to find out.
+
+**RATE** (box 66) selects the RATE base mode; with the switch off the
+aircraft flies DAMPED. **TRIM CAPTURE** (box 60) captures the radio trim in
+MANUAL or DAMPED and keeps it in RAM until restart. The two are grouped
+together as **RATE + TRIM CAPTURE**, because if you fly RATE you need Trim
+Capture so the radio trim is applied as a surface offset instead of a rotation
+command. **TRADITIONAL** is retired: its box is reserved and a leftover
+TRADITIONAL assignment is cleared when the configuration loads. See
+[DAMPED and RATE](../../flight-modes/base-mode.md).
+
+For [Trim Capture](../../flight-modes/trim-capture.md), the card's **?** help
+and the **Add mode** description explain the capture steps: arm in MANUAL or
+DAMPED, trim with the radio, keep the sticks still and hold the switch until
+captured. The captured trim stays in RAM until restart.
 
 ## Ranges and Links
 
@@ -39,7 +53,7 @@ Save.
 ## Choosing a training mode
 
 Use **ANGLE** for stick-commanded attitude and a return toward level when the
-sticks are centered. Use **TRAINER** for normal rate control with pitch/bank
+sticks are centered. Use **TRAINER** for rate control with pitch/bank
 limits and no self-leveling. See [Trainer Mode](../../flight-modes/trainer.md)
 for a comparison and setup instructions.
 

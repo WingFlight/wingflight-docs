@@ -58,7 +58,9 @@ tracking until it has actually stopped rotating (under about 15 deg/s), or
 froze at the instant of release, it would pin the target to an attitude the
 aircraft was still rotating through, and the hold would pull it back past
 where you stopped. The 0.4 second cap stops a constant disturbance, such as
-torque roll, from keeping an axis in tracking forever.
+torque roll, from keeping an axis in tracking forever. An axis that has just
+given up a lost target (below) waits for the rotation to actually stop
+instead.
 
 ## I-term while holding
 
@@ -83,6 +85,16 @@ The surface then returns to center over a few seconds, because any build-up
 of I-term is drained at the normal fast rate for 3 seconds after the
 re-capture. A small steady error, under about 5°, never triggers this, so a
 hold that is sagging slightly against a steady disturbance keeps holding.
+
+If the held target ends up more than about 90° away, the correction cannot
+stop the rotation -- for example a fast torque roll in a prop hang with no
+airflow over the surfaces. The hold then gives up instead of letting the
+error reach 180°, where the correction would snap from full one way to full
+the other once per turn. The frozen axes go back to tracking and stay there
+until the rotation has actually stopped, and the old correction fades out
+over about 0.3 seconds. Moving that axis's stick ends the fade at once, so
+it does not fight you. This also counts as a re-capture in the Blackbox
+debug fields.
 
 ## Known limitation: hands-off flight counts as "landed"
 

@@ -6,7 +6,7 @@ one of them is the right place to set up your surface throws.
 | Mode | Stick to surface | Full stick gives |
 |---|---|---|
 | **PASSTHROUGH** | Raw stick, no rates, no expo, no gyro | Full servo travel |
-| **MANUAL** | Your rates and expo, no gyro | Less than full travel, set by F and the rates |
+| **MANUAL** | Your throw and expo, no gyro | The axis throw, as a percentage of full travel |
 
 Both are assigned to a switch on the [Modes](../configurator/tabs/auxiliary.md)
 tab. If both are on, PASSTHROUGH wins. If failsafe starts, it takes over from
@@ -43,35 +43,30 @@ command). That is deliberate, so a bail-out always has the full throw. If you
 tightened one of those limits, it only applies in the stabilized modes. Servo
 **Min** / **Max** still apply in every mode.
 
-## MANUAL: stabilization off, same sticks
+## MANUAL: stabilization off, same stick path
 
-MANUAL keeps your rates and expo but drops the gyro correction. It flies
-the feedforward (F) part of normal flight on its own:
+MANUAL uses the same stick path as DAMPED with the gyro correction removed:
+full stick moves the surface by the axis **throw**, shaped by **throw expo**.
 
-- Full-stick throw is `F × full-stick rate`. With the default F (75) and
-  rates (250 °/s roll and pitch, 350 °/s yaw), that is about 47% of full
-  travel on roll and pitch and 66% on yaw.
-- It never drops below 30% of full travel at full stick, whatever F, the
-  rates or an in-flight adjustment are set to.
+- The throw is a percentage of the PASSTHROUGH travel. The defaults are 41%
+  roll, 33% pitch and 30% yaw, with 30% expo.
+- It does not depend on F, the rates, the master gain or an in-flight
+  adjustment.
 - Throttle and GPS speed attenuation do not reduce it.
+- Set the throws on the [Rates tab](../configurator/tabs/rates.md#throws) or
+  the Ethos **Throws** page. Because throw is its own setting, set each
+  servo's travel in PASSTHROUGH first, then choose how much of it each axis
+  should use in DAMPED and MANUAL.
 
-Because its throw follows F and the rates, don't use MANUAL to measure or
-set throws.
+### MANUAL and DAMPED on the bench
 
-### Why MANUAL looks smaller than normal mode on the bench
-
-On the bench, normal mode moves the surfaces further than MANUAL, and
-the gap grows while you hold the stick. Normal mode adds P and I to F, and
-a model sitting still never rotates at the commanded rate, so P keeps
-pushing and I keeps building. With the default tune, roll and pitch go from
-about 0.55 to about 0.70 of full travel within a fraction of a second, and
-yaw goes straight to full travel.
-
-In flight the aircraft does rotate, P and I fall away, and normal mode
-settles close to F × rate. That is what MANUAL gives, so the two feel
-alike in the air. If normal mode still needs much more deflection than
-MANUAL to reach the commanded rate in flight, F is too low for that
-aircraft. See [Profiles](../configurator/tabs/profiles.md#f-and-manual-mode).
+DAMPED and MANUAL use the same stick path. DAMPED adds the gyro's damping,
+which only reacts when the model moves and is capped by the axis gyro
+authority; on a stationary bench the two look the same. In flight DAMPED can
+add surface deflection to stop rotation, up to the gyro authority. If DAMPED
+is not holding the rotation you want, check the [throws](base-mode.md#damped)
+before changing PID gains: the gains do not change the stick's travel in
+DAMPED. See [DAMPED and RATE](base-mode.md).
 
 The I-term is not built up while PASSTHROUGH or MANUAL is active, so
 switching back to a stabilized mode doesn't kick the aircraft.

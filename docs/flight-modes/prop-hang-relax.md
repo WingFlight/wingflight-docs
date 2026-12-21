@@ -12,16 +12,20 @@ torque can roll the model again. It is on by default.
 
 - **Detection.** A hang is all of these at once, for half a second:
   - the nose within the **Angle** of straight up,
-  - the model neither climbing nor sinking faster than 2 m/s, which is what
-    tells a hang from a vertical up-line,
+  - the model neither climbing nor sinking faster than 2 m/s (vertical speed
+    is smoothed over about a second first, so a barometer's short swings do
+    not hide the hang), which is what tells a hang from a vertical up-line,
   - plain rate flight: not Angle mode, Attitude Hold, Trainer, GPS Rescue,
     RTH, Loiter or failsafe, which all need the roll I-term to hold their
     target.
 - **While hanging.** Roll I stops building up, and the roll I it was already
   holding drains away over about half a second, so the ailerons stop holding
   the model against the torque. P and the stick still work: you can stop or
-  steer the torque roll, and a gust is still damped. Roll only: the rudder
-  and elevator keep steering the nose.
+  steer the torque roll, and a gust is still damped. During a fast torque
+  roll (over 200°/s) yaw I also stops building, because coning makes the
+  roll rate look like yaw rate to the gyro; the yaw I already held is kept,
+  so existing rudder trim stays, and the rudder and stick still steer the
+  nose.
 - **Exit.** When the hang ends, the roll I-term comes back over the
   **Fade-out** time.
 

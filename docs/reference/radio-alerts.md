@@ -60,32 +60,6 @@ it starts" and "When it clears" are the callouts.
 | **SETUP ACTIVE** (amber) | (the flight mode callout says "Setup") | – | The model is in the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state): a setup tool is holding it, such as the Configurator's setup wizard or a servo, motor or mixer test override. The outputs aren't under normal control, and flight mode callouts pause until it ends. | Close the setup wizard or turn the override off in the Configurator. Arming is blocked meanwhile. |
 | **REBOOT REQUIRED** (amber) | – | – | A setting was changed that only takes effect after a reboot. | Power cycle the flight controller. |
 | **BLACKBOX FULL** (amber) | "Blackbox full" | – | The onboard [Blackbox](../configurator/tabs/blackbox.md) log storage is full, so this flight isn't being logged. | Download the logs if you want them, then erase the flash. |
-| **TRIM NOSE UP** or **TRIM NOSE DOWN**, **TRIM ROLL RIGHT** or **TRIM ROLL LEFT**, **TRIM RUDDER RIGHT** or **TRIM RUDDER LEFT** (amber) | "Trim nose up", "Trim roll left", "Trim rudder right", … | "Trim OK" | The model is out of trim on that axis, and the stabiliser is holding the difference. See [Out of trim](#out-of-trim) below. | Trim the way it says until "Trim OK". |
-
-### Out of trim
-
-In normal (rate) flight, the stabiliser's I-term quietly holds whatever
-steady control surface deflection the model needs. A model that is out of
-trim still flies straight, and a trim press seems to do nothing, because the
-I-term backs off by the same amount. Manual and Passthrough don't use the
-I-term, so the missing trim shows up there: the model pitches, rolls or yaws
-away as soon as you switch.
-
-The flight controller watches the I-term while you fly hands-off and roughly
-level in a stabilised rate mode (not Angle, Attitude Hold, GPS modes, Manual
-or Passthrough). Each axis counts only while its stick is centred and the
-model isn't rotating on it. If an axis's I-term holds more than about 4% of
-full surface travel, the callout tells you which way to trim. Once every axis
-is back below about 2%, you hear "Trim OK".
-
-- Each flight is measured afresh, after about 3 s of qualifying flight. Until
-  then, and after you land, the last report stays on the dashboard, so you can
-  still see what to fix.
-- Trim with the [in-flight servo trims](../configurator/tabs/servos.md#trimming-in-flight),
-  or use [Auto Trim](../flight-modes/auto-trim.md). The out-of-trim alert only
-  reports. It doesn't change a trim itself.
-- Torque, a strong crosswind or a gust that lasts a few seconds can also make
-  the I-term hold steadily, so trim only for what stays after a few passes.
 
 !!! note "When you'll hear the backup receiver callouts"
     Telemetry reaches the radio through the main receiver. With ELRS,
@@ -112,10 +86,9 @@ These callouts have no banner:
 
 | Callout | What it means |
 |---|---|
-| "Trim captured" | [Auto Trim](../flight-modes/auto-trim.md) has measured the new trim. It's kept if you disarm with the Auto Trim switch still on. |
-| "Trim saved" | You disarmed with the new trim captured, and it's being saved. |
-| "Trim cancelled" | The Auto Trim switch went off before you disarmed, so the old trim is back. |
-| "Control limit" | The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in normal flight, increase the surface throws or reduce the gains. |
+| "Trim captured" | [Trim Capture](../flight-modes/trim-capture.md) finished a capture. The offsets are kept in RAM until the flight controller restarts, and a new capture replaces them. |
+| "Trim cancelled" | The trim capture was abandoned: the switch went off, the flight mode, link or failsafe no longer allowed it, or the sticks did not stay still within 5 s. A capture of more than 30% stick travel is also refused. The previous trim is unchanged. |
+| "Control limit" | The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in flight, increase the [throws](../configurator/tabs/rates.md#throws) or reduce the gains. |
 
 ## Flight mode and other callouts
 
@@ -124,7 +97,7 @@ These existed before the status alerts, and work the same way.
 | Callout | When |
 |---|---|
 | "Armed" / "Disarmed" | The model is armed or disarmed. |
-| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Normal", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. "Traditional" is announced when it's switched on. |
+| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Damped", "Rate", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. |
 | "Setup" | A setup tool starts holding the model (the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state)). Flight mode callouts pause until it ends, and then only a mode that changed meanwhile is announced. |
 | "GPS Fix" / "GPS Fix Lost" | The GPS gains or loses its position fix. Useful on the bench while you wait to arm. |
 | "Profile" + number, "Rates" + number, "Thrust Vector" + number | The PID, rate or thrust vector profile changes. |
@@ -147,8 +120,7 @@ On the radio, open the WingFlight suite and go to
 | Gyro overflow | Gyro overflow | On |
 | GPS not responding | GPS not responding | On |
 | Blackbox full | Blackbox full | On |
-| Autotrim | Trim captured / saved / cancelled | On |
-| Out of trim | Trim nose up / down, roll and rudder left / right, Trim OK | On |
+| Trim capture | Trim captured / cancelled | On |
 | Control limit | Control limit | Off |
 
 The switches only control the callouts. The dashboard banners always show.

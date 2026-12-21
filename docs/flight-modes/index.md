@@ -9,10 +9,10 @@ helicopter-focused mode set.
 |---|---|
 | [Attitude Hold](atthold.md) | Holds commanded attitude per axis when that stick is released |
 | [Thrust Vector Attitude Hold](tv-hold.md) | Independent attitude/heading hold on the Thrust Vector loop only, decoupled from the main surfaces |
-| [Auto Trim](auto-trim.md) | Captures trim automatically from sustained stick input |
+| [Trim Capture](trim-capture.md) | Captures the radio trim in flight in MANUAL or DAMPED and keeps it in RAM until restart |
 | [Trainer Mode](trainer.md) | Rate control with pitch/bank limits, without self-leveling |
-| [Traditional](traditional.md) | Zeroes the I-term for a snappy, no-hold rate-gyro feel, layered on top of any other stabilization |
-| [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting throws; MANUAL keeps your rates and expo with stabilization off |
+| [DAMPED and RATE](base-mode.md) | The base mode: DAMPED (default) moves the surfaces through the throws with the gyro only damping, and RATE commands a rotation rate, blocked while the flaps are deployed |
+| [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting servo travel; MANUAL keeps your throw and expo with stabilization off |
 | [Ready-to-Arm Wiggle](ready-to-arm-wiggle.md) | Visual servo-wiggle confirmation before arming |
 | [Cross-Axis Relax](cross-axis-relax.md) | Reduces unwanted coupling between control axes |
 | [Snap Relax](snap-relax.md) | Stops the gyro fighting pop tops, pinwheels and snaps |
@@ -41,8 +41,8 @@ does not automatically clear the flight state.
 
 This changes the flight evidence, not the controllers: ANGLE, Attitude
 Hold and TV hold retain their existing 25% correction before flight is
-detected. Normal rate/manual control and Trainer do not use this
-state. Normal rate stabilization is available before flight detection.
+detected. DAMPED and RATE control and MANUAL do not use this state.
+DAMPED and RATE stabilization is available before flight detection.
 
 The thresholds need bench and flight validation. Hand movement following a
 stick command can imitate flight, while a launch without a qualifying command

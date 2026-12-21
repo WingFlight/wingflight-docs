@@ -194,6 +194,43 @@ A board without a barometer gets its altitude from GPS with the default
 `position_alt_source`. Before this, it had none unless the source was set to
 GPS only.
 
+### DAMPED/RATE base mode (MSP API 22.17)
+
+The DAMPED base mode adds per-rate-profile throws, per-PID-profile axis
+settings and the global base mode setup. See
+[DAMPED and RATE](../flight-modes/base-mode.md).
+
+These are per rate profile (set them after selecting the rate profile; each is
+an array of roll, pitch and yaw values):
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `throw` | 10-100 | 41,33,30 | Full-stick travel in DAMPED and MANUAL, percent of the PASSTHROUGH throw |
+| `throw_expo` | 0-100 | 30,30,30 | Cubic expo on the stick path; 0 is linear |
+
+These are per PID profile (arrays of roll, pitch and yaw values):
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `gyro_authority` | 5-100 | 40,40,40 | Cap on the P and D terms in DAMPED, percent of full surface travel; 100 leaves them uncapped |
+| `iterm_stick_limit` | 0-100 | 0,0,0 | Stick deflection in RATE beyond which I stops building, fading out from half the limit; 0 is off |
+
+These are global:
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `rate_default` | OFF / ON | OFF | When ON, RATE is the base mode and the RATE switch selects DAMPED |
+| `flap_channel` | 0-255 | 0 | Flap interlock channel: 0 auto (the flap compensation rule's input), 1-24 a channel, 255 none |
+| `flap_retracted` | -100 to 100 | -100 | Flap channel position with the flaps up, percent |
+| `flap_threshold` | 1-100 | 10 | Movement from retracted that counts as deployed, percent |
+
+The F gains (`roll_f_gain`, `pitch_f_gain`, `yaw_f_gain`) are now 0-200 and
+read as the feed-forward match in percent; saved values above 200 are clamped
+on load. **TRADITIONAL** (box 65) is retired and **RATE** is box 66; a
+leftover TRADITIONAL switch assignment is cleared when the configuration
+loads. A backup made before MSP API 22.17 does not contain these settings;
+they take their defaults.
+
 ## Debug modes
 
 `debug_mode` modes that no longer record anything are named `UNUSED_<n>`,
@@ -216,7 +253,9 @@ is rejected as an invalid value. Set `debug_mode = NONE` instead.
 
 For Wingflight's own diagnostics use `ATTHOLD`, `TVHOLD`,
 `AIRBORNE`, `ALTITUDE`, `GAIN_ATTEN`, `SNAP_RELAX` or `PROP_HANG`. The first two log one axis at a
-time, picked with `debug_axis`.
+time, picked with `debug_axis`. With MSP API 22.17, `ITERM_RELAX` field 7 is
+P's share of the setpoint in use (x1000), and `SETPOINT` field 6 is the throw
+setpoint.
 
 `GAIN_ATTEN` shows the throttle (TPA) and GPS speed (SPA) gain attenuation
 that scales P, D, F and B (their product is floored at 25%):
@@ -244,10 +283,11 @@ that scales P, D, F and B (their product is floored at 25%):
 |---|---|
 | 0 | Roll I-term relax, x1000 (1000 = 100%) |
 | 1 | Nose-up component, x1000 (1000 = pointing straight up) |
-| 2 | Vertical speed, cm/s |
+| 2 | Smoothed vertical speed, cm/s |
 | 3 | Time the hang conditions have held, ms (detected at 500) |
 | 4 | Altitude estimate available (1 = yes) |
 | 5 | Plain rate flight (1 = no leveling or hold mode active) |
+| 6 | Yaw I-term relax during a fast torque roll, x1000 |
 
 `ALTITUDE` shows the [altitude estimate](#altitude-estimation) next to its
 sources, to check the fusion against the raw readings:
@@ -295,7 +335,7 @@ servo <index> <mid> <min> <max> <rneg> <rpos> <speed> <flags>
 | `<flags>` | | 0 | Bit 0 reverse, bit 1 geometry correction |
 
 The signal sent to a servo stays within 880-2159 µs. `servo status`,
-`servo override`, `servo trim` and `servo name` use the same index.
+`servo override` and `servo name` use the same index.
 
 `servo name` lists the servos that have a name, `servo name <index> <name>`
 sets one and `servo name <index>` clears it. A name is up to 8 printable
@@ -316,9 +356,9 @@ include them.
 !!! note "Backups from before MSP API 22.16"
     The `servo` line had a ninth value, a rate per servo, between `<rpos>`
     and `<speed>`. Such a line is still accepted and its rate is ignored.
-    `bus_servo_clone_pwm` no longer exists. A `servo`, `servo trim` or
-    `mixer rule` line that names servo 9 or above meant a bus channel 8
-    lower than it does now, so don't paste those lines back as they are.
+    `bus_servo_clone_pwm` no longer exists. A `servo` or `mixer rule` line
+    that names servo 9 or above meant a bus channel 8 lower than it does
+    now, so don't paste those lines back as they are.
 
 ## Mixer rules
 

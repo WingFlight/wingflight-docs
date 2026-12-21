@@ -2,7 +2,8 @@
 
 The Servos tab configures each servo: center point, travel
 limits/endpoints, and direction (reversing), on top of whatever mixing rules
-send input to it.
+send input to it. Trimming is not set here: [Trim Capture](../../flight-modes/trim-capture.md)
+captures the radio trim in flight and keeps it until restart.
 
 There are 24 servos. Servo N is sent on PWM output N, where the board has
 one, and on channel N of a bus output (SBUS, F.Bus) when one is set up, so
@@ -95,140 +96,6 @@ that servo's curve.
     showed on this tab has been removed from the Configurator, so the
     correction can no longer be turned on or off from here.
 
-## Trim
-
-Trim never changes a servo's **Mid**. Each servo has a separate **Trim**
-value in µs, added to its output on top of Mid. Mid and the Min/Max end
-stops you set on the bench stay where you put them, however much you trim.
-
-The **Trim** column holds two kinds of trim:
-
-- **Saved trim** -- set by a **Stepped** Servo Trim adjustment, by
-  [Auto Trim](../../flight-modes/auto-trim.md), or by typing it in here. It
-  is saved like any other setting (on disarm, or with **Save** on this tab).
-- **Live trim** -- set by a **Mapped** Servo Trim adjustment (a knob). It
-  follows the knob, is never saved, and starts from zero every time the
-  flight controller boots.
-
-Both together are limited to 20% of the servo's Scale (the larger of Scale
-Neg and Scale Pos -- ±100 µs at the default 500 µs). The output also stays
-inside the servo's Min/Max, so trim can never drive a surface past the end
-stops you set.
-
-How the column shows it:
-
-- **No Servo Trim adjustment for this servo:** the saved trim, editable.
-- **A Servo Trim adjustment covers this servo:** read-only, showing the trim
-  in use (saved plus live), so it moves as you turn the knob or flick the
-  switch. Hover over it to see the two parts. The switch or knob owns the
-  value, so it can't be typed over here. A badge beside it shows the
-  adjustment, highlighted while active with its channel, e.g. `R CH #9` for
-  roll on channel 9.
-
-The **Signal** column's full-stick estimate allows for the saved trim: trim
-uses up travel on one side and gives it back on the other.
-
-### Clear trims and Move trims into Center
-
-Above the table:
-
-- **Clear trims** sets every saved trim to 0.
-- **Move trims into Center** adds each servo's saved trim to its Mid and
-  sets the trim to 0. The servo doesn't move, but Min/Max are measured from
-  Mid, so the end stops move with it. Use it once you've trimmed the model
-  out and want the result to become the new center -- and check the end
-  stops afterwards.
-
-Both count as unsaved changes until you press **Save**.
-
-### Trimming in flight
-
-Map **Servo Trim Roll**, **Servo Trim Pitch** or **Servo Trim Yaw** on the
-[Adjustments](adjustments.md) tab to trim from the transmitter:
-
-- **Stepped** (a momentary switch): each press moves the saved trim by one
-  **Step**. A quick tap counts. Hold the switch and it starts repeating after
-  half a second. Only the first step of each press beeps. The trim is saved
-  when you disarm.
-- **Mapped** (a knob or channel position): sets the live trim directly,
-  within the adjustment's range. It is never saved.
-
-Trimming an axis moves every servo whose [Mixer](mixer.md) rule takes its
-input from that stabilized axis, not just one output. Each servo's Reverse,
-its rule's weight sign and the axis's Invert are taken into account, so two
-ailerons trim in opposite directions correctly. Servos fed by a raw RC
-channel, an override or a logic condition aren't touched -- the same rule
-[Auto Trim](../../flight-modes/auto-trim.md) uses. When any servo on the
-axis reaches its trim limit, the whole axis stops, so a pair of servos on
-one surface never get pulled out of line.
-
-Because a Mapped trim is never saved, a knob that is misread -- for example
-a channel that isn't valid yet just after power-up -- can move a surface by
-at most the trim limit and leaves nothing behind once the reading is right
-again. The firmware also ignores a trim channel until the receiver link has
-been continuously present for a full second (both at power-up and after a
-brief link drop), so a channel that comes online later than the link itself
-can't pull a servo off center in that gap.
-
-Stepped trims work on the bench too: the Trim column follows each press,
-and **Save** keeps the result.
-
-In normal (stabilised) flight a trim press can seem to do nothing, because
-the stabiliser's I-term backs off by the same amount. The model only shows
-the difference in Manual or Passthrough. The Ethos Lua suite tells you when
-the stabiliser is holding trim and which way to trim ("Trim nose up", "Trim
-roll left", ...) until "Trim OK". See
-[Out of trim](../../reference/radio-alerts.md#out-of-trim).
-
-### Trim buttons on one channel
-
-The radio's own trim buttons can drive Stepped trims on a single spare
-channel. The Setup Wizard's **Trim and gain** step sets this up (**Trim
-buttons on one channel**) and checks each button. The steps below use
-Ethos as the example; on other radios (EdgeTX, OpenTX, Jeti and so on) set
-up the same mix and weights, with each trim button as the switch for its
-mix line. By hand:
-
-1. **Model → Trims**: leave the aileron, elevator and rudder trims enabled,
-   with **Audio** on so each press clicks.
-
-    <img src="../../../assets/images/ethos/ethos_trims_page.png" width="320" alt="Ethos Trims page: Trim Rudder with Audio on">
-
-2. **Model → Mixes**: in the Ailerons, Elevator and Rudder mixes, turn
-   **Trim** off. A trim left on a stick is read as stick input, which the
-   stabilizer holds against.
-
-    <img src="../../../assets/images/ethos/ethos_stick_mix_trim_off.png" width="320" alt="Ethos Ailerons mix with Trim off">
-
-3. Add a **Free mix** named TRIM: Always on, **Source** Maximum,
-   **Operation** Add, **Output** a spare channel. Add an action per trim
-   button, setting the mix weight:
-
-    | Trim button | Weight | Channel | Adjustment |
-    |---|---|---|---|
-    | T1 Right (aileron) | 80% | 1885-1935 µs | Servo Trim Roll, up |
-    | T1 Left | 70% | 1835-1885 µs | Servo Trim Roll, down |
-    | T2 Up (elevator) | 60% | 1780-1835 µs | Servo Trim Pitch, down |
-    | T2 Down | 50% | 1730-1780 µs | Servo Trim Pitch, up |
-    | T4 Right (rudder) | 40% | 1680-1730 µs | Servo Trim Yaw, up |
-    | T4 Left | 30% | 1630-1680 µs | Servo Trim Yaw, down |
-
-    <img src="../../../assets/images/ethos/ethos_trim_mix.png" width="320" alt="Ethos TRIM free mix: source Maximum, operation Add, an action per trim button, output CH8">
-
-4. On the [Adjustments](adjustments.md) tab, add Servo Trim Roll, Pitch
-   and Yaw as **Stepped**, always on, all on that channel, with the
-   channel windows above and a Step of 2 µs.
-
-Each weight puts its own value on the channel (100% is 2012 µs), and the
-windows sit half-way between neighbouring buttons. With no button pressed,
-the channel reads outside all of them.
-
-!!! note "Upgrading from older firmware"
-    Older firmware wrote Stepped trims and Auto Trim straight into Mid.
-    Anything trimmed that way stays in Mid after the upgrade, and the new
-    saved trims start at 0. In the CLI, `servo trim` lists the saved trims
-    and `servo trim <servo> <µs>` sets one; `diff` and `dump` include them.
-
 ## Bus Servos
 
 For FrSky XACT servos on one F.Bus wire, see [FrSky Servos](../../setup/frsky-servos.md).
@@ -237,7 +104,7 @@ Enabling **SBUS Output** or **FBUS Master** on a serial port (see
 [Configuration](configuration.md)) sends the servos down that UART too, for
 digital bus servos wired to it instead of individual PWM wires. Servo N is
 channel N on the bus. It is the same servo as PWM output N, with the same
-Center, Min/Max, Scale, Trim, Speed and Reverse, so one
+Center, Min/Max, Scale, Speed and Reverse, so one
 [Mixer](mixer.md) rule and one row in the table drive both.
 
 The table lists the servos in use: servo 1 up to the board's PWM output
