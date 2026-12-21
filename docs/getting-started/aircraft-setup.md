@@ -52,7 +52,7 @@ through the receiver.
 | 11. Throws | Set how far each surface moves at full stick, with a throw meter or ruler on the surface. |
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
-| 14. Gain | Put the stabilizer gain on a knob. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches). |
+| 14. Gain | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches). |
 | 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. |
 | 16. Flying style | Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |

@@ -168,8 +168,13 @@ shows the value being commanded.
 
 Master Gain sets one overall gain per axis (Roll, Pitch, Yaw) that scales the P, I
 and D terms of that axis together -- F (Feedforward) and Boost stay at their
-configured values. It runs from 25% to 200% (default 100%). Earlier firmware
-allowed up to 1000%; a value above 200% is brought down to 200% on update. A gain curve can optionally shape it by stick position,
+configured values. It runs from 0% to 300% (default 100%); 0% turns the
+stabilizer off on that axis. Snapshots up to 0.0.46 stopped at 200%, and
+earlier firmware allowed up to 1000%: a value above 300% is brought down to
+300% on update. A gain knob from the Setup Wizard covers 0-180%, centre 90%
+(0-150%, centre 75% before 0.0.47; a knob set up then keeps that range until
+you run the Gain step again or change it on the
+[Adjustments](adjustments.md) tab). A gain curve can optionally shape it by stick position,
 so gain tapers in or out as the stick moves away from centre -- see
 [Gain Curves](#gain-curves). A **CURVE** badge on Master Gain shows when one is
 shaping that axis.
