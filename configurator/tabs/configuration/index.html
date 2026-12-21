@@ -3921,7 +3921,7 @@ fast rolls with the rudder centred: yaw rate and rudder mixer output should
 stay near zero.</p>
 <h2 id="base-mode">Base Mode<a class="headerlink" href="#base-mode" title="Permanent link">&para;</a></h2>
 <p>The Base Mode section configures the default DAMPED base mode and the RATE
-switch, including the flap interlock. See <a href="../../../flight-modes/base-mode/">DAMPED and RATE</a>
+switch. See <a href="../../../flight-modes/base-mode/">DAMPED and RATE</a>
 for what the modes do and how to set up the throws and axis feel.</p>
 <table>
 <thead>
@@ -3935,22 +3935,9 @@ for what the modes do and how to set up the throws and axis feel.</p>
 <td><strong>Rate by default</strong></td>
 <td>Off (default): the RATE switch selects RATE. On: RATE is the base mode and the RATE switch selects DAMPED.</td>
 </tr>
-<tr>
-<td><strong>Flap channel</strong></td>
-<td>The channel the flaps are on, used to block RATE while they are deployed. <strong>Auto</strong> (default) uses the channel of the flap compensation mixer rule the Setup Wizard creates. You can pick CH 1 to CH 24, or <strong>None</strong> to turn the interlock off.</td>
-</tr>
-<tr>
-<td><strong>Flaps retracted [%]</strong></td>
-<td>The flap channel's position with the flaps up, -100 to 100 (default -100).</td>
-</tr>
-<tr>
-<td><strong>Flap threshold [%]</strong></td>
-<td>How far the flap channel must move from the retracted position to count as deployed, 1 to 100 (default 10).</td>
-</tr>
 </tbody>
 </table>
-<p>While the flaps are deployed, RATE is blocked and the flight controller flies
-DAMPED. This section needs firmware with MSP API 22.17. Saving base mode
+<p>This section needs firmware with MSP API 22.17. Saving base mode
 settings is refused while the model is armed. The per-profile throws and axis
 feel settings are on the <a href="../rates/#throws">Rates</a> and
 <a href="../profiles/#axis-feel">Profiles</a> tabs.</p>
