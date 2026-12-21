@@ -220,9 +220,6 @@ These are global:
 | Setting | Range | Default | Description |
 |---|---|---|---|
 | `rate_default` | OFF / ON | OFF | When ON, RATE is the base mode and the RATE switch selects DAMPED |
-| `flap_channel` | 0-255 | 0 | Flap interlock channel: 0 auto (the flap compensation rule's input), 1-24 a channel, 255 none |
-| `flap_retracted` | -100 to 100 | -100 | Flap channel position with the flaps up, percent |
-| `flap_threshold` | 1-100 | 10 | Movement from retracted that counts as deployed, percent |
 
 The F gains (`roll_f_gain`, `pitch_f_gain`, `yaw_f_gain`) are now 0-200 and
 read as the feed-forward match in percent; saved values above 200 are clamped

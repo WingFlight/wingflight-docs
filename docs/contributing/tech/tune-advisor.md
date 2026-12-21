@@ -42,8 +42,8 @@ plus the throttle (0 to 1).
 A sample is **valid** only if, in every PID loop of its block:
 
 - the model is armed, airborne and flying in the **RATE** base mode
-  (`RATE_MODE`: the RATE switch is on and the flaps are retracted, or
-  `rate_default` is on and the RATE switch is off), and
+  (`RATE_MODE`: the RATE switch is on, or `rate_default` is on and the RATE
+  switch is off), and
 - none of ANGLE, ATT HOLD, TRAINER, GPS rescue, LOITER, RTH, failsafe,
   PASSTHROUGH or MANUAL is active.
 

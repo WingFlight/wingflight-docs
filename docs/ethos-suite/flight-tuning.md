@@ -53,9 +53,9 @@ See [Profiles: Flight Feel](../configurator/tabs/profiles.md#flight-feel).
 
 ## Base Mode
 
-Rate default, the flap interlock, and the per-axis gyro authority and I-term
-stick limit for the active PID profile (the title shows its number). Needs
-firmware with MSP API 22.17.
+Rate default and the per-axis gyro authority and I-term stick limit for the
+active PID profile (the title shows its number). Needs firmware with MSP API
+22.17.
 
 See [Configuration: Base Mode](../configurator/tabs/configuration.md#base-mode),
 [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
