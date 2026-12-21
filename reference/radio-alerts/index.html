@@ -2908,10 +2908,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-dashboard-banner" class="md-nav__link">
+  <a href="#the-alert-toast-or-banner" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The dashboard banner
+        The alert toast or banner
       
     </span>
   </a>
@@ -3831,10 +3831,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-dashboard-banner" class="md-nav__link">
+  <a href="#the-alert-toast-or-banner" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The dashboard banner
+        The alert toast or banner
       
     </span>
   </a>
@@ -3916,8 +3916,9 @@ status over telemetry. It tells you about important changes in two ways:</p>
 <ul>
 <li><strong>Spoken callouts</strong>, such as "Backup receiver active" or "GPS not
   responding".</li>
-<li><strong>A banner along the bottom of the dashboard</strong> that stays up for as long as
-  a problem lasts.</li>
+<li><strong>An alert along the bottom of the screen</strong>: a system toast on Ethos 26.2
+  and later, on any screen; on older Ethos, a banner along the bottom of the
+  dashboard that stays up for as long as a problem lasts.</li>
 </ul>
 <p>This page explains what each one means and what to do about it.</p>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
@@ -3934,9 +3935,9 @@ status over telemetry. It tells you about important changes in two ways:</p>
 <li>Firmware and Lua suite versions that include the status sensors. Older
   firmware does not send them, so none of the alerts on this page appear.</li>
 </ul>
-<h2 id="the-dashboard-banner">The dashboard banner<a class="headerlink" href="#the-dashboard-banner" title="Permanent link">&para;</a></h2>
-<p>When the flight controller reports a problem, a banner appears across the
-bottom of the dashboard:</p>
+<h2 id="the-alert-toast-or-banner">The alert toast or banner<a class="headerlink" href="#the-alert-toast-or-banner" title="Permanent link">&para;</a></h2>
+<p>When the flight controller reports a problem, an alert appears across the
+bottom of the screen:</p>
 <ul>
 <li><strong>Red</strong>: critical. Something is wrong now and needs your attention in the
   air.</li>
@@ -3946,8 +3947,31 @@ bottom of the dashboard:</p>
 active too, the banner ends with a count, for example
 <strong>BACKUP RX IN CONTROL (+2)</strong>. When the top problem clears, the next one takes
 its place.</p>
-<p>The banner stays up while the condition lasts. It isn't a pop-up that times
-out, and there's nothing to dismiss.</p>
+<p>How it shows depends on the Ethos version:</p>
+<ul>
+<li>
+<p><strong>Ethos 26.2 and later</strong>: a system toast, shown by the suite's background
+  task. It appears on any screen, not only the dashboard, and works even if
+  the dashboard widget isn't on screen or fails to load. A toast only stays
+  up for a few seconds, so:</p>
+<ul>
+<li>it appears when a problem starts, and again when the top problem or the
+  count changes;</li>
+<li>a red (critical) alert comes back every 30 seconds while it lasts, for
+  10 seconds each time;</li>
+<li>an amber (warning) alert shows once, for 6 seconds, each time it
+  starts.</li>
+</ul>
+<p>Touch a toast to close it. The dashboard draws no banner, so the alert
+isn't shown twice.
+- <strong>Older Ethos</strong>: a banner across the bottom of the dashboard. It stays up
+  while the condition lasts. It isn't a pop-up that times out, and there's
+  nothing to dismiss.</p>
+</li>
+</ul>
+<p>A problem must hold for half a second before it is toasted, so a flickering
+condition doesn't fill the screen. If the suite's background task isn't
+running, the dashboard shows that as a banner on every Ethos version.</p>
 <h2 id="status-alerts">Status alerts<a class="headerlink" href="#status-alerts" title="Permanent link">&para;</a></h2>
 <p>These come from the flight controller's status telemetry. In the table, "When
 it starts" and "When it clears" are the callouts.</p>
@@ -4061,7 +4085,7 @@ example a broken signal wire while S.Port telemetry uses its own wire.</p>
 <p>"Backup receiver lost" and "Backup receiver OK" are the ones to rely on:
 they tell you before takeoff whether the backup can take over.</p>
 </div>
-<p>A problem that is already present when the radio connects shows its banner,
+<p>A problem that is already present when the radio connects shows its alert,
 but isn't announced. You'll hear it when it changes after that. Link changes
 must hold for a moment before they're announced, so a flickering link doesn't
 chatter.</p>
@@ -4185,7 +4209,8 @@ chatter.</p>
 </tr>
 </tbody>
 </table>
-<p>The switches only control the callouts. The dashboard banners always show.</p>
+<p>The switches only control the callouts. The alert toasts and banners always
+show.</p>
 
 
 
