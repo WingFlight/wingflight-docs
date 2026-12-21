@@ -671,6 +671,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../getting-started/upgrading-to-damped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading to DAMPED (0.0.47)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../getting-started/safety/" class="md-nav__link">
         
   
@@ -2166,6 +2194,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#coming-from-snapshot-0046-or-earlier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coming from snapshot 0.0.46 or earlier
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#how-to-capture" class="md-nav__link">
@@ -3759,6 +3798,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#coming-from-snapshot-0046-or-earlier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coming from snapshot 0.0.46 or earlier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-capture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3830,6 +3880,25 @@ setting. It captures the radio trim you have already dialled in.</p>
 radio trim is a stick input to the rate loop and keeps commanding a rotation.
 The Configurator groups <strong>RATE</strong> and <strong>TRIM CAPTURE</strong> together on the Modes tab
 and in the Setup Wizard, and the Ethos wizard lists them one after the other.</p>
+<h2 id="coming-from-snapshot-0046-or-earlier">Coming from snapshot 0.0.46 or earlier<a class="headerlink" href="#coming-from-snapshot-0046-or-earlier" title="Permanent link">&para;</a></h2>
+<p>Up to snapshot 0.0.46 the flight controller had its own servo trim, stepped
+by the radio's trim buttons on a spare channel, with <strong>Trim</strong> turned off in
+the radio's aileron, elevator and rudder mixes. Snapshot 0.0.47 (MSP API
+22.17) removed that trim. <strong>Change your radio before you fly</strong>, in this
+order:</p>
+<ol>
+<li>Delete the <strong>TRIM</strong> free mix that sent the trim buttons to the spare
+   channel.</li>
+<li>Set every trim to zero. The trim values kept moving while Trim was off in
+   the mixes, and your old servo trims were moved into the servo centers
+   when the backup was restored.</li>
+<li>Turn <strong>Trim</strong> back on in the <strong>Ailerons</strong>, <strong>Elevator</strong> and <strong>Rudder</strong>
+   mixes.</li>
+<li>On the bench, check that each trim click moves its surface the right way
+   in MANUAL or DAMPED.</li>
+</ol>
+<p>Until then the trim buttons do nothing. The full procedure is in
+<a href="../../getting-started/upgrading-to-damped/">Upgrading to DAMPED</a>.</p>
 <h2 id="how-to-capture">How to capture<a class="headerlink" href="#how-to-capture" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Arm and fly in MANUAL or DAMPED.</strong> Trim Capture only captures in those
