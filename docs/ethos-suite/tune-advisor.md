@@ -15,8 +15,8 @@ have been connected since the page opened. After that, the saved flights stay on
 
 ## Collecting flight data
 
-The flight controller counts only armed, airborne RATE flight. RATE is blocked while the flaps are deployed,
-and time in DAMPED, ANGLE, ATT HOLD, TRAINER, the GPS modes, failsafe, MANUAL or PASSTHROUGH is left out.
+The flight controller counts only armed, airborne RATE flight, and time in DAMPED, ANGLE, ATT HOLD,
+TRAINER, the GPS modes, failsafe, MANUAL or PASSTHROUGH is left out.
 
 What it needs:
 

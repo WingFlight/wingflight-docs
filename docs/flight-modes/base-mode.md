@@ -94,6 +94,29 @@ then sits at center with the surfaces trimmed, so radio trim is not read as a
 rotation command. The capture does not run in RATE, and the captured offset
 stays in RAM until restart.
 
+### Flaps
+
+Flaps are not interlocked with the base mode: lowering them does not switch
+modes or beep. The mixer moves the flap surfaces, and any
+[flap-to-elevator compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation),
+in either mode. What changes is what the gyro does about the pitch change the
+flaps cause:
+
+- **DAMPED:** there is no I-term, so a deployed flap is a plain surface offset,
+  as on an aircraft without a gyro.
+- **RATE:** with the stick centred the loop commands zero pitch rate, so the
+  flap's pitching moment is seen as a rate error. P and D resist it, and I
+  absorbs part of an uncompensated moment. I is capped by its error limit and
+  decays (default 0.6 s time constant), so it settles while the flaps stay
+  down rather than winding up, and its small contribution fades out as a brief
+  bump when they retract. With flap compensation tuned to cancel the pitch
+  change in the mixer, only the short deployment transient reaches the loop.
+
+RATE is a rate command, not an attitude hold. With uncompensated flaps the
+aircraft pitches and needs stick correction in RATE. Tune
+[flap-to-elevator compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation)
+so the airframe does not pitch when the flaps go down, or fly flaps in DAMPED.
+
 ### Rate by default
 
 **Rate by default** swaps the switch's meaning:
@@ -106,32 +129,13 @@ stays in RAM until restart.
 Use it if you want the old rate-mode default with DAMPED available on a
 switch.
 
-### Flap interlock
-
-RATE is only flown while the flaps are retracted. The reason is the I-term:
-with flaps down it would take the flap's pitching moment and trim change for a
-disturbance, hold against it, and give it back as a bump when the flaps
-retract.
-
-- **Flap channel** is the channel the flaps are on. **Auto** (default) uses the
-  input of the flap compensation mixer rule the Setup Wizard creates. You can
-  also pick CH 1 to CH 24, or **None** to turn the interlock off.
-- **Flaps retracted** is the flap channel's position with the flaps up,
-  -100% to 100% (default -100%).
-- **Flap threshold** is how far the channel must move from the retracted
-  position to count as deployed, 1% to 100% (default 10%).
-
-While the flaps are deployed, RATE is blocked and the flight controller flies
-DAMPED. Arming with the flaps down is allowed. If the flaps take RATE away
-while armed, the beeper gives three short beeps.
-
 ### Leveling and hold modes
 
 [ANGLE](../configurator/tabs/auxiliary.md) and the modes that level with it (failsafe, GPS
 rescue, LOITER and RTH) close the roll and pitch loop on either base mode.
 [Attitude Hold](atthold.md) and [Trainer](trainer.md) layer on top of the base
 mode: on DAMPED an axis tracks through the throw and gets P on the error and I
-only while holding or limiting. Neither is interlocked with the flaps.
+only while holding or limiting.
 
 Changes between DAMPED and RATE fade over 150 ms, so no surface steps when the
 mode changes. Once I has faded out in DAMPED it is cleared, so engaging RATE
@@ -148,9 +152,6 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
 | `rate_default` | global | Off / On | Off | When On, RATE is the base mode and the RATE switch selects DAMPED |
-| `flap_channel` | global | Auto, 1-24, None | Auto | Channel used by the flap interlock; Auto follows the flap compensation mixer rule |
-| `flap_retracted` | global | -100 to 100% | -100 | Flap channel position with the flaps up |
-| `flap_threshold` | global | 1-100% | 10 | Movement from retracted that counts as deployed |
 
 These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
 gyro authority and I-term stick limit are on the

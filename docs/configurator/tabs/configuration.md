@@ -88,18 +88,14 @@ stay near zero.
 ## Base Mode
 
 The Base Mode section configures the default DAMPED base mode and the RATE
-switch, including the flap interlock. See [DAMPED and RATE](../../flight-modes/base-mode.md)
+switch. See [DAMPED and RATE](../../flight-modes/base-mode.md)
 for what the modes do and how to set up the throws and axis feel.
 
 | Setting | What it does |
 |---|---|
 | **Rate by default** | Off (default): the RATE switch selects RATE. On: RATE is the base mode and the RATE switch selects DAMPED. |
-| **Flap channel** | The channel the flaps are on, used to block RATE while they are deployed. **Auto** (default) uses the channel of the flap compensation mixer rule the Setup Wizard creates. You can pick CH 1 to CH 24, or **None** to turn the interlock off. |
-| **Flaps retracted [%]** | The flap channel's position with the flaps up, -100 to 100 (default -100). |
-| **Flap threshold [%]** | How far the flap channel must move from the retracted position to count as deployed, 1 to 100 (default 10). |
 
-While the flaps are deployed, RATE is blocked and the flight controller flies
-DAMPED. This section needs firmware with MSP API 22.17. Saving base mode
+This section needs firmware with MSP API 22.17. Saving base mode
 settings is refused while the model is armed. The per-profile throws and axis
 feel settings are on the [Rates](rates.md#throws) and
 [Profiles](profiles.md#axis-feel) tabs.
