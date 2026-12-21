@@ -58,5 +58,6 @@ press **RTN** or **ENTER**, or arm the model.
 A row appears once its value is known. With no model connected, both columns
 say *Not connected*.
 
-The dashboard's alert banner and the spoken callouts are covered in
+The alerts (a system toast on Ethos 26.2 and later, otherwise the dashboard's
+banner) and the spoken callouts are covered in
 [Radio Callouts and Alerts](../reference/radio-alerts.md).

@@ -5,8 +5,9 @@ status over telemetry. It tells you about important changes in two ways:
 
 - **Spoken callouts**, such as "Backup receiver active" or "GPS not
   responding".
-- **A banner along the bottom of the dashboard** that stays up for as long as
-  a problem lasts.
+- **An alert along the bottom of the screen**: a system toast on Ethos 26.2
+  and later, on any screen; on older Ethos, a banner along the bottom of the
+  dashboard that stays up for as long as a problem lasts.
 
 This page explains what each one means and what to do about it.
 
@@ -24,10 +25,10 @@ This page explains what each one means and what to do about it.
 - Firmware and Lua suite versions that include the status sensors. Older
   firmware does not send them, so none of the alerts on this page appear.
 
-## The dashboard banner
+## The alert toast or banner
 
-When the flight controller reports a problem, a banner appears across the
-bottom of the dashboard:
+When the flight controller reports a problem, an alert appears across the
+bottom of the screen:
 
 - **Red**: critical. Something is wrong now and needs your attention in the
   air.
@@ -38,8 +39,28 @@ active too, the banner ends with a count, for example
 **BACKUP RX IN CONTROL (+2)**. When the top problem clears, the next one takes
 its place.
 
-The banner stays up while the condition lasts. It isn't a pop-up that times
-out, and there's nothing to dismiss.
+How it shows depends on the Ethos version:
+
+- **Ethos 26.2 and later**: a system toast, shown by the suite's background
+  task. It appears on any screen, not only the dashboard, and works even if
+  the dashboard widget isn't on screen or fails to load. A toast only stays
+  up for a few seconds, so:
+    - it appears when a problem starts, and again when the top problem or the
+      count changes;
+    - a red (critical) alert comes back every 30 seconds while it lasts, for
+      10 seconds each time;
+    - an amber (warning) alert shows once, for 6 seconds, each time it
+      starts.
+
+    Touch a toast to close it. The dashboard draws no banner, so the alert
+    isn't shown twice.
+- **Older Ethos**: a banner across the bottom of the dashboard. It stays up
+  while the condition lasts. It isn't a pop-up that times out, and there's
+  nothing to dismiss.
+
+A problem must hold for half a second before it is toasted, so a flickering
+condition doesn't fill the screen. If the suite's background task isn't
+running, the dashboard shows that as a banner on every Ethos version.
 
 ## Status alerts
 
@@ -75,7 +96,7 @@ it starts" and "When it clears" are the callouts.
     "Backup receiver lost" and "Backup receiver OK" are the ones to rely on:
     they tell you before takeoff whether the backup can take over.
 
-A problem that is already present when the radio connects shows its banner,
+A problem that is already present when the radio connects shows its alert,
 but isn't announced. You'll hear it when it changes after that. Link changes
 must hold for a moment before they're announced, so a flickering link doesn't
 chatter.
@@ -123,4 +144,5 @@ On the radio, open the WingFlight suite and go to
 | Trim capture | Trim captured / cancelled | On |
 | Control limit | Control limit | Off |
 
-The switches only control the callouts. The dashboard banners always show.
+The switches only control the callouts. The alert toasts and banners always
+show.
