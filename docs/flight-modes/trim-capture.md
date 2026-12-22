@@ -8,6 +8,10 @@ MANUAL or DAMPED. Then, in flight, you flick the TRIM CAPTURE switch with your
 hands off the sticks. From then on every mode flies with that trim, and RATE
 holds the model straight with the sticks centred.
 
+An in-flight capture lasts until the flight controller restarts. To keep the
+trim for the next battery, flick the same switch again after landing, disarmed:
+the flight controller saves the trim and uses it from then on.
+
 ## Why RATE needs it
 
 In MANUAL and DAMPED the stick moves the surfaces, so a trim click simply moves
@@ -45,8 +49,9 @@ don't need Trim Capture.
 ## Capturing the trim in flight
 
 1. **Fly in MANUAL or DAMPED.** The capture does nothing in RATE, Angle,
-   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode, or on the ground: the
-   radio says **"Trim capture unavailable"** instead.
+   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode, or armed on the ground
+   before take-off: the radio says **"Trim capture unavailable"** instead.
+   (Disarmed, the switch saves the trim instead; see below.)
 2. **Trim the model with the radio** until it flies straight and level on its
    own.
 3. **Let go of the sticks.** Anything you hold on a stick is captured as trim.
@@ -65,16 +70,43 @@ still, then let go. To check the result, select RATE with the sticks centred:
 the model should keep flying straight. If it slowly rolls or pitches, go back
 to MANUAL or DAMPED, trim and capture again.
 
+## Saving the trim on the ground
+
+An in-flight capture is forgotten when the flight controller restarts, for
+example with a new battery. Saving it on the ground keeps it:
+
+1. **Land and disarm.** Leave the radio trims where they are.
+2. **Let go of the sticks.**
+3. **Turn the TRIM CAPTURE switch on and hold it** until the radio says
+   **"Trim saved"**, about 2 seconds, as in flight. The flight controller beeps
+   once when the trim is written.
+4. **Turn the switch off.**
+
+The saved trim is used from every power-up on, in every mode. You don't need to
+have captured in flight first: the save reads the radio trims as they are now.
+An in-flight capture still replaces it until the next restart; save again after
+landing if you want to keep the new one.
+
+The Configurator or the CLI must not be connected while you save; with them
+connected the radio says "Trim capture unavailable".
+
+**To remove the saved trim**, centre the radio trims and save again, or set
+`trim_capture_roll`, `trim_capture_pitch` and `trim_capture_yaw` to 0 in the
+CLI.
+
 ## Things to know
 
-- **Capture again after every restart.** The captured trim is kept only until
-  the flight controller restarts (a new battery, for example). It is not saved
-  and is not part of a backup. Until you capture again, RATE reads the radio
-  trim as a turn command once more.
-- **Capture again after re-trimming.** If you add trim clicks after a
+- **Save it on the ground to keep it.** An in-flight capture is kept only
+  until the flight controller restarts (a new battery, for example); after
+  that the last trim saved on the ground applies, or none. Saving after
+  landing (above) keeps it. A saved trim is part of a CLI `diff` backup.
+- **Capture or save again after re-trimming.** If you add trim clicks after a
   capture, RATE reads the new clicks as a small turn command. Fly MANUAL or
-  DAMPED, trim, and capture again. A new capture replaces the old one; it does
-  not add to it.
+  DAMPED, trim, and capture again, then save after landing. A new capture
+  replaces the old one; it does not add to it.
+- **The saved trim belongs to the radio trims it was saved with.** If you fly
+  the model from another radio or model memory with different trims, save
+  again (or remove the saved trim).
 - **Nothing moves when you capture.** The surfaces stay where your trim already
   had them. The capture only changes what RATE considers "centred".
 - **It is for small, steady trims.** A capture is refused if any stick is more
@@ -89,8 +121,9 @@ to MANUAL or DAMPED, trim and capture again.
 | What you heard | What it means |
 | --- | --- |
 | "Trim captured" | Done. |
+| "Trim saved" | Done, on the ground: the trim is kept for every flight from now on. |
 | "Trim cancelled" | The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
-| "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. Check that you are armed, flying (not on the ground), in MANUAL or DAMPED, with a receiver link and no failsafe. Nothing changed. |
+| "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. In flight: check that you are in MANUAL or DAMPED, with a receiver link and no failsafe. Armed on the ground before take-off, a capture isn't allowed; disarm to save instead. Disarmed: disconnect the Configurator or the CLI. Nothing changed. |
 | Nothing (with the callouts on) | The switch didn't count as a request. Check that it was off for a moment before you turned it on, and that you held it on for at least a second. Firmware and Lua suite versions from before "Trim capture unavailable" also say nothing when they ignore the switch. |
 
 The callouts come from the Ethos Lua suite. They can be turned on or off under
@@ -100,11 +133,15 @@ The callouts come from the Ethos Lua suite. They can be turned on or off under
 
 For anyone who wants the exact rules:
 
-- **Starting a capture.** The switch must be off for at least 0.2 s, then on
-  for 1.0 s. One switch press starts one capture at most.
-- **When it captures.** Only while armed, flying (the flight controller has
-  seen a stick input with a matching rotation since arming), with a receiver
-  signal, no failsafe, and in MANUAL or DAMPED.
+- **Starting a capture.** With the receiver link up, the switch must be off for
+  at least 0.2 s, then on for 1.0 s. One switch press starts one capture at
+  most. A switch left on at power-up does nothing until it has been off.
+- **When it captures.** In flight: only while armed, flying (the flight
+  controller has seen a stick input with a matching rotation since arming),
+  with a receiver signal, no failsafe, and in MANUAL or DAMPED. On the ground
+  (a save): disarmed, with a receiver signal, no failsafe, and no Configurator
+  or CLI session, in any mode. Armed but not yet flying, the switch is
+  refused.
 - **The measurement.** The roll, pitch and yaw channels must each stay within
   10 µs of where they were for 1.0 s; a bigger movement starts that second
   again. The average of each channel over that second, measured from the
@@ -118,13 +155,16 @@ For anyone who wants the exact rules:
   control sees, and put back on the surfaces as a fixed offset. In MANUAL and
   DAMPED the surfaces end up where the radio trim already put them.
   PASSTHROUGH still sends the raw radio channels.
-- **Where it is kept.** In the flight controller's memory only, until a
-  restart. There is no trim readout in the Configurator and no trim column on
-  the [Servos](../configurator/tabs/servos.md) tab.
+- **Where it is kept.** An in-flight capture: in the flight controller's
+  memory only, until a restart. A ground save: in the settings, as
+  `trim_capture_roll`, `trim_capture_pitch` and `trim_capture_yaw` (µs from
+  Stick Center, -250 to 250), used whenever no in-flight capture has replaced
+  it. There is no trim readout in the Configurator and no trim column on the
+  [Servos](../configurator/tabs/servos.md) tab.
 - **Status.** The System Status telemetry reports idle, capturing, captured
   or refused (bits 22-23). "Captured" is shown for 3 s after a successful
   capture, and "refused" for 3 s after a switch request the flight controller
-  ignored.
+  ignored. Bit 29 is set with "captured" when the capture was a ground save.
 
 !!! note "Trying it on the bench"
     Take the propeller off. Arming is blocked while the Configurator or the CLI

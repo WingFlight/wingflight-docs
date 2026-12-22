@@ -26,7 +26,8 @@ TRADITIONAL assignment is cleared when the configuration loads. See
 For [Trim Capture](../../flight-modes/trim-capture.md), the card's **?** help
 and the **Add mode** description explain the capture steps: arm in MANUAL or
 DAMPED, trim with the radio, keep the sticks still and hold the switch until
-captured. The captured trim stays in RAM until restart.
+captured. An in-flight capture stays in RAM until restart; the same switch
+used disarmed on the ground saves the trim to the settings.
 
 ## Ranges and Links
 

@@ -83,9 +83,10 @@ as a signed number.
 | 19 | Accelerometer not calibrated |
 | 20 | Setup state: a setup tool is holding the model (setup wizard, forced mode, servo probe, or servo, mixer or motor override) |
 | 21 | A flight aid is holding (Attitude Hold, thrust vector hold, or the Trainer limiting) |
-| 22-23 | Trim Capture: 0 idle, 1 capturing, 2 captured (in RAM until restart), 3 refused (a switch request was ignored; shown for 3 s) |
+| 22-23 | Trim Capture: 0 idle, 1 capturing, 2 captured (see bit 29), 3 refused (a switch request was ignored; shown for 3 s) |
 | 24 | Blackbox logging |
 | 25-28 | Logic conditions 1-4 |
+| 29 | Trim saved: set with Trim Capture 2 (captured) when the capture was made disarmed and saved to the settings |
 
 **System Config (121)**
 
