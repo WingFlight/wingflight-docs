@@ -107,6 +107,10 @@ CLI.
 - **The saved trim belongs to the radio trims it was saved with.** If you fly
   the model from another radio or model memory with different trims, save
   again (or remove the saved trim).
+- **Leave the radio trims where they are.** The radio trim still trims the
+  surfaces; the capture only tells the flight controller where that trimmed
+  centre is. Centring the radio trims afterwards puts the model out of trim in
+  MANUAL and DAMPED, and RATE reads the change as a turn the other way.
 - **Nothing moves when you capture.** The surfaces stay where your trim already
   had them. The capture only changes what RATE considers "centred".
 - **It is for small, steady trims.** A capture is refused if any stick is more
