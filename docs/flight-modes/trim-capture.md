@@ -144,12 +144,17 @@ CLI.
 | --- | --- |
 | "Trim captured" | Done. |
 | "Trim saved" | Done, on the ground: the trim is kept for every flight from now on. |
-| "Trim cancelled" | The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
+| "Trim not captured" | An in-flight capture started but ended without a trim. The switch went off too early, you changed mode, the receiver link was lost or you disarmed, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
+| "Trim not saved" | The same on the ground: a ground save started but ended without a trim, or you armed during it. The saved trim is unchanged. |
 | "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. In flight: check that you are in MANUAL or DAMPED, with a receiver link and no failsafe. Armed on the ground before take-off, a capture isn't allowed; disarm to save instead. Disarmed: disconnect the Configurator or the CLI. Nothing changed. |
 | Nothing (with the callouts on) | The switch didn't count as a request. Check that it was off for a moment before you turned it on, and that you held it on for at least a second. Firmware and Lua suite versions from before "Trim capture unavailable" also say nothing when they ignore the switch. |
 
-The callouts come from the Ethos Lua suite. They can be turned on or off under
-**Settings → Audio → Events → FC status → Trim capture**.
+The callouts come from the Ethos Lua suite, in the same words as AegisV2. They
+can be turned on or off under
+**Settings → Audio → Events → FC status → Trim capture**. When you save from the
+Lua suite's Trim Capture page, the page also shows the flight controller's
+reason under "Trim not saved" or "Trim capture unavailable", for example
+"Sticks did not stay still." or "Sticks too far from centre. Check the trims."
 
 ## The details
 
