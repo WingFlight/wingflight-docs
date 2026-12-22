@@ -3831,6 +3831,11 @@ mode settings and status) and <code>MSP2_WING_SET_BASE_MODE_CONFIG</code> (0x5F3
 write them; refused while armed), retires the TRADITIONAL mode in favour of
 RATE (box 66), and changes the F gain to 0–200%. See
 <a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
+<p><code>MSP2_WING_TRIM_CAPTURE</code> (0x5F40) reads the <a href="../../flight-modes/trim-capture/">Trim Capture</a>
+state, the saved trim and the trim in use, and <code>MSP2_WING_SET_TRIM_CAPTURE</code>
+(0x5F41) starts a ground save (action 1) or clears the saved trim (action 2);
+both are refused while armed. They are additive, so the API version is
+unchanged.</p>
 <p>Commands for features that were removed (VTX, camera control, the
 rangefinder and the servo trims) are gone too, so <code>MSP_SONAR_ALTITUDE</code>,
 <code>MSP_SERVO_TRIM</code> and the others now answer as unsupported instead of
