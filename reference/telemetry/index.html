@@ -4485,7 +4485,7 @@ as a signed number.</p>
 </tr>
 <tr>
 <td>22-23</td>
-<td>Trim Capture: 0 idle, 1 capturing, 2 captured (in RAM until restart)</td>
+<td>Trim Capture: 0 idle, 1 capturing, 2 captured (see bit 29), 3 refused (a switch request was ignored; shown for 3 s)</td>
 </tr>
 <tr>
 <td>24</td>
@@ -4494,6 +4494,10 @@ as a signed number.</p>
 <tr>
 <td>25-28</td>
 <td>Logic conditions 1-4</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Trim saved: set with Trim Capture 2 (captured) when the capture was made disarmed and saved to the settings</td>
 </tr>
 </tbody>
 </table>

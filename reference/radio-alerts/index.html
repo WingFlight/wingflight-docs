@@ -4101,11 +4101,19 @@ chatter.</p>
 <tbody>
 <tr>
 <td>"Trim captured"</td>
-<td><a href="../../flight-modes/trim-capture/">Trim Capture</a> finished a capture. The offsets are kept in RAM until the flight controller restarts, and a new capture replaces them.</td>
+<td><a href="../../flight-modes/trim-capture/">Trim Capture</a> finished a capture in flight. The offsets are kept in RAM until the flight controller restarts, and a new capture replaces them.</td>
+</tr>
+<tr>
+<td>"Trim saved"</td>
+<td><a href="../../flight-modes/trim-capture/#saving-the-trim-on-the-ground">Trim Capture</a> finished a capture made disarmed on the ground and saved it in the flight controller's settings. It is used from every power-up until an in-flight capture replaces it.</td>
 </tr>
 <tr>
 <td>"Trim cancelled"</td>
 <td>The trim capture was abandoned: the switch went off, the flight mode, link or failsafe no longer allowed it, or the sticks did not stay still within 5 s. A capture of more than 30% stick travel is also refused. The previous trim is unchanged.</td>
+</tr>
+<tr>
+<td>"Trim capture unavailable"</td>
+<td>The TRIM CAPTURE switch was used where the flight controller does not allow a capture: armed but not yet flying, in RATE or another mode than MANUAL or DAMPED, without a receiver link, or disarmed with the Configurator or the CLI connected. Nothing changed.</td>
 </tr>
 <tr>
 <td>"Control limit"</td>
@@ -4199,7 +4207,7 @@ chatter.</p>
 </tr>
 <tr>
 <td>Trim capture</td>
-<td>Trim captured / cancelled</td>
+<td>Trim captured / saved / cancelled / capture unavailable</td>
 <td>On</td>
 </tr>
 <tr>
