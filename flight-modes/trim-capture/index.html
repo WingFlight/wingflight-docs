@@ -4098,8 +4098,12 @@ CLI.</p>
 <td>Done, on the ground: the trim is kept for every flight from now on.</td>
 </tr>
 <tr>
-<td>"Trim cancelled"</td>
-<td>The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again.</td>
+<td>"Trim not captured"</td>
+<td>An in-flight capture started but ended without a trim. The switch went off too early, you changed mode, the receiver link was lost or you disarmed, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again.</td>
+</tr>
+<tr>
+<td>"Trim not saved"</td>
+<td>The same on the ground: a ground save started but ended without a trim, or you armed during it. The saved trim is unchanged.</td>
 </tr>
 <tr>
 <td>"Trim capture unavailable"</td>
@@ -4111,8 +4115,12 @@ CLI.</p>
 </tr>
 </tbody>
 </table>
-<p>The callouts come from the Ethos Lua suite. They can be turned on or off under
-<strong>Settings → Audio → Events → FC status → Trim capture</strong>.</p>
+<p>The callouts come from the Ethos Lua suite, in the same words as AegisV2. They
+can be turned on or off under
+<strong>Settings → Audio → Events → FC status → Trim capture</strong>. When you save from the
+Lua suite's Trim Capture page, the page also shows the flight controller's
+reason under "Trim not saved" or "Trim capture unavailable", for example
+"Sticks did not stay still." or "Sticks too far from centre. Check the trims."</p>
 <h2 id="the-details">The details<a class="headerlink" href="#the-details" title="Permanent link">&para;</a></h2>
 <p>For anyone who wants the exact rules:</p>
 <ul>

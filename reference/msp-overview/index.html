@@ -3832,7 +3832,8 @@ write them; refused while armed), retires the TRADITIONAL mode in favour of
 RATE (box 66), and changes the F gain to 0–200%. See
 <a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
 <p><code>MSP2_WING_TRIM_CAPTURE</code> (0x5F40) reads the <a href="../../flight-modes/trim-capture/">Trim Capture</a>
-state, the saved trim and the trim in use, and <code>MSP2_WING_SET_TRIM_CAPTURE</code>
+state, the saved trim, the trim in use and (from payload version 2) why the last
+request was refused or ended without a trim, and <code>MSP2_WING_SET_TRIM_CAPTURE</code>
 (0x5F41) starts a ground save (action 1) or clears the saved trim (action 2);
 both are refused while armed. They are additive, so the API version is
 unchanged.</p>

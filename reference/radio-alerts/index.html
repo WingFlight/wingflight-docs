@@ -4108,8 +4108,12 @@ chatter.</p>
 <td><a href="../../flight-modes/trim-capture/#saving-the-trim-on-the-ground">Trim Capture</a> finished a capture made disarmed on the ground and saved it in the flight controller's settings. It is used from every power-up until an in-flight capture replaces it.</td>
 </tr>
 <tr>
-<td>"Trim cancelled"</td>
-<td>The trim capture was abandoned: the switch went off, the flight mode, link or failsafe no longer allowed it, or the sticks did not stay still within 5 s. A capture of more than 30% stick travel is also refused. The previous trim is unchanged.</td>
+<td>"Trim not captured"</td>
+<td>An in-flight trim capture ended without a trim: the switch went off, the flight mode, link, failsafe or a disarm no longer allowed it, or the sticks did not stay still within 5 s. A capture of more than 30% stick travel is also refused. The previous trim is unchanged.</td>
+</tr>
+<tr>
+<td>"Trim not saved"</td>
+<td>The same for a capture made disarmed on the ground (a ground save), or one ended by arming. The saved trim is unchanged.</td>
 </tr>
 <tr>
 <td>"Trim capture unavailable"</td>
@@ -4207,7 +4211,7 @@ chatter.</p>
 </tr>
 <tr>
 <td>Trim capture</td>
-<td>Trim captured / saved / cancelled / capture unavailable</td>
+<td>Trim captured / saved / not captured / not saved / capture unavailable</td>
 <td>On</td>
 </tr>
 <tr>
