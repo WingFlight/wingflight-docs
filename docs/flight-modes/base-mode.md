@@ -21,7 +21,7 @@ the [Ethos Lua suite](../ethos-suite/flight-tuning.md#flight-modes). The
 throws, rate and expo are on the [Rates](../configurator/tabs/rates.md) tab,
 or the **Rates** page in the Ethos Lua suite; gyro authority and I-term stick
 limit are on the [Profiles](../configurator/tabs/profiles.md#axis-feel) tab,
-or the **Base Mode** page in the Ethos Lua suite.
+or **Flight Feel → Axis Feel** in the Ethos Lua suite.
 
 ## Radio setup
 
