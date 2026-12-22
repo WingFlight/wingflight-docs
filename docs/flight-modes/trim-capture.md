@@ -1,33 +1,134 @@
 # Trim Capture
 
-**Trim Capture** records the radio's own trim offsets in flight and keeps them
-on the flight controller until restart. It is not an automatic trim: you still
-trim the model with the radio's trim buttons. Trim Capture records those trim
-settings and applies the same offset on the flight controller, so RATE keeps
-the trim as a fixed surface offset instead of reading it as a command to keep
-rotating.
+Trim Capture tells the flight controller where your trimmed stick centre is,
+so RATE doesn't treat your radio trim as a command to turn.
 
-It replaces the old AUTO TRIM mode. Unlike that mode, it does not average stick
-or servo output, and it does not change any servo's center, limits or trim
-setting. It captures the radio trim you have already dialled in.
+You still trim the model the normal way, with the radio's trim buttons, in
+MANUAL or DAMPED. Then, in flight, you flick the TRIM CAPTURE switch with your
+hands off the sticks. From then on every mode flies with that trim, and RATE
+holds the model straight with the sticks centred.
 
-If you fly RATE, set up TRIM CAPTURE alongside the RATE switch. Without it,
-radio trim is a stick input to the rate loop and keeps commanding a rotation.
-The Configurator groups **RATE** and **TRIM CAPTURE** together on the Modes tab
-and in the Setup Wizard, and the Ethos wizard lists them one after the other.
+## Why RATE needs it
+
+In MANUAL and DAMPED the stick moves the surfaces, so a trim click simply moves
+the surface a little. That is all a trim needs to do.
+
+In RATE the stick asks for a **turn rate**. A trim click looks to RATE like
+a small stick input that never goes away, so RATE keeps asking for a slow turn.
+The gyro then pushes the surface further and further to make the model turn.
+What you see:
+
+- In RATE, with the sticks centred, the model slowly rolls or pitches the way
+  you trimmed it.
+- When you switch back to DAMPED, the surfaces jump back to where the trim put
+  them.
+
+Trim Capture removes that. Once the trim is captured, RATE sees the trimmed
+stick as centred, and the surfaces keep the trim in every mode.
+
+Angle and Attitude Hold also read an uncaptured trim as a small stick input,
+so a capture helps there as well. If you only ever fly MANUAL and DAMPED, you
+don't need Trim Capture.
+
+## Before your first flight
+
+1. On the [Modes](../configurator/tabs/auxiliary.md) tab, or in the Setup
+   Wizard, put **TRIM CAPTURE** on a switch of its own. A momentary (spring)
+   switch works well. The Configurator lists it next to **RATE**.
+2. Make sure **Trim** is turned on in your radio's aileron, elevator and rudder
+   mixes, so the trim buttons move the surfaces. Check on the bench in MANUAL
+   or DAMPED that each trim click moves its surface the right way.
+
+## Capturing the trim in flight
+
+1. **Fly in MANUAL or DAMPED.** The capture does nothing in RATE, Angle,
+   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode.
+2. **Trim the model with the radio** until it flies straight and level on its
+   own.
+3. **Let go of the sticks.** Anything you hold on a stick is captured as trim.
+4. **Turn the TRIM CAPTURE switch on and hold it**, sticks still, until the
+   radio says **"Trim captured"**. That takes about 2 seconds.
+5. **Turn the switch off.** You can now select RATE.
+
+That's it.
+
+## Things to know
+
+- **Capture again after every restart.** The captured trim is kept only until
+  the flight controller restarts (a new battery, for example). It is not saved
+  and is not part of a backup. Until you capture again, RATE reads the radio
+  trim as a turn command once more.
+- **Capture again after re-trimming.** If you add trim clicks after a
+  capture, RATE reads the new clicks as a small turn command. Fly MANUAL or
+  DAMPED, trim, and capture again. A new capture replaces the old one; it does
+  not add to it.
+- **Nothing moves when you capture.** The surfaces stay where your trim already
+  had them. The capture only changes what RATE considers "centred".
+- **It is for small, steady trims.** A capture is refused if any stick is more
+  than 30 % of its travel away from centre. Set up the linkages and servo
+  centres first; Trim Capture does not change servo Center, Min/Max or Scale.
+- **Flaps are a different problem.** If the model only balloons or dips when
+  the flaps go down, see
+  [Mixer → Flap-to-Elevator Compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation).
+
+## If it didn't work
+
+| What you heard | What it means |
+| --- | --- |
+| "Trim captured" | Done. |
+| "Trim cancelled" | The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
+| Nothing | The capture never started. Check that you are armed and flying in MANUAL or DAMPED, that the switch was off for a moment before you turned it on, and that you held it on for at least a second. |
+
+The callouts come from the Ethos Lua suite. They can be turned on or off under
+**Settings → Audio → Events → Status alerts → Trim capture**.
+
+## The details
+
+For anyone who wants the exact rules:
+
+- **Starting a capture.** The switch must be off for at least 0.2 s, then on
+  for 1.0 s. One switch press starts one capture at most.
+- **When it captures.** Only while armed, flying (the flight controller has
+  seen a stick input with a matching rotation since arming), with a receiver
+  signal, no failsafe, and in MANUAL or DAMPED.
+- **The measurement.** The roll, pitch and yaw channels must each stay within
+  10 µs of where they were for 1.0 s; a bigger movement starts that second
+  again. The average of each channel over that second, measured from the
+  stick centre (**Stick Center** on the [Receiver](../configurator/tabs/receiver.md)
+  tab), becomes the captured trim. It has to finish within 5 s of the switch
+  turning on, and the switch has to stay on until it does.
+- **The limit.** If any axis is more than 30 % of full stick travel from
+  centre, nothing changes and the previous trim is kept.
+- **What it changes.** The captured offset is taken off the stick the gyro
+  control sees, and put back on the surfaces as a fixed offset. In MANUAL and
+  DAMPED the surfaces end up where the radio trim already put them.
+  PASSTHROUGH still sends the raw radio channels.
+- **Where it is kept.** In the flight controller's memory only, until a
+  restart. There is no trim readout in the Configurator and no trim column on
+  the [Servos](../configurator/tabs/servos.md) tab.
+- **Status.** The System Status telemetry reports idle, capturing or captured
+  (bits 22-23). "Captured" is shown for 3 s after a successful capture.
+
+!!! note "Trying it on the bench"
+    Take the propeller off. Arming is blocked while the Configurator or the CLI
+    is connected over USB. Once armed, the flight controller only counts the
+    model as flying after it sees at least 10 % roll or pitch stick together
+    with the model rotating the same way faster than 15°/s for a quarter of a
+    second: hold some right roll stick and roll the model right by hand. It
+    stays "flying" until you disarm.
 
 ## Coming from snapshot 0.0.46 or earlier
 
-Up to snapshot 0.0.46 the flight controller had its own servo trim, stepped
-by the radio's trim buttons on a spare channel, with **Trim** turned off in
-the radio's aileron, elevator and rudder mixes. Snapshot 0.0.47 (MSP API
-22.17) removed that trim. **Change your radio before you fly**, in this
-order:
+Up to snapshot 0.0.46 the flight controller had its own servo trim, stepped by
+the radio's trim buttons on a spare channel, with **Trim** turned off in the
+radio's aileron, elevator and rudder mixes. Snapshot 0.0.47 (MSP API 22.17)
+removed that trim, and Trim Capture replaces the old AUTO TRIM mode.
+**Change your radio before you fly**, in this order:
 
 1. Delete the **TRIM** free mix that sent the trim buttons to the spare
    channel.
 2. Set every trim to zero. The trim values kept moving while Trim was off in
-   the mixes, and your old servo trims were moved into the servo centers
+   the mixes, and your old servo trims were moved into the servo centres
    when the backup was restored.
 3. Turn **Trim** back on in the **Ailerons**, **Elevator** and **Rudder**
    mixes.
@@ -36,72 +137,3 @@ order:
 
 Until then the trim buttons do nothing. The full procedure is in
 [Upgrading to DAMPED](../getting-started/upgrading-to-damped.md).
-
-## How to capture
-
-1. **Arm and fly in MANUAL or DAMPED.** Trim Capture only captures in those
-   two modes, while armed, airborne, receiving a receiver signal and with no
-   failsafe active. It does not capture in RATE, ANGLE, Attitude Hold, Trainer,
-   PASSTHROUGH or a GPS mode.
-2. **Trim with the radio.** Use the transmitter's own trim buttons until the
-   model flies straight with the sticks still.
-3. **Start the capture.** With the TRIM CAPTURE switch off for at least 0.2 s,
-   hold it on. After the switch has been on for 1.0 s the capture starts, so
-   hold it on for about 2 seconds in total.
-4. **Keep the sticks still.** The roll, pitch and yaw channels must stay
-   within 10 µs of each other for 1.0 s. Any movement restarts that 1 second
-   window. The capture has to finish within 5 s of the request.
-5. **Release the switch once the trim is captured.** The offsets stay in RAM
-   until the flight controller restarts. They are not saved to EEPROM and are
-   not part of a CLI backup.
-
-A capture is cancelled, with the previous trim left unchanged, if the switch
-goes off, the model leaves MANUAL or DAMPED, disarms, loses the receiver link,
-enters failsafe, or does not finish within 5 s. A capture is also refused if
-any axis is more than 30% of full stick travel away from center.
-
-## What happens after the capture
-
-- The captured offset is subtracted from the stick input the control law sees,
-  so radio trim is not treated as a stick command. In RATE it is therefore not
-  a command to rotate.
-- The offset is added back on the flight controller as a surface offset, so
-  the surfaces stay trimmed. The captured trim stays in effect in every mode
-  while the flight controller is running, with leveling and hold modes closing
-  their loop on top of it.
-- In MANUAL and DAMPED the radio's own trim still moves the surfaces as before;
-  PASSTHROUGH continues to send the raw radio channels unchanged. Taking the
-  capture does not itself change where the surfaces sit in those two modes,
-  because the radio trim was already reaching them.
-- A later capture replaces the previous one. A restart clears the captured
-  offsets and returns to using the radio trims alone.
-
-Trim Capture does not change servo **Center**, **Min/Max** or **Scale**, and
-there is no per-servo trim setting. Set the mechanical linkage and servo
-travel first; use Trim Capture only for a small, steady in-flight offset.
-
-## Status and callouts
-
-The System Status telemetry reports Trim Capture as idle, capturing or captured
-(bits 22-23). The Ethos Lua suite calls out "Trim captured" or "Trim
-cancelled"; the callout can be switched on or off under **Settings → Audio →
-Events → FC status → Trim capture**.
-
-There is no trim readout in the Configurator. The [Servos](../configurator/tabs/servos.md)
-tab has no Trim column; the captured offsets exist only in the flight
-controller's RAM and disappear on restart.
-
-!!! note "Trying it on the bench"
-    Trim Capture only captures while the aircraft is armed and the flight
-    detector considers it airborne, and arming is blocked while the
-    Configurator or the CLI is connected over USB. The detector needs a
-    sustained roll or pitch stick input with a matching gyro response, so
-    with the props off it normally will not enter the airborne state and the
-    capture will not run. Use the status telemetry and the "Trim captured" /
-    "Trim cancelled" callout to confirm what happened in flight.
-
-Trim Capture fixes a steady, always-there offset -- it isn't the right tool
-for a pitch change that only shows up when flaps go down. If the plane
-trims out fine clean but balloons (or dips) with flaps out, see
-[Mixer → Flap-to-Elevator Compensation](../configurator/tabs/mixer.md#flap-to-elevator-compensation)
-instead.
