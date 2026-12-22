@@ -39,16 +39,23 @@ See [Rates](../configurator/tabs/rates.md#rate-and-expo) and
 
 ## Flight Feel
 
+Two pages, matching the Configurator's Flight Feel and Axis feel sections of
+its Profiles tab.
+
+### Gains
+
 Gain, Decay and Relax per axis, plus the overall Throttle and Speed gains.
 
 ![Flight Feel page](../assets/images/ethos-suite/master_gains.png)
 
 See [Profiles: Flight Feel](../configurator/tabs/profiles.md#flight-feel).
 
-## Base Mode
+### Axis Feel
 
-The per-axis gyro authority and I-term stick limit for the active PID
-profile (the title shows its number). Needs firmware with MSP API 22.17.
+The per-axis gyro authority (how freely the model rotates in DAMPED) and
+I-term stick limit (when RATE stops holding against the stick) for the active
+PID profile (the title shows its number). Needs firmware with MSP API 22.17.
+Earlier Lua suite versions called this page **Base Mode**.
 
 See [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
 [DAMPED and RATE](../flight-modes/base-mode.md).
