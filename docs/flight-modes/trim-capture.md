@@ -45,8 +45,8 @@ don't need Trim Capture.
 ## Capturing the trim in flight
 
 1. **Fly in MANUAL or DAMPED.** The capture does nothing in RATE, Angle,
-   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode, and you hear nothing
-   when you try.
+   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode, or on the ground: the
+   radio says **"Trim capture unavailable"** instead.
 2. **Trim the model with the radio** until it flies straight and level on its
    own.
 3. **Let go of the sticks.** Anything you hold on a stick is captured as trim.
@@ -84,7 +84,8 @@ That's it.
 | --- | --- |
 | "Trim captured" | Done. |
 | "Trim cancelled" | The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
-| Nothing | The capture never started. Check that you are armed and flying in MANUAL or DAMPED (in RATE and the other modes the switch is ignored without a callout), that the switch was off for a moment before you turned it on, and that you held it on for at least a second. |
+| "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. Check that you are armed, flying (not on the ground), in MANUAL or DAMPED, with a receiver link and no failsafe. Nothing changed. |
+| Nothing | The switch didn't count as a request. Check that it was off for a moment before you turned it on, and that you held it on for at least a second. Firmware and Lua suite versions from before "Trim capture unavailable" also say nothing when they ignore the switch. |
 
 The callouts come from the Ethos Lua suite. They can be turned on or off under
 **Settings → Audio → Events → Status alerts → Trim capture**.
@@ -113,8 +114,10 @@ For anyone who wants the exact rules:
 - **Where it is kept.** In the flight controller's memory only, until a
   restart. There is no trim readout in the Configurator and no trim column on
   the [Servos](../configurator/tabs/servos.md) tab.
-- **Status.** The System Status telemetry reports idle, capturing or captured
-  (bits 22-23). "Captured" is shown for 3 s after a successful capture.
+- **Status.** The System Status telemetry reports idle, capturing, captured
+  or refused (bits 22-23). "Captured" is shown for 3 s after a successful
+  capture, and "refused" for 3 s after a switch request the flight controller
+  ignored.
 
 !!! note "Trying it on the bench"
     Take the propeller off. Arming is blocked while the Configurator or the CLI
