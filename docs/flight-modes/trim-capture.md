@@ -33,8 +33,11 @@ don't need Trim Capture.
 ## Before your first flight
 
 1. On the [Modes](../configurator/tabs/auxiliary.md) tab, or in the Setup
-   Wizard, put **TRIM CAPTURE** on a switch of its own. A momentary (spring)
-   switch works well. The Configurator lists it next to **RATE**.
+   Wizard, put **TRIM CAPTURE** on a switch of its own. The Configurator
+   lists it next to **RATE**. Any switch works, but a spring-loaded (momentary)
+   switch is best: you hold it for a couple of seconds and it can't be left on
+   by mistake. A switch left on does no harm, but it does nothing more until
+   you turn it off and on again.
 2. Make sure **Trim** is turned on in your radio's aileron, elevator and rudder
    mixes, so the trim buttons move the surfaces. Check on the bench in MANUAL
    or DAMPED that each trim click moves its surface the right way.
@@ -42,13 +45,17 @@ don't need Trim Capture.
 ## Capturing the trim in flight
 
 1. **Fly in MANUAL or DAMPED.** The capture does nothing in RATE, Angle,
-   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode.
+   Attitude Hold, Trainer, PASSTHROUGH or a GPS mode, and you hear nothing
+   when you try.
 2. **Trim the model with the radio** until it flies straight and level on its
    own.
 3. **Let go of the sticks.** Anything you hold on a stick is captured as trim.
 4. **Turn the TRIM CAPTURE switch on and hold it**, sticks still, until the
-   radio says **"Trim captured"**. That takes about 2 seconds.
-5. **Turn the switch off.** You can now select RATE.
+   radio says **"Trim captured"**. That takes at least 2 seconds: one second
+   for the switch to count, then one second of still sticks. If the sticks
+   move, the second starts again; after about 6 seconds the capture gives up.
+5. **Turn the switch off.** Letting go before "Trim captured" cancels the
+   capture. You can now select RATE.
 
 That's it.
 
@@ -77,7 +84,7 @@ That's it.
 | --- | --- |
 | "Trim captured" | Done. |
 | "Trim cancelled" | The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
-| Nothing | The capture never started. Check that you are armed and flying in MANUAL or DAMPED, that the switch was off for a moment before you turned it on, and that you held it on for at least a second. |
+| Nothing | The capture never started. Check that you are armed and flying in MANUAL or DAMPED (in RATE and the other modes the switch is ignored without a callout), that the switch was off for a moment before you turned it on, and that you held it on for at least a second. |
 
 The callouts come from the Ethos Lua suite. They can be turned on or off under
 **Settings → Audio → Events → Status alerts → Trim capture**.
