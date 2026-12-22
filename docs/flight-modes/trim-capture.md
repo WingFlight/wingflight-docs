@@ -73,7 +73,9 @@ to MANUAL or DAMPED, trim and capture again.
 ## Saving the trim on the ground
 
 An in-flight capture is forgotten when the flight controller restarts, for
-example with a new battery. Saving it on the ground keeps it:
+example with a new battery. Saving it on the ground keeps it. The switch only
+saves while the model is **disarmed**; armed, it captures in flight instead (or
+is refused on the ground before take-off).
 
 1. **Land and disarm.** Leave the radio trims where they are.
 2. **Let go of the sticks.**
@@ -87,8 +89,17 @@ have captured in flight first: the save reads the radio trims as they are now.
 An in-flight capture still replaces it until the next restart; save again after
 landing if you want to keep the new one.
 
-The Configurator or the CLI must not be connected while you save; with them
-connected the radio says "Trim capture unavailable".
+The save also needs:
+
+- **The receiver link up and no failsafe.** The flight controller reads the
+  trim from the live stick channels.
+- **The Configurator and the CLI disconnected.** While either is connected the
+  switch does nothing and the radio says "Trim capture unavailable". Both keep
+  their own copy of the settings, so a later **Save** in the Configurator could
+  put the old trim back; blocking the switch also keeps a switch test on the
+  bench from writing the settings. At the field nothing is plugged in, so this
+  doesn't get in the way. The Ethos Lua suite on the radio is not a
+  Configurator connection and doesn't block the save.
 
 **To remove the saved trim**, centre the radio trims and save again, or set
 `trim_capture_roll`, `trim_capture_pitch` and `trim_capture_yaw` to 0 in the
