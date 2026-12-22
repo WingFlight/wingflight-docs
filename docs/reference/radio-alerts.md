@@ -107,8 +107,10 @@ These callouts have no banner:
 
 | Callout | What it means |
 |---|---|
-| "Trim captured" | [Trim Capture](../flight-modes/trim-capture.md) finished a capture. The offsets are kept in RAM until the flight controller restarts, and a new capture replaces them. |
+| "Trim captured" | [Trim Capture](../flight-modes/trim-capture.md) finished a capture in flight. The offsets are kept in RAM until the flight controller restarts, and a new capture replaces them. |
+| "Trim saved" | [Trim Capture](../flight-modes/trim-capture.md#saving-the-trim-on-the-ground) finished a capture made disarmed on the ground and saved it in the flight controller's settings. It is used from every power-up until an in-flight capture replaces it. |
 | "Trim cancelled" | The trim capture was abandoned: the switch went off, the flight mode, link or failsafe no longer allowed it, or the sticks did not stay still within 5 s. A capture of more than 30% stick travel is also refused. The previous trim is unchanged. |
+| "Trim capture unavailable" | The TRIM CAPTURE switch was used where the flight controller does not allow a capture: armed but not yet flying, in RATE or another mode than MANUAL or DAMPED, without a receiver link, or disarmed with the Configurator or the CLI connected. Nothing changed. |
 | "Control limit" | The stabiliser asked for full control surface travel: it has run out of authority. Off by default, because it can be chatty on 3D models. If you hear it often in flight, increase the [throws](../configurator/tabs/rates.md#throws) or reduce the gains. |
 
 ## Flight mode and other callouts
@@ -141,7 +143,7 @@ On the radio, open the WingFlight suite and go to
 | Gyro overflow | Gyro overflow | On |
 | GPS not responding | GPS not responding | On |
 | Blackbox full | Blackbox full | On |
-| Trim capture | Trim captured / cancelled | On |
+| Trim capture | Trim captured / saved / cancelled / capture unavailable | On |
 | Control limit | Control limit | Off |
 
 The switches only control the callouts. The alert toasts and banners always
