@@ -1889,16 +1889,33 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#base-mode" class="md-nav__link">
+    <nav class="md-nav" aria-label="Flight Feel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gains" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Base Mode
+        Gains
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#axis-feel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axis Feel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3916,16 +3933,33 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#base-mode" class="md-nav__link">
+    <nav class="md-nav" aria-label="Flight Feel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gains" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Base Mode
+        Gains
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#axis-feel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axis Feel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4068,12 +4102,17 @@ is hidden when the firmware does not support the base mode config.</p>
 <p>See <a href="../../configurator/tabs/rates/#rate-and-expo">Rates</a> and
 <a href="../../configurator/tabs/rates/#throws">Rates: Throws</a>.</p>
 <h2 id="flight-feel">Flight Feel<a class="headerlink" href="#flight-feel" title="Permanent link">&para;</a></h2>
+<p>Two pages, matching the Configurator's Flight Feel and Axis feel sections of
+its Profiles tab.</p>
+<h3 id="gains">Gains<a class="headerlink" href="#gains" title="Permanent link">&para;</a></h3>
 <p>Gain, Decay and Relax per axis, plus the overall Throttle and Speed gains.</p>
 <p><img alt="Flight Feel page" src="../../assets/images/ethos-suite/master_gains.png" /></p>
 <p>See <a href="../../configurator/tabs/profiles/#flight-feel">Profiles: Flight Feel</a>.</p>
-<h2 id="base-mode">Base Mode<a class="headerlink" href="#base-mode" title="Permanent link">&para;</a></h2>
-<p>The per-axis gyro authority and I-term stick limit for the active PID
-profile (the title shows its number). Needs firmware with MSP API 22.17.</p>
+<h3 id="axis-feel">Axis Feel<a class="headerlink" href="#axis-feel" title="Permanent link">&para;</a></h3>
+<p>The per-axis gyro authority (how freely the model rotates in DAMPED) and
+I-term stick limit (when RATE stops holding against the stick) for the active
+PID profile (the title shows its number). Needs firmware with MSP API 22.17.
+Earlier Lua suite versions called this page <strong>Base Mode</strong>.</p>
 <p>See <a href="../../configurator/tabs/profiles/#axis-feel">Profiles: Axis feel</a> and
 <a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
 <h2 id="tune-advisor">Tune Advisor<a class="headerlink" href="#tune-advisor" title="Permanent link">&para;</a></h2>
