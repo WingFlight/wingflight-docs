@@ -54,10 +54,16 @@ don't need Trim Capture.
    radio says **"Trim captured"**. That takes at least 2 seconds: one second
    for the switch to count, then one second of still sticks. If the sticks
    move, the second starts again; after about 6 seconds the capture gives up.
-5. **Turn the switch off.** Letting go before "Trim captured" cancels the
-   capture. You can now select RATE.
+5. **Turn the switch off.** Letting go before the capture has finished
+   cancels it. You can now select RATE.
 
 That's it.
+
+**No callouts?** "Trim captured" and the other callouts come from the Ethos
+Lua suite. Without them, hold the switch on for about 3 seconds with the sticks
+still, then let go. To check the result, select RATE with the sticks centred:
+the model should keep flying straight. If it slowly rolls or pitches, go back
+to MANUAL or DAMPED, trim and capture again.
 
 ## Things to know
 
@@ -85,10 +91,10 @@ That's it.
 | "Trim captured" | Done. |
 | "Trim cancelled" | The capture started but was stopped. The switch went off too early, you changed mode, the receiver link or arming was lost, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
 | "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. Check that you are armed, flying (not on the ground), in MANUAL or DAMPED, with a receiver link and no failsafe. Nothing changed. |
-| Nothing | The switch didn't count as a request. Check that it was off for a moment before you turned it on, and that you held it on for at least a second. Firmware and Lua suite versions from before "Trim capture unavailable" also say nothing when they ignore the switch. |
+| Nothing (with the callouts on) | The switch didn't count as a request. Check that it was off for a moment before you turned it on, and that you held it on for at least a second. Firmware and Lua suite versions from before "Trim capture unavailable" also say nothing when they ignore the switch. |
 
 The callouts come from the Ethos Lua suite. They can be turned on or off under
-**Settings → Audio → Events → Status alerts → Trim capture**.
+**Settings → Audio → Events → FC status → Trim capture**.
 
 ## The details
 
@@ -103,8 +109,9 @@ For anyone who wants the exact rules:
   10 µs of where they were for 1.0 s; a bigger movement starts that second
   again. The average of each channel over that second, measured from the
   stick centre (**Stick Center** on the [Receiver](../configurator/tabs/receiver.md)
-  tab), becomes the captured trim. It has to finish within 5 s of the switch
-  turning on, and the switch has to stay on until it does.
+  tab), becomes the captured trim. It has to finish within 5 s of the capture
+  starting (so within about 6 s of the switch turning on), and the switch has
+  to stay on until it does.
 - **The limit.** If any axis is more than 30 % of full stick travel from
   centre, nothing changes and the previous trim is kept.
 - **What it changes.** The captured offset is taken off the stick the gyro
