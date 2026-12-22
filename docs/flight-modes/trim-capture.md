@@ -146,7 +146,7 @@ CLI.
 | "Trim saved" | Done, on the ground: the trim is kept for every flight from now on. |
 | "Trim not captured" | An in-flight capture started but ended without a trim. The switch went off too early, you changed mode, the receiver link was lost or you disarmed, a stick moved too much for too long, or a stick was more than 30 % from centre. The previous trim is kept. Let go of the sticks and try again. |
 | "Trim not saved" | The same on the ground: a ground save started but ended without a trim, or you armed during it. The saved trim is unchanged. |
-| "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. In flight: check that you are in MANUAL or DAMPED, with a receiver link and no failsafe. Armed on the ground before take-off, a capture isn't allowed; disarm to save instead. Disarmed: disconnect the Configurator or the CLI. Nothing changed. |
+| "Trim capture unavailable" | The flight controller ignored the switch, because a capture isn't allowed right now. In flight: check that you are in MANUAL or DAMPED, with a receiver link and no failsafe, and with [bidirectional (4D) throttle](reverse-flight.md) that you are flying forward. Armed on the ground before take-off, a capture isn't allowed; disarm to save instead. Disarmed: disconnect the Configurator or the CLI. Nothing changed. |
 | Nothing (with the callouts on) | The switch didn't count as a request. Check that it was off for a moment before you turned it on, and that you held it on for at least a second. Firmware and Lua suite versions from before "Trim capture unavailable" also say nothing when they ignore the switch. |
 
 The callouts come from the Ethos Lua suite, in the same words as AegisV2. They
@@ -165,7 +165,9 @@ For anyone who wants the exact rules:
   most. A switch left on at power-up does nothing until it has been off.
 - **When it captures.** In flight: only while armed, flying (the flight
   controller has seen a stick input with a matching rotation since arming),
-  with a receiver signal, no failsafe, and in MANUAL or DAMPED. On the ground
+  with a receiver signal, no failsafe, and in MANUAL or DAMPED. With
+  [bidirectional (4D) throttle](reverse-flight.md), only while flying
+  forward. On the ground
   (a save): disarmed, with a receiver signal, no failsafe, and no Configurator
   or CLI session, in any mode. Armed but not yet flying, the switch is
   refused.

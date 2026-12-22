@@ -302,6 +302,7 @@ them.
 | Column | Range | Default | What it does |
 |---|---|---|---|
 | **Gyro authority [%]** | 5-100 | 40 | Cap on the P and D terms in DAMPED, as a percentage of full surface travel. 100 leaves them uncapped; lower values let the aircraft rotate more freely with the gyro only damping. |
+| **RATE** | On, Off | On | On: this axis flies RATE while the RATE switch is on. Off: it stays DAMPED, so the stick moves the surface directly and the gyro only damps, even while the other axes fly RATE. Shown on firmware that has it. See [RATE on some axes only](../../flight-modes/base-mode.md#rate-on-some-axes-only). |
 | **I-term stick limit [%]** | 0-100 | 0 | Stick deflection in RATE beyond which I stops building. Accumulation fades out from half the limit and stops at the limit; 0 turns it off. I already held stays and decays normally. Ignored on roll and pitch while a leveling mode shapes the axis. |
 
 Axis feel belongs to the active PID profile. Saving changes here is refused

@@ -73,6 +73,29 @@ stick must move from center, in µs, before it counts as an input (default
 shared Roll/Pitch value, a leftover from helicopter "cyclic" controls. The
 CLI settings are `roll_deadband`, `pitch_deadband` and `yaw_deadband`.
 
+## Throttle mode
+
+**Throttle Mode** chooses how the throttle stick is read. **Normal** runs from
+0% at the low end to 100% at the top. **Bidirectional (4D)** is zero thrust at
+mid stick, forward above and reverse below, for a model with a reversible
+motor. Choosing it also sets every motor to bidirectional; set the ESCs to
+bidirectional (3D) mode too.
+
+With Bidirectional (4D) the tab also shows:
+
+- **Deadband**, **Reverse hysteresis** and **Reverse limit**, with a live bar
+  of the throttle stick, the zero-thrust pulse and where the direction flips.
+- **Reverse Flight**: the motor reversal time, speed time constant, fade range
+  and pause before reversing, with the live state, motor command and gyro
+  factors.
+- **Reversal per Axis**: what each axis' gyro reverses with, and whether its
+  stick reverses too.
+- A warning when no RATE mode is set up.
+
+See [Bidirectional (4D) Throttle](../../flight-modes/reverse-flight.md) for
+what each setting does. These settings need firmware with bidirectional
+throttle, and are hidden on older firmware.
+
 ## Channel Assignment
 
 Different transmitter brands don't agree on which physical channel carries

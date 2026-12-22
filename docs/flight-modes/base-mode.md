@@ -85,6 +85,21 @@ Wizard. **TRADITIONAL** is retired: its box ID 65 and bit 14 stay reserved, and
 a leftover TRADITIONAL switch assignment is cleared when the configuration
 loads.
 
+### RATE on some axes only
+
+Each axis can be kept out of RATE. With **RATE** off for an axis under
+[Axis feel](../configurator/tabs/profiles.md#axis-feel) on the Profiles tab
+(`roll_rate_mode`, `pitch_rate_mode`, `yaw_rate_mode`, per PID profile,
+default on), that axis stays DAMPED while the RATE switch is on: the stick
+moves its surface directly and the gyro only damps. For example, roll can fly
+DAMPED with pitch and yaw in RATE. Without the RATE switch every axis is
+DAMPED either way.
+
+Leveling, the holds and the fades between modes work per axis as before. The
+[Tune Advisor](../ethos-suite/tune-advisor.md) skips an axis that stays
+DAMPED, and [Trim Capture](trim-capture.md) is still refused while the RATE
+switch is on.
+
 ### RATE + TRIM CAPTURE
 
 If you fly RATE, set up [Trim Capture](trim-capture.md) alongside it, on its
@@ -143,13 +158,15 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `roll_expo` / `pitch_expo` / `yaw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Shared cubic expo on the RATE curve and the DAMPED/MANUAL throw path; 0 is linear |
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
+| `roll_rate_mode` / `pitch_rate_mode` / `yaw_rate_mode` | PID profile | OFF, ON | ON | OFF keeps that axis DAMPED while the RATE switch is on |
 
 These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
 throws and shared expo are per rate profile and are on the
 [Rates](../configurator/tabs/rates.md) tab; the gyro authority and I-term
 stick limit are per PID profile and are on the
-[Profiles](../configurator/tabs/profiles.md#axis-feel) tab. Saving them is
-refused while the model is armed. `rate_default` was removed: RATE is
+[Profiles](../configurator/tabs/profiles.md#axis-feel) tab. The per-axis RATE switch needs firmware from after MSP API 22.17
+that includes it; on older firmware every axis follows the RATE switch.
+Saving them is refused while the model is armed. `rate_default` was removed: RATE is
 selected only by the RATE switch. Earlier snapshots also had a separate
 `throw_expo` setting; it is removed and the throws use the shared axis expo
 above.

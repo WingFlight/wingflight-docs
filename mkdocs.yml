@@ -127,6 +127,7 @@ nav:
       - Snap Relax: flight-modes/snap-relax.md
       - Prop-Hang Relax: flight-modes/prop-hang-relax.md
       - Governor: flight-modes/governor.md
+      - Bidirectional (4D) Throttle: flight-modes/reverse-flight.md
       - Backup RX Input: flight-modes/backup-rx-input.md
       - GPS RTH and Loiter: flight-modes/gps-rth.md
       - GPS Rescue: flight-modes/gps-rescue.md
