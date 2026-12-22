@@ -101,7 +101,14 @@ The save also needs:
   doesn't get in the way. The Ethos Lua suite on the radio is not a
   Configurator connection and doesn't block the save.
 
-**To remove the saved trim**, centre the radio trims and save again, or set
+**From the radio, without the switch:** in the Ethos Lua suite, open
+**Flight Tuning → Trim Capture**. The page shows the saved trim and which trim is
+in use. Its Tool button offers **Save**, the same ground save as the switch (still
+disarmed, sticks still for a second), and **Clear**. This one works with the
+Configurator connected, because the request comes from the connection itself.
+
+**To remove the saved trim**, centre the radio trims and save again, use **Clear** on the
+Lua suite's Trim Capture page, or set
 `trim_capture_roll`, `trim_capture_pitch` and `trim_capture_yaw` to 0 in the
 CLI.
 
