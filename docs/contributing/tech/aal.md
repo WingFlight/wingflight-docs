@@ -218,3 +218,13 @@ bypassed; `aalIsActive()` is the engaged state.
   U16) carries only the low 16 bits of `flightModeFlags`, so it cannot show
   bit 16. The CRSF flight mode string can.
 - **Telemetry status bit 21** ("a flight aid is holding") is not set by AAL.
+
+Other modules treat AAL as they treat ATT HOLD:
+
+- **Trim Capture** is refused while `AAL_MODE` is set (`trimModeActive()` in
+  `flight/trim_capture.c`), since AAL flies RATE whatever the RATE switch says.
+- **Tune Advisor** does not sample while `AAL_MODE` is set
+  (`plainRateFlight()` in `flight/tune_advisor.c`): the spring shapes the
+  setpoint, so it is not plain RATE flight.
+- **`MSP2_WING_BASE_MODE_CONFIG`** bit 0 ("RATE flown now") is also set while
+  the lock is engaged.
