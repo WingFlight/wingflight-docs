@@ -4461,13 +4461,15 @@ and how to tune it. The row is shown only with firmware that has the lock.</p>
 <td><strong>Relax time</strong></td>
 <td>10-2500 ms</td>
 <td>200 ms</td>
-<td>How fast the held attitude follows the model at full stick</td>
+<td>How fast existing error clears at full stick</td>
 </tr>
 </tbody>
 </table>
 <p>DAMPED Lock belongs to the active PID profile and cannot be saved while the
 model is armed. The <strong>DAMPED Lock</strong> adjustment (function 126, in the Stability
-group on the <a href="../adjustments/">Adjustments</a> tab) sets the strength in flight.</p>
+group on the <a href="../adjustments/">Adjustments</a> tab) changes the live strength without editing
+the profile. <strong>Live</strong> reports the effective percentage before ground scaling.
+Master Gain does not affect the lock.</p>
 <h3 id="gain-curves">Gain Curves<a class="headerlink" href="#gain-curves" title="Permanent link">&para;</a></h3>
 <p>Gain curves are an advanced shaping tool, so they are assigned in the
 <strong>Gain Curves</strong> panel, which appears in Expert Mode, rather than in Flight

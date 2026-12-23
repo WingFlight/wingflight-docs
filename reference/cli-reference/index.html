@@ -4543,7 +4543,7 @@ profile (single values):</p>
 <td><code>damped_lock_relax_time</code></td>
 <td>1-250</td>
 <td>20</td>
-<td>Time constant over which the held attitude follows the model at full stick, 10 ms (20 = 0.2 s)</td>
+<td>Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s)</td>
 </tr>
 </tbody>
 </table>
@@ -4746,10 +4746,15 @@ for the <code>debug_axis</code> axis:</p>
 </tr>
 <tr>
 <td>5</td>
-<td>Lock strength, percent</td>
+<td>Lock strength after ground scaling, percent</td>
 </tr>
 </tbody>
 </table>
+<p>Enable <code>blackbox_log_lock</code> for all three axes (field mask bit 22, default off).
+<code>lockU</code>, <code>lockErr</code>, <code>lockAuth</code> and <code>lockK</code> use the units of rows 0 through 3.
+<code>lockStr</code> is the ground-scaled fraction times 1000. In <code>lockFlags</code>, bit 0
+means clamped, bits 1 through 3 mean roll, pitch and yaw saturation, bit 4
+means on the ground and bit 5 means holding.</p>
 <p><code>ALTITUDE</code> shows the <a href="#altitude-estimation">altitude estimate</a> next to its
 sources, to check the fusion against the raw readings:</p>
 <table>
