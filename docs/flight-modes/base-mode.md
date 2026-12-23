@@ -113,8 +113,8 @@ setting, fix the DAMPED damping (P, D and gyro authority) first.
 **Where to set it.**
 
 - Configurator: [Profiles](../configurator/tabs/profiles.md#damped-lock) tab,
-  **DAMPED lock** section after Axis feel. Strength is up front; Leak time,
-  Deadband and Relax time are under **Advanced**, in Expert Mode.
+  **Flight Feel** panel, **DAMPED Lock [%]** row under Throttle and Speed.
+  Leak time, Deadband and Relax time are below it, in Expert Mode only.
 - Ethos Lua suite: **Flight Feel → Axis Feel**, **DAMPED lock** group
   (Strength, Deadband, Leak, Relax). See
   [Flight Tuning](../ethos-suite/flight-tuning.md#axis-feel).
