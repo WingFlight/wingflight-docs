@@ -10,9 +10,18 @@ A/B comparing two settings values in the air.
 Adjustable functions are grouped by category -- [Flight Feel](profiles.md#flight-feel)
 (Master Gain, I-Term Decay and I-Term Relax), Accelerometer Trim, Setpoint Boost,
 PID/Rate/TV Profile switching, [Mixer](mixer.md#rule-roles) (Flap Compensation Gain,
-Differential Thrust Yaw Gain), and others -- and any function currently
+Differential Thrust Yaw Gain), [DAMPED Lock](../../flight-modes/base-mode.md#damped-lock)
+(function 126, the lock strength 0-100), and others -- and any function currently
 under live adjustment control shows its effective value on the owning tab
 while the switch/channel is active.
+
+For **DAMPED Lock** (126), choose one AUX knob in mapped mode. The
+firmware uses 988 and 2012 microseconds for off and 100%, with a centre
+band of 1490 to 1510 for the current profile value. The two halves scale
+linearly. This mapping replaces the usual input and value ranges. The knob
+may share a gain channel. Mode and profile channels conflict and disable
+the override. With no receiver signal the last position stays in effect.
+To keep a value, enter the **Live** percentage in Profiles and save.
 
 Profile switching (PID, Rate, and [Thrust Vector](thrust-vector.md)) is a
 special case: each is its own adjustment function, mapped to a channel the

@@ -101,7 +101,8 @@ both directions.
 
 ## Base modes and other modes
 
-- **DAMPED:** the stick flies the throw in both directions.
+- **DAMPED:** the stick flies the throw in both directions. The
+  [DAMPED lock](base-mode.md#damped-lock) reverses and fades with the gyro.
 - **RATE:** the rate loop keeps its I-term through the handover and starts each
   direction from the trim it last learned in that direction. These trims are
   cleared on the ground.

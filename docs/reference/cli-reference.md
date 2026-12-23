@@ -216,6 +216,16 @@ These are per PID profile (arrays of roll, pitch and yaw values):
 | `gyro_authority` | 5-100 | 40,40,40 | Cap on the P and D terms in DAMPED, percent of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | 0-100 | 0,0,0 | Stick deflection in RATE beyond which I stops building, fading out from half the limit; 0 is off |
 
+[DAMPED lock](../flight-modes/base-mode.md#damped-lock) settings, per PID
+profile (single values):
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `damped_lock` | 0-100 | 0 | Lock strength; 0 is off (plain DAMPED). 100 gives 0.04 of surface travel per degree, easing into 30 % travel |
+| `damped_lock_leak_time` | 5-250 | 30 | Time constant over which the held attitude lets go, 0.1 s (30 = 3 s) |
+| `damped_lock_deadband` | 0-100 | 5 | Stick percent inside which the lock has full strength |
+| `damped_lock_relax_time` | 1-250 | 20 | Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s) |
+
 Also per PID profile, one setting per axis:
 
 | Setting | Values | Default | Description |
@@ -276,9 +286,9 @@ is rejected as an invalid value. Set `debug_mode = NONE` instead.
 | 69-77 | `PITCH_PRECOMP`, `YAW_PRECOMP`, `RESCUE`, `RESCUE_ALTHOLD`, `CROSS_COUPLING`, `ERROR_DECAY`, `HS_OFFSET`, `HS_BLEED`, `GOV_MOTOR` |
 | 79 | `AUTOHOVER` (removed with the mode in API 22.11) |
 
-For Wingflight's own diagnostics use `ATTHOLD`, `TVHOLD`,
+For Wingflight's own diagnostics use `ATTHOLD`, `TVHOLD`, `DAMPED_LOCK`,
 `AIRBORNE`, `ALTITUDE`, `GAIN_ATTEN`, `SNAP_RELAX`, `PROP_HANG` or `REVERSE_FLIGHT`
-([fields](../flight-modes/reverse-flight.md#logs)). The first two log one axis at a
+([fields](../flight-modes/reverse-flight.md#logs)). The first three log one axis at a
 time, picked with `debug_axis`. With MSP API 22.17, `ITERM_RELAX` field 7 is
 P's share of the setpoint in use (x1000), and `SETPOINT` field 6 is the throw
 setpoint.
@@ -314,6 +324,24 @@ that scales P, D, F and B (their product is floored at 25%):
 | 4 | Altitude estimate available (1 = yes) |
 | 5 | Plain rate flight (1 = no leveling or hold mode active) |
 | 6 | Yaw I-term relax during a fast torque roll, x1000 |
+
+`DAMPED_LOCK` shows the [DAMPED lock](../flight-modes/base-mode.md#damped-lock)
+for the `debug_axis` axis:
+
+| Field | Value |
+|---|---|
+| 0 | Lock surface correction, x1000 (1000 = full travel) |
+| 1 | Attitude error, degrees x10 |
+| 2 | Lock authority (stick fade times the DAMPED share of the axis), x1000 |
+| 3 | Let-go rate of the held attitude, 1/s x100 |
+| 4 | Flags: 1 error clamped, 2 mixer saturated, 4 on the ground |
+| 5 | Lock strength after ground scaling, percent |
+
+Enable `blackbox_log_lock` for all three axes (field mask bit 22, default off).
+`lockU`, `lockErr`, `lockAuth` and `lockK` use the units of rows 0 through 3.
+`lockStr` is the ground-scaled fraction times 1000. In `lockFlags`, bit 0
+means clamped, bits 1 through 3 mean roll, pitch and yaw saturation, bit 4
+means on the ground and bit 5 means holding.
 
 `ALTITUDE` shows the [altitude estimate](#altitude-estimation) next to its
 sources, to check the fusion against the raw readings:

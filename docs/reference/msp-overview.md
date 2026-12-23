@@ -36,6 +36,14 @@ write them; refused while armed), retires the TRADITIONAL mode in favour of
 RATE (box 66), and changes the F gain to 0–200%. See
 [DAMPED and RATE](../flight-modes/base-mode.md).
 
+Base-mode payload version 5 appends the
+[DAMPED lock](../flight-modes/base-mode.md#damped-lock) settings (U8 strength,
+leak time, deadband, relax time) after the status byte.
+`MSP2_WING_SET_BASE_MODE_CONFIG` takes 9 bytes as before, or 13 with the lock.
+Payload version 4 of `MSP2_WING_EFFECTIVE_PID_GAINS` appends one U8 after
+the speed attenuation fields. This is live lock strength in percent before
+ground scaling. The profile read still returns the stored strength.
+
 `MSP2_WING_TRIM_CAPTURE` (0x5F40) reads the [Trim Capture](../flight-modes/trim-capture.md)
 state, the saved trim, the trim in use and (from payload version 2) why the last
 request was refused or ended without a trim, and `MSP2_WING_SET_TRIM_CAPTURE`
@@ -48,8 +56,8 @@ unchanged.
 `MSP2_WING_SET_REVERSE_FLIGHT_CONFIG` (0x5F43, write them; refused while
 armed) and `MSP2_WING_REVERSE_FLIGHT_STATUS` (0x5F44, the live direction,
 thrust and gyro factors). `MSP2_WING_BASE_MODE_CONFIG` gets one byte appended
-for the per-axis RATE switch, which the set message takes as an optional 10th
-byte, and Trim Capture gets reason 12 (not flying forward). Arming disable
+after the DAMPED lock for the per-axis RATE switch, still as payload version 5,
+which the set message takes as an optional 14th byte, and Trim Capture gets reason 12 (not flying forward). Arming disable
 flag 14 is now `NO_ARM_SWITCH`.
 
 Commands for features that were removed (VTX, camera control, the
