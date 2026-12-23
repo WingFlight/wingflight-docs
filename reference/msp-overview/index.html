@@ -2383,6 +2383,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../flight-modes/reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../flight-modes/backup-rx-input/" class="md-nav__link">
         
   
@@ -3844,6 +3872,14 @@ request was refused or ended without a trim, and <code>MSP2_WING_SET_TRIM_CAPTUR
 (0x5F41) starts a ground save (action 1) or clears the saved trim (action 2);
 both are refused while armed. They are additive, so the API version is
 unchanged.</p>
+<p><a href="../../flight-modes/reverse-flight/">Bidirectional (4D) throttle</a> adds
+<code>MSP2_WING_REVERSE_FLIGHT_CONFIG</code> (0x5F42, read the settings),
+<code>MSP2_WING_SET_REVERSE_FLIGHT_CONFIG</code> (0x5F43, write them; refused while
+armed) and <code>MSP2_WING_REVERSE_FLIGHT_STATUS</code> (0x5F44, the live direction,
+thrust and gyro factors). <code>MSP2_WING_BASE_MODE_CONFIG</code> gets one byte appended
+after the DAMPED lock for the per-axis RATE switch, still as payload version 5,
+which the set message takes as an optional 14th byte, and Trim Capture gets reason 12 (not flying forward). Arming disable
+flag 14 is now <code>NO_ARM_SWITCH</code>.</p>
 <p>Commands for features that were removed (VTX, camera control, the
 rangefinder and the servo trims) are gone too, so <code>MSP_SONAR_ALTITUDE</code>,
 <code>MSP_SERVO_TRIM</code> and the others now answer as unsupported instead of

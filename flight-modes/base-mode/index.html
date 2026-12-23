@@ -2303,6 +2303,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#rate-on-some-axes-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RATE on some axes only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#rate-trim-capture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2515,6 +2526,34 @@
     
   
     Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
   
 
     
@@ -3905,6 +3944,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#rate-on-some-axes-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RATE on some axes only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#rate-trim-capture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4124,6 +4174,18 @@ and B as before, with two differences:</p>
 Wizard. <strong>TRADITIONAL</strong> is retired: its box ID 65 and bit 14 stay reserved, and
 a leftover TRADITIONAL switch assignment is cleared when the configuration
 loads.</p>
+<h3 id="rate-on-some-axes-only">RATE on some axes only<a class="headerlink" href="#rate-on-some-axes-only" title="Permanent link">&para;</a></h3>
+<p>Each axis can be kept out of RATE. With <strong>RATE</strong> off for an axis under
+<a href="../../configurator/tabs/profiles/#axis-feel">Axis feel</a> on the Profiles tab
+(<code>roll_rate_mode</code>, <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code>, per PID profile,
+default on), that axis stays DAMPED while the RATE switch is on: the stick
+moves its surface directly and the gyro only damps. For example, roll can fly
+DAMPED with pitch and yaw in RATE. Without the RATE switch every axis is
+DAMPED either way.</p>
+<p>Leveling, the holds and the fades between modes work per axis as before. The
+<a href="../../ethos-suite/tune-advisor/">Tune Advisor</a> skips an axis that stays
+DAMPED, and <a href="../trim-capture/">Trim Capture</a> is still refused while the RATE
+switch is on.</p>
 <h3 id="rate-trim-capture">RATE + TRIM CAPTURE<a class="headerlink" href="#rate-trim-capture" title="Permanent link">&para;</a></h3>
 <p>If you fly RATE, set up <a href="../trim-capture/">Trim Capture</a> alongside it, on its
 own switch. The Configurator groups <strong>RATE</strong> and <strong>TRIM CAPTURE</strong> together on
@@ -4206,6 +4268,13 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off</td>
 </tr>
 <tr>
+<td><code>roll_rate_mode</code> / <code>pitch_rate_mode</code> / <code>yaw_rate_mode</code></td>
+<td>PID profile</td>
+<td>OFF, ON</td>
+<td>ON</td>
+<td>OFF keeps that axis DAMPED while the RATE switch is on</td>
+</tr>
+<tr>
 <td><code>damped_lock</code></td>
 <td>PID profile</td>
 <td>0-100</td>
@@ -4242,8 +4311,9 @@ stick limit are per PID profile and are on the
 <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab. The DAMPED lock
 settings are per PID profile too, and are sent with the base mode settings
 (base-mode payload version 5); a client that does not know them leaves them
-unchanged. Saving them is
-refused while the model is armed. <code>rate_default</code> was removed: RATE is
+unchanged. The per-axis RATE switch needs firmware from after MSP API 22.17
+that includes it; on older firmware every axis follows the RATE switch.
+Saving these settings is refused while the model is armed. <code>rate_default</code> was removed: RATE is
 selected only by the RATE switch. Earlier snapshots also had a separate
 <code>throw_expo</code> setting; it is removed and the throws use the shared axis expo
 above.</p>

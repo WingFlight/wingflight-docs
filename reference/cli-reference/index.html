@@ -2383,6 +2383,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../flight-modes/reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../flight-modes/backup-rx-input/" class="md-nav__link">
         
   
@@ -2727,6 +2755,17 @@
     <span class="md-ellipsis">
       
         DAMPED/RATE base mode (MSP API 22.17)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bidirectional-4d-throttle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bidirectional (4D) throttle
       
     </span>
   </a>
@@ -4036,6 +4075,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#bidirectional-4d-throttle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bidirectional (4D) throttle
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4547,6 +4597,25 @@ profile (single values):</p>
 </tr>
 </tbody>
 </table>
+<p>Also per PID profile, one setting per axis:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roll_rate_mode</code>, <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code></td>
+<td>OFF, ON</td>
+<td>ON</td>
+<td>OFF keeps that axis DAMPED while the RATE switch is on. See <a href="../../flight-modes/base-mode/#rate-on-some-axes-only">RATE on some axes only</a>. Adding them resets <code>gyro_authority</code> and <code>iterm_stick_limit</code> to their defaults once</td>
+</tr>
+</tbody>
+</table>
 <p><code>rate_default</code> was removed: RATE is selected only by the RATE switch (box
 66), and a <code>rate_default</code> line in an older backup is stripped when the
 Configurator restores it.</p>
@@ -4556,6 +4625,101 @@ on load. <strong>TRADITIONAL</strong> (box 65) is retired and <strong>RATE</stro
 leftover TRADITIONAL switch assignment is cleared when the configuration
 loads. A backup made before MSP API 22.17 does not contain these settings;
 they take their defaults.</p>
+<h3 id="bidirectional-4d-throttle">Bidirectional (4D) throttle<a class="headerlink" href="#bidirectional-4d-throttle" title="Permanent link">&para;</a></h3>
+<p>Global settings (not per profile) for
+<a href="../../flight-modes/reverse-flight/">bidirectional (4D) throttle</a>. With the
+default <code>throttle_mode = NORMAL</code> the others have no effect, except
+<code>esc_neutral</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Range</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>throttle_mode</code></td>
+<td><code>NORMAL</code>, <code>BIDIRECTIONAL</code></td>
+<td><code>NORMAL</code></td>
+<td><code>BIDIRECTIONAL</code>: zero thrust at mid stick, forward above, reverse below</td>
+</tr>
+<tr>
+<td><code>throttle_deadband</code></td>
+<td>0-200</td>
+<td>40</td>
+<td>Motor stopped this far either side of mid stick, µs</td>
+</tr>
+<tr>
+<td><code>throttle_reverse_hysteresis</code></td>
+<td>0-200</td>
+<td>50</td>
+<td>How far past the deadband the stick must go to change direction, percent of the deadband</td>
+</tr>
+<tr>
+<td><code>throttle_reverse_limit</code></td>
+<td>10-100</td>
+<td>100</td>
+<td>Largest reverse thrust, percent</td>
+</tr>
+<tr>
+<td><code>reverse_motor_time</code></td>
+<td>10-1000</td>
+<td>80</td>
+<td>Time the ESC, motor and prop take to reverse, ms</td>
+</tr>
+<tr>
+<td><code>reverse_time_constant</code></td>
+<td>50-5000</td>
+<td>400</td>
+<td>Time the model's speed takes to follow the thrust, ms</td>
+</tr>
+<tr>
+<td><code>reverse_fade</code></td>
+<td>1-50</td>
+<td>15</td>
+<td>Thrust or speed over which a gyro correction fades in, percent</td>
+</tr>
+<tr>
+<td><code>reverse_motor_dwell</code></td>
+<td>0-250</td>
+<td>0</td>
+<td>Rest at zero before the motor may reverse, ms</td>
+</tr>
+<tr>
+<td><code>reverse_roll_gyro</code>, <code>reverse_pitch_gyro</code>, <code>reverse_yaw_gyro</code></td>
+<td><code>MOTION</code>, <code>THRUST</code>, <code>NONE</code></td>
+<td><code>MOTION</code></td>
+<td>What that axis' gyro reverses with</td>
+</tr>
+<tr>
+<td><code>reverse_roll_stick</code>, <code>reverse_pitch_stick</code>, <code>reverse_yaw_stick</code></td>
+<td><code>OFF</code>, <code>ON</code></td>
+<td><code>OFF</code></td>
+<td><code>ON</code>: the stick reverses with that axis' gyro</td>
+</tr>
+<tr>
+<td><code>reverse_vario_crossover</code></td>
+<td>0-200</td>
+<td>30</td>
+<td>Nose-first sink rate where the surfaces reverse in a vertical line, 0.1 m/s; 0 is off</td>
+</tr>
+<tr>
+<td><code>reverse_vario_fade</code></td>
+<td>1-100</td>
+<td>15</td>
+<td>Fade either side of the crossover, 0.1 m/s</td>
+</tr>
+<tr>
+<td><code>esc_neutral</code></td>
+<td>0-2000</td>
+<td>0</td>
+<td>Zero-thrust pulse of a bidirectional PWM or OneShot ESC, µs; 0 is the middle of <code>min_throttle</code> to <code>max_throttle</code>. Used in any throttle mode</td>
+</tr>
+</tbody>
+</table>
 <h2 id="debug-modes">Debug modes<a class="headerlink" href="#debug-modes" title="Permanent link">&para;</a></h2>
 <p><code>debug_mode</code> modes that no longer record anything are named <code>UNUSED_&lt;n&gt;</code>,
 where <code>&lt;n&gt;</code> is the mode's number. The numbers are unchanged, so older logs
@@ -4612,7 +4776,8 @@ is rejected as an invalid value. Set <code>debug_mode = NONE</code> instead.</p>
 </tbody>
 </table>
 <p>For Wingflight's own diagnostics use <code>ATTHOLD</code>, <code>TVHOLD</code>, <code>DAMPED_LOCK</code>,
-<code>AIRBORNE</code>, <code>ALTITUDE</code>, <code>GAIN_ATTEN</code>, <code>SNAP_RELAX</code> or <code>PROP_HANG</code>. The first three log one axis at a
+<code>AIRBORNE</code>, <code>ALTITUDE</code>, <code>GAIN_ATTEN</code>, <code>SNAP_RELAX</code>, <code>PROP_HANG</code> or <code>REVERSE_FLIGHT</code>
+(<a href="../../flight-modes/reverse-flight/#logs">fields</a>). The first three log one axis at a
 time, picked with <code>debug_axis</code>. With MSP API 22.17, <code>ITERM_RELAX</code> field 7 is
 P's share of the setpoint in use (x1000), and <code>SETPOINT</code> field 6 is the throw
 setpoint.</p>

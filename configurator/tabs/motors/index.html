@@ -2479,6 +2479,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../flight-modes/reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../flight-modes/backup-rx-input/" class="md-nav__link">
         
   
@@ -3928,6 +3956,12 @@ so it's worth using <strong>Realtime</strong> mode (applies changes immediately)
 with <strong>Throttle Override</strong> at 0%/1%/100% to directly verify Motor
 Off/Low/High before trusting the values -- rather than guessing and
 arming to find out.</p>
+<p>A motor set to bidirectional on PWM or OneShot rests at the ESC's neutral
+when stopped, not at <strong>Minimum Command</strong>, which a 3D ESC reads as full
+reverse. The neutral is <code>esc_neutral</code>, or the middle of <strong>Throttle Minimum</strong>
+to <strong>Throttle Maximum</strong> when that is 0. With
+<a href="../../../flight-modes/reverse-flight/">bidirectional (4D) throttle</a> on, the
+tab shows the zero-thrust pulse to set as the ESC's PPM centre throttle.</p>
 <h2 id="rpm-source">RPM source<a class="headerlink" href="#rpm-source" title="Permanent link">&para;</a></h2>
 <p>Both the <a href="../../../flight-modes/governor/">Governor</a>'s RPM modes and the
 <a href="../gyro/">Gyro</a> tab's RPM Filter need a real-time RPM reading -- from

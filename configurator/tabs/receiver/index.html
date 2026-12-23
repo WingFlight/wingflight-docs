@@ -1033,6 +1033,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#throttle-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throttle mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#channel-assignment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2523,6 +2534,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../flight-modes/reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../flight-modes/backup-rx-input/" class="md-nav__link">
         
   
@@ -3886,6 +3925,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#throttle-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throttle mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#channel-assignment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4014,6 +4064,26 @@ stick must move from center, in µs, before it counts as an input (default
 5 µs each, range 0-100). Each axis is set separately. Older firmware had one
 shared Roll/Pitch value, a leftover from helicopter "cyclic" controls. The
 CLI settings are <code>roll_deadband</code>, <code>pitch_deadband</code> and <code>yaw_deadband</code>.</p>
+<h2 id="throttle-mode">Throttle mode<a class="headerlink" href="#throttle-mode" title="Permanent link">&para;</a></h2>
+<p><strong>Throttle Mode</strong> chooses how the throttle stick is read. <strong>Normal</strong> runs from
+0% at the low end to 100% at the top. <strong>Bidirectional (4D)</strong> is zero thrust at
+mid stick, forward above and reverse below, for a model with a reversible
+motor. Choosing it also sets every motor to bidirectional; set the ESCs to
+bidirectional (3D) mode too.</p>
+<p>With Bidirectional (4D) the tab also shows:</p>
+<ul>
+<li><strong>Deadband</strong>, <strong>Reverse hysteresis</strong> and <strong>Reverse limit</strong>, with a live bar
+  of the throttle stick, the zero-thrust pulse and where the direction flips.</li>
+<li><strong>Reverse Flight</strong>: the motor reversal time, speed time constant, fade range
+  and pause before reversing, with the live state, motor command and gyro
+  factors.</li>
+<li><strong>Reversal per Axis</strong>: what each axis' gyro reverses with, and whether its
+  stick reverses too.</li>
+<li>A warning when no RATE mode is set up.</li>
+</ul>
+<p>See <a href="../../../flight-modes/reverse-flight/">Bidirectional (4D) Throttle</a> for
+what each setting does. These settings need firmware with bidirectional
+throttle, and are hidden on older firmware.</p>
 <h2 id="channel-assignment">Channel Assignment<a class="headerlink" href="#channel-assignment" title="Permanent link">&para;</a></h2>
 <p>Different transmitter brands don't agree on which physical channel carries
 which stick -- FrSky/ELRS/Futaba send <code>AETR</code> (Aileron, Elevator, Throttle,

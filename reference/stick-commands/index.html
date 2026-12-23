@@ -2383,6 +2383,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../flight-modes/reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../flight-modes/backup-rx-input/" class="md-nav__link">
         
   
@@ -3882,7 +3910,9 @@
 <h2 id="arming">Arming<a class="headerlink" href="#arming" title="Permanent link">&para;</a></h2>
 <p>When armed, the aircraft is ready to fly and the motor will spin when throttle is applied.</p>
 <p>By default, arming and disarming is done with stick positions. (This is disabled when a switch is
-used to arm; see the <code>ARM</code> mode in <a href="../../configurator/tabs/auxiliary/">Modes</a>.)</p>
+used to arm; see the <code>ARM</code> mode in <a href="../../configurator/tabs/auxiliary/">Modes</a>.) With
+<a href="../../flight-modes/reverse-flight/">bidirectional (4D) throttle</a> the sticks never arm or disarm, and an
+ARM switch is needed.</p>
 <h2 id="arming-disable-flags">Arming disable flags<a class="headerlink" href="#arming-disable-flags" title="Permanent link">&para;</a></h2>
 <p>If the aircraft will not arm, open the <a href="../../configurator/tabs/status/">Status tab</a>, or connect to the CLI and run
 <code>status</code>. The "Arming disable flags" line lists the reasons:</p>
@@ -3908,7 +3938,11 @@ used to arm; see the <code>ARM</code> mode in <a href="../../configurator/tabs/a
 </tr>
 <tr>
 <td><code>THROTTLE</code></td>
-<td>Throttle is not at its lowest position</td>
+<td>Throttle is not at its lowest position, or with <a href="../../flight-modes/reverse-flight/">bidirectional (4D) throttle</a> not inside the deadband at mid stick</td>
+</tr>
+<tr>
+<td><code>NO_ARM_SWITCH</code></td>
+<td><a href="../../flight-modes/reverse-flight/">Bidirectional (4D) throttle</a> is on and no ARM switch is set up. The sticks can't arm in this mode</td>
 </tr>
 <tr>
 <td><code>ANGLE</code></td>
@@ -3952,7 +3986,7 @@ used to arm; see the <code>ARM</code> mode in <a href="../../configurator/tabs/a
 </tr>
 <tr>
 <td><code>MOTOR_PROTO</code></td>
-<td>The motor protocol is not valid</td>
+<td>The motor protocol is not valid, or <a href="../../flight-modes/reverse-flight/">bidirectional (4D) throttle</a> is on and a motor is not set to bidirectional</td>
 </tr>
 <tr>
 <td><code>SETUP</code></td>

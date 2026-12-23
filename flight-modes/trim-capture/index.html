@@ -2523,6 +2523,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reverse-flight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional (4D) Throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-rx-input/" class="md-nav__link">
         
   
@@ -4107,7 +4135,7 @@ CLI.</p>
 </tr>
 <tr>
 <td>"Trim capture unavailable"</td>
-<td>The flight controller ignored the switch, because a capture isn't allowed right now. In flight: check that you are in MANUAL or DAMPED, with a receiver link and no failsafe. Armed on the ground before take-off, a capture isn't allowed; disarm to save instead. Disarmed: disconnect the Configurator or the CLI. Nothing changed.</td>
+<td>The flight controller ignored the switch, because a capture isn't allowed right now. In flight: check that you are in MANUAL or DAMPED, with a receiver link and no failsafe, and with <a href="../reverse-flight/">bidirectional (4D) throttle</a> that you are flying forward. Armed on the ground before take-off, a capture isn't allowed; disarm to save instead. Disarmed: disconnect the Configurator or the CLI. Nothing changed.</td>
 </tr>
 <tr>
 <td>Nothing (with the callouts on)</td>
@@ -4129,7 +4157,9 @@ reason under "Trim not saved" or "Trim capture unavailable", for example
   most. A switch left on at power-up does nothing until it has been off.</li>
 <li><strong>When it captures.</strong> In flight: only while armed, flying (the flight
   controller has seen a stick input with a matching rotation since arming),
-  with a receiver signal, no failsafe, and in MANUAL or DAMPED. On the ground
+  with a receiver signal, no failsafe, and in MANUAL or DAMPED. With
+  <a href="../reverse-flight/">bidirectional (4D) throttle</a>, only while flying
+  forward. On the ground
   (a save): disarmed, with a receiver signal, no failsafe, and no Configurator
   or CLI session, in any mode. Armed but not yet flying, the switch is
   refused.</li>
