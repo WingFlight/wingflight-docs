@@ -247,11 +247,13 @@ In Expert Mode three more rows sit below it:
 | **DAMPED Lock [%]** | 0-100 | 0 | Lock strength |
 | **Leak time** | 0.5-25 s | 3 s | How fast the held attitude lets go towards the model. Shorter lets the radio trim take over sooner |
 | **Deadband** | 0-100 % | 5 | Stick deflection inside which the lock has full strength |
-| **Relax time** | 10-2500 ms | 200 ms | How fast the held attitude follows the model at full stick |
+| **Relax time** | 10-2500 ms | 200 ms | How fast existing error clears at full stick |
 
 DAMPED Lock belongs to the active PID profile and cannot be saved while the
 model is armed. The **DAMPED Lock** adjustment (function 126, in the Stability
-group on the [Adjustments](adjustments.md) tab) sets the strength in flight.
+group on the [Adjustments](adjustments.md) tab) changes the live strength without editing
+the profile. **Live** reports the effective percentage before ground scaling.
+Master Gain does not affect the lock.
 
 ### Gain Curves
 

@@ -68,53 +68,45 @@ once, for example by measuring what full stick gives in MANUAL.
 ### DAMPED lock
 
 DAMPED lock adds a light attitude lock to DAMPED. It is set per PID profile
-with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off,
-plain DAMPED. Higher values hold the attitude harder.
+with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off with the knob centred or unassigned. Higher values hold the attitude harder.
 
 - **The stick, throws and radio trim work exactly as in DAMPED.** On top of
   them, the flight controller adds a small surface correction that pulls the
   model back to the attitude it was left at. At 100 the correction is 0.04 of
   surface travel per degree, easing into a maximum of 30 % of travel. Lower
   values scale both down.
-- **Gusts and bumps are resisted, a steady offset is let go.** The held
-  attitude leaks away over the **leak time** (default 3 s). A gust is held
-  against for the first second or two. A steady offset, such as an out-of-trim
-  surface, is resisted at first and then let go. An out-of-trim model still
-  drifts, only more slowly, and you trim it with the radio as usual. In
-  trimmed, steady flight the correction is zero. There is no integral, so
-  nothing builds up behind the trims and nothing fights them.
-- **The stick fades the lock out.** Past the **deadband** (default 5 %) the
-  lock fades out with stick deflection, and is off at full stick. While the
-  stick is out, the held attitude follows the model over the **relax time**
-  (default 0.2 s), so centring the stick after a manoeuvre holds the attitude
-  you stopped at. There is no snap back.
-- **It only acts where the axis is flown on DAMPED.** It steps aside on axes
-  flown by RATE, by ANGLE and the modes that level with it, by
-  [Attitude Hold](atthold.md) while it holds the axis, and by
-  [Trainer](trainer.md) while it limits. MANUAL and PASSTHROUGH bypass it and it starts
-  again from the current attitude afterwards.
-- **Quarter strength before takeoff.** Until
-  [flight is detected](index.md#flight-detection) the lock works at 25 % and
-  the held attitude follows the model, so you can check it on the bench by
-  tilting the model by hand without large surface kicks.
-- **Bank and nose angle, not heading.** The lock holds the bank and the nose
-  angle but lets the heading go: the held attitude turns with the model. A
-  banked turn with the sticks centred is not resisted, and a gust that only
-  swings the heading is left to the gyro damping. On a near-vertical line
-  (nose more than about 60-80° up or down) the heading release fades out, so
-  roll stays held on vertical up- and down-lines.
-- **Any attitude.** The lock holds the attitude as a quaternion, so it works
-  the same upright, inverted and in knife-edge.
-- **In-flight adjustment.** The **DAMPED Lock** adjustment (function 126)
-  puts the strength on a knob, 0-100, on the
-  [Adjustments](../configurator/tabs/adjustments.md) tab. Turning it up from 0
-  holds the attitude at that moment. Like every adjustment, the value is not
-  saved automatically.
+- **Gusts and trim.** A sudden change of bank or nose angle produces a
+  correction. If the model stops rotating, the error decays with the leak
+  time (default 3 s). An out-of-trim aileron can keep the model rolling
+  slowly and maintain a correction. Trim the aircraft as usual. Gyro bias
+  can also leave a small residual correction.
+- **Stick response.** Inside the deadband (default 5%) the lock has full
+  authority. Beyond it the held attitude follows the stick-driven share of
+  rotation immediately. At full stick the lock releases that axis. Relax
+  time (default 0.2 s) clears existing error faster. Rotation after you
+  centre the stick still counts as overshoot. Radio trim outside the deadband
+  also weakens the lock and speeds up release.
+- **Heading stays free.** The gyro measures the rotation. The attitude
+  estimate supplies the vertical so the lock can follow turns. Near vertical
+  flight this heading release fades out between 60 and 80 degrees of pitch
+  to keep roll held. In knife-edge flight the rudder holds nose angle.
+  Errors in estimated vertical can cause some correction in a long shallow turn.
+- **Mode changes.** The lock fades out over 0.3 s in RATE, ANGLE, ATT HOLD,
+  TRAINER and active navigation or failsafe modes. Prop-hang release reduces
+  roll lock. MANUAL, PASSTHROUGH, loss of attitude or zero strength clear
+  the correction immediately. Re-enabling captures the current attitude.
+  Switching between nonzero strengths keeps the error.
+- **Launch.** Until [flight is detected](index.md#flight-detection) through
+  sustained roll or pitch response to stick input, the lock runs at quarter
+  strength with fast release. This can include launch and climb-out.
+- **Gain.** Master Gain and its knob can be at zero with the lock still
+  active. Throttle and speed attenuation still scale the surface correction.
+- **Live adjustment.** Use [adjustment 126](../configurator/tabs/adjustments.md)
+  for a knob. Low is off, centre uses the saved profile and high is 100%,
+  even when the profile is set to zero. The knob leaves the profile unchanged.
 
-**Tuning.** Start at 30-50 and fly in some wind. Raise it until gusts are held;
-lower it if the model feels stiff or slow to answer small stick inputs. Trim
-with the radio as usual. If the model still wobbles after a gust at a high
-setting, fix the DAMPED damping (P, D and gyro authority) first.
+**Tuning.** Lower the strength if the model oscillates or feels stiff.
+Turning the lock off can remove up to 30% surface travel in one step.
 
 **Where to set it.**
 
@@ -122,11 +114,9 @@ setting, fix the DAMPED damping (P, D and gyro authority) first.
   **Flight Feel** panel, **DAMPED Lock [%]** row under Throttle and Speed.
   Leak time, Deadband and Relax time are below it, in Expert Mode only.
 - Ethos Lua suite: **Flight Feel → Axis Feel**, **DAMPED lock** group
-  (Strength, Deadband, Leak, Relax). See
+  (Strength only). See
   [Flight Tuning](../ethos-suite/flight-tuning.md#axis-feel).
-- EdgeTX Lua script: **Base Mode** page, **DAMPED Lock** section (Strength,
-  Leak time and Relax time in seconds, Deadband in %). The adjustment
-  callout for function 126 says "gain" and the value.
+- EdgeTX Lua script: **Base Mode** page, **DAMPED Lock** section (Strength only).
 - CLI: the `damped_lock` settings (see [Settings](#settings)).
 
 The apps show the section only on firmware that has the lock.
@@ -212,7 +202,7 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.04 of surface travel per degree, easing into 30 % travel |
 | `damped_lock_leak_time` | PID profile | 5-250 (0.5-25 s) | 30 (3 s) | Time constant, in 0.1 s, over which the held attitude lets go, so a steady offset is left to the radio trim |
 | `damped_lock_deadband` | PID profile | 0-100% | 5 | Stick deflection inside which the lock has full strength; it fades out to zero at full stick |
-| `damped_lock_relax_time` | PID profile | 1-250 (10 ms-2.5 s) | 20 (0.2 s) | Time constant, in 10 ms, over which the held attitude follows the model at full stick |
+| `damped_lock_relax_time` | PID profile | 1-250 (10 ms-2.5 s) | 20 (0.2 s) | Time constant, in 10 ms, for releasing existing error at full stick |
 
 These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
 throws and shared expo are per rate profile and are on the
