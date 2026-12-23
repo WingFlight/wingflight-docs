@@ -5,7 +5,9 @@
 When armed, the aircraft is ready to fly and the motor will spin when throttle is applied.
 
 By default, arming and disarming is done with stick positions. (This is disabled when a switch is
-used to arm; see the `ARM` mode in [Modes](../configurator/tabs/auxiliary.md).)
+used to arm; see the `ARM` mode in [Modes](../configurator/tabs/auxiliary.md).) With
+[bidirectional (4D) throttle](../flight-modes/reverse-flight.md) the sticks never arm or disarm, and an
+ARM switch is needed.
 
 ## Arming disable flags
 
@@ -17,7 +19,8 @@ If the aircraft will not arm, open the [Status tab](../configurator/tabs/status.
 | `NOGYRO` | No gyro detected |
 | `RXLOSS`, `BADRX` | No valid receiver signal, or the arm switch was on when the receiver signal returned |
 | `FAILSAFE`, `BOXFAILSAFE` | A failsafe event, or the `FAILSAFE` switch is on |
-| `THROTTLE` | Throttle is not at its lowest position |
+| `THROTTLE` | Throttle is not at its lowest position, or with [bidirectional (4D) throttle](../flight-modes/reverse-flight.md) not inside the deadband at mid stick |
+| `NO_ARM_SWITCH` | [Bidirectional (4D) throttle](../flight-modes/reverse-flight.md) is on and no ARM switch is set up. The sticks can't arm in this mode |
 | `ANGLE` | The attitude estimate is not ready yet |
 | `BOOTGRACE` | Still inside the power-on grace time |
 | `NOPREARM` | `PREARM` is configured and its switch is not on |
@@ -28,7 +31,7 @@ If the aircraft will not arm, open the [Status tab](../configurator/tabs/status.
 | `GPS` | GPS Rescue or a **GPS RTH** switch is set up and there is no GPS fix yet. Only the first arm after power-up needs the fix. To arm without one, see [Arming without a GPS fix](../configurator/tabs/gps-navigation.md#arming-without-a-gps-fix) |
 | `RESCUE_SW` | The **GPS RTH** or **GPS LOITER** switch is on. Switch it off to arm |
 | `NO_ACC_CAL` | The accelerometer has not been calibrated |
-| `MOTOR_PROTO` | The motor protocol is not valid |
+| `MOTOR_PROTO` | The motor protocol is not valid, or [bidirectional (4D) throttle](../flight-modes/reverse-flight.md) is on and a motor is not set to bidirectional |
 | `SETUP` | A setup tool is holding the model: the Configurator's setup wizard, or a servo or mixer override. Called `OVERRIDE` in firmware up to 0.0.32 |
 | `ARMSWITCH` | Arming was attempted while another flag was set. Switch the arm switch off, and on again once the other flags clear |
 

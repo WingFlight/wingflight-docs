@@ -51,6 +51,15 @@ request was refused or ended without a trim, and `MSP2_WING_SET_TRIM_CAPTURE`
 both are refused while armed. They are additive, so the API version is
 unchanged.
 
+[Bidirectional (4D) throttle](../flight-modes/reverse-flight.md) adds
+`MSP2_WING_REVERSE_FLIGHT_CONFIG` (0x5F42, read the settings),
+`MSP2_WING_SET_REVERSE_FLIGHT_CONFIG` (0x5F43, write them; refused while
+armed) and `MSP2_WING_REVERSE_FLIGHT_STATUS` (0x5F44, the live direction,
+thrust and gyro factors). `MSP2_WING_BASE_MODE_CONFIG` gets one byte appended
+after the DAMPED lock for the per-axis RATE switch, still as payload version 5,
+which the set message takes as an optional 14th byte, and Trim Capture gets reason 12 (not flying forward). Arming disable
+flag 14 is now `NO_ARM_SWITCH`.
+
 Commands for features that were removed (VTX, camera control, the
 rangefinder and the servo trims) are gone too, so `MSP_SONAR_ALTITUDE`,
 `MSP_SERVO_TRIM` and the others now answer as unsupported instead of

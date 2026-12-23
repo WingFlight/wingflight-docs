@@ -72,6 +72,13 @@ with **Throttle Override** at 0%/1%/100% to directly verify Motor
 Off/Low/High before trusting the values -- rather than guessing and
 arming to find out.
 
+A motor set to bidirectional on PWM or OneShot rests at the ESC's neutral
+when stopped, not at **Minimum Command**, which a 3D ESC reads as full
+reverse. The neutral is `esc_neutral`, or the middle of **Throttle Minimum**
+to **Throttle Maximum** when that is 0. With
+[bidirectional (4D) throttle](../../flight-modes/reverse-flight.md) on, the
+tab shows the zero-thrust pulse to set as the ESC's PPM centre throttle.
+
 ## RPM source
 
 Both the [Governor](../../flight-modes/governor.md)'s RPM modes and the

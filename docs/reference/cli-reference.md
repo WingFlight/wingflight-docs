@@ -226,6 +226,12 @@ profile (single values):
 | `damped_lock_deadband` | 0-100 | 5 | Stick percent inside which the lock has full strength |
 | `damped_lock_relax_time` | 1-250 | 20 | Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s) |
 
+Also per PID profile, one setting per axis:
+
+| Setting | Values | Default | Description |
+|---|---|---|---|
+| `roll_rate_mode`, `pitch_rate_mode`, `yaw_rate_mode` | OFF, ON | ON | OFF keeps that axis DAMPED while the RATE switch is on. See [RATE on some axes only](../flight-modes/base-mode.md#rate-on-some-axes-only). Adding them resets `gyro_authority` and `iterm_stick_limit` to their defaults once |
+
 `rate_default` was removed: RATE is selected only by the RATE switch (box
 66), and a `rate_default` line in an older backup is stripped when the
 Configurator restores it.
@@ -236,6 +242,29 @@ on load. **TRADITIONAL** (box 65) is retired and **RATE** is box 66; a
 leftover TRADITIONAL switch assignment is cleared when the configuration
 loads. A backup made before MSP API 22.17 does not contain these settings;
 they take their defaults.
+
+### Bidirectional (4D) throttle
+
+Global settings (not per profile) for
+[bidirectional (4D) throttle](../flight-modes/reverse-flight.md). With the
+default `throttle_mode = NORMAL` the others have no effect, except
+`esc_neutral`.
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `throttle_mode` | `NORMAL`, `BIDIRECTIONAL` | `NORMAL` | `BIDIRECTIONAL`: zero thrust at mid stick, forward above, reverse below |
+| `throttle_deadband` | 0-200 | 40 | Motor stopped this far either side of mid stick, µs |
+| `throttle_reverse_hysteresis` | 0-200 | 50 | How far past the deadband the stick must go to change direction, percent of the deadband |
+| `throttle_reverse_limit` | 10-100 | 100 | Largest reverse thrust, percent |
+| `reverse_motor_time` | 10-1000 | 80 | Time the ESC, motor and prop take to reverse, ms |
+| `reverse_time_constant` | 50-5000 | 400 | Time the model's speed takes to follow the thrust, ms |
+| `reverse_fade` | 1-50 | 15 | Thrust or speed over which a gyro correction fades in, percent |
+| `reverse_motor_dwell` | 0-250 | 0 | Rest at zero before the motor may reverse, ms |
+| `reverse_roll_gyro`, `reverse_pitch_gyro`, `reverse_yaw_gyro` | `MOTION`, `THRUST`, `NONE` | `MOTION` | What that axis' gyro reverses with |
+| `reverse_roll_stick`, `reverse_pitch_stick`, `reverse_yaw_stick` | `OFF`, `ON` | `OFF` | `ON`: the stick reverses with that axis' gyro |
+| `reverse_vario_crossover` | 0-200 | 30 | Nose-first sink rate where the surfaces reverse in a vertical line, 0.1 m/s; 0 is off |
+| `reverse_vario_fade` | 1-100 | 15 | Fade either side of the crossover, 0.1 m/s |
+| `esc_neutral` | 0-2000 | 0 | Zero-thrust pulse of a bidirectional PWM or OneShot ESC, µs; 0 is the middle of `min_throttle` to `max_throttle`. Used in any throttle mode |
 
 ## Debug modes
 
@@ -258,7 +287,8 @@ is rejected as an invalid value. Set `debug_mode = NONE` instead.
 | 79 | `AUTOHOVER` (removed with the mode in API 22.11) |
 
 For Wingflight's own diagnostics use `ATTHOLD`, `TVHOLD`, `DAMPED_LOCK`,
-`AIRBORNE`, `ALTITUDE`, `GAIN_ATTEN`, `SNAP_RELAX` or `PROP_HANG`. The first three log one axis at a
+`AIRBORNE`, `ALTITUDE`, `GAIN_ATTEN`, `SNAP_RELAX`, `PROP_HANG` or `REVERSE_FLIGHT`
+([fields](../flight-modes/reverse-flight.md#logs)). The first three log one axis at a
 time, picked with `debug_axis`. With MSP API 22.17, `ITERM_RELAX` field 7 is
 P's share of the setpoint in use (x1000), and `SETPOINT` field 6 is the throw
 setpoint.
