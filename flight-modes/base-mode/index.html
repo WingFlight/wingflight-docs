@@ -4084,6 +4084,12 @@ plain DAMPED. Higher values hold the attitude harder.</p>
   <a href="../#flight-detection">flight is detected</a> the lock works at 25 % and
   the held attitude follows the model, so you can check it on the bench by
   tilting the model by hand without large surface kicks.</li>
+<li><strong>Bank and nose angle, not heading.</strong> The lock holds the bank and the nose
+  angle but lets the heading go: the held attitude turns with the model. A
+  banked turn with the sticks centred is not resisted, and a gust that only
+  swings the heading is left to the gyro damping. On a near-vertical line
+  (nose more than about 60-80° up or down) the heading release fades out, so
+  roll stays held on vertical up- and down-lines.</li>
 <li><strong>Any attitude.</strong> The lock holds the attitude as a quaternion, so it works
   the same upright, inverted and in knife-edge.</li>
 <li><strong>In-flight adjustment.</strong> The <strong>DAMPED Lock</strong> adjustment (function 126)
