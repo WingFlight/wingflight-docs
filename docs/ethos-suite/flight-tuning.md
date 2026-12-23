@@ -129,6 +129,7 @@ The self-levelling modes, one page each.
 | Acro Trainer | Gain, and the bank and pitch limits | [Trainer Mode](../flight-modes/trainer.md) |
 | Angle Mode | Gain, damping, and the bank and pitch limits | [Profiles: Flight-mode settings](../configurator/tabs/profiles.md#flight-mode-settings) |
 | Att Hold | Gain, deadband and rate | [Attitude Hold](../flight-modes/atthold.md) |
+| Att Lock | Roll, pitch and yaw gain, deadband, min authority, max error, rate, capture and relax | [Adaptive Attitude Lock](../flight-modes/aal.md) |
 
 ![Angle Mode page](../assets/images/ethos-suite/autolevel_angle.png)
 

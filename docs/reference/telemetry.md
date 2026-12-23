@@ -34,6 +34,10 @@ set telemetry_sensors = 3,4,5,6,15,43,50,52,58,59,60,89,91,99,120,121,0,0,0,0,0,
 | 50 | ESC temperature | 120 | System status |
 | 52 | MCU temperature | 121 | System config |
 
+The Flight mode sensor (89) sends the flight mode flags as 16 bits, so it
+cannot show [Adaptive Attitude Lock](../flight-modes/aal.md) (flag bit 16).
+The CRSF flight mode string (`NATIVE` mode, below) shows it as `AAL`.
+
 The Ethos Lua suite's **Default** button writes the same list, so a model set
 up either way shows no difference in `diff`. Existing configurations keep
 their own list when you upgrade.

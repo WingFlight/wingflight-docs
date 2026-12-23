@@ -145,6 +145,13 @@ want to change):
 | `atthold_gain` | 0-250 | 40 | [Attitude Hold](../flight-modes/atthold.md) correction strength |
 | `atthold_deadband` | 0-100 | 5 | Per-axis stick percent below which that axis is held |
 | `atthold_max_rate` | 0-1800 | 300 | Correction rate clamp, deg/s |
+| `aal_gain` | 0-250 | 40,40,40 | [Adaptive Attitude Lock](../flight-modes/aal.md) spring gain for roll, pitch and yaw: deg/s of correction per degree of error, x10; 0 = off on that axis |
+| `aal_deadband` | 0-100 | 5 | Stick percent treated as centred: full spring, reference kept |
+| `aal_authority_min` | 0-100 | 0 | Spring percent kept at full stick |
+| `aal_max_error` | 5-80 | 30 | Most attitude error the reference may store, degrees |
+| `aal_relax_time` | 1-250 | 20 | Reference relax time constant at full stick, 10 ms steps (20 = 200 ms) |
+| `aal_capture_time` | 0-2000 | 300 | Spring fade-in after the mode engages, ms |
+| `aal_max_rate` | 10-1800 | 300 | Clamp on the correction rate, deg/s, applied to the three axes together |
 | `fw_spa_gain` | 25-200 | 100 | [GPS speed attenuation](../configurator/tabs/profiles.md#speed-gps-speed-attenuation) baseline, percent |
 | `fw_spa_curve` | 0-8 | 0 | Gain curve evaluated on GPS speed; 0 = GPS speed attenuation off |
 | `fw_spa_speed_max` | 10-600 | 150 | GPS speed at the curve's right edge, km/h |
@@ -247,8 +254,8 @@ is rejected as an invalid value. Set `debug_mode = NONE` instead.
 | 69-77 | `PITCH_PRECOMP`, `YAW_PRECOMP`, `RESCUE`, `RESCUE_ALTHOLD`, `CROSS_COUPLING`, `ERROR_DECAY`, `HS_OFFSET`, `HS_BLEED`, `GOV_MOTOR` |
 | 79 | `AUTOHOVER` (removed with the mode in API 22.11) |
 
-For Wingflight's own diagnostics use `ATTHOLD`, `TVHOLD`,
-`AIRBORNE`, `ALTITUDE`, `GAIN_ATTEN`, `SNAP_RELAX` or `PROP_HANG`. The first two log one axis at a
+For Wingflight's own diagnostics use `ATTHOLD`, `TVHOLD`, `AAL`,
+`AIRBORNE`, `ALTITUDE`, `GAIN_ATTEN`, `SNAP_RELAX` or `PROP_HANG`. The first three log one axis at a
 time, picked with `debug_axis`. With MSP API 22.17, `ITERM_RELAX` field 7 is
 P's share of the setpoint in use (x1000), and `SETPOINT` field 6 is the throw
 setpoint.
@@ -284,6 +291,19 @@ that scales P, D, F and B (their product is floored at 25%):
 | 4 | Altitude estimate available (1 = yes) |
 | 5 | Plain rate flight (1 = no leveling or hold mode active) |
 | 6 | Yaw I-term relax during a fast torque roll, x1000 |
+
+`AAL` shows [Adaptive Attitude Lock](../flight-modes/aal.md) for the
+`debug_axis` axis:
+
+| Field | Value |
+|---|---|
+| 0 | Rate setpoint sent to the rate loop (stick plus correction), deg/s |
+| 1 | Attitude error, degrees x10 |
+| 2 | Spring authority, x1000 |
+| 3 | Spring correction rate, deg/s x10 |
+| 4 | Reference relax weight, x1000 |
+| 5 | Capture fade-in, x1000 |
+| 6 | Flags: bit 0 error clamped to `aal_max_error`, bit 1 mixer saturated, bit 2 on the ground |
 
 `ALTITUDE` shows the [altitude estimate](#altitude-estimation) next to its
 sources, to check the fusion against the raw readings:

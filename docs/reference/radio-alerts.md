@@ -121,7 +121,7 @@ These existed before the status alerts, and work the same way.
 | Callout | When |
 |---|---|
 | "Armed" / "Disarmed" | The model is armed or disarmed. |
-| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Damped", "Rate", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. |
+| Flight mode name ("Angle", "Att Hold", "RTH", "GPS Loiter", "GPS Rescue", "Failsafe", "Manual", "Passthrough", "Damped", "Rate", …) | The active flight mode changes. "Unavailable" follows the name when a GPS mode is switched on but can't engage. [Adaptive Attitude Lock](../flight-modes/aal.md) has no callout: the flight mode sensor cannot carry it. |
 | "Setup" | A setup tool starts holding the model (the [setup state](../flight-modes/setup-gyro-off.md#the-setup-state)). Flight mode callouts pause until it ends, and then only a mode that changed meanwhile is announced. |
 | "GPS Fix" / "GPS Fix Lost" | The GPS gains or loses its position fix. Useful on the bench while you wait to arm. |
 | "Profile" + number, "Rates" + number, "Thrust Vector" + number | The PID, rate or thrust vector profile changes. |

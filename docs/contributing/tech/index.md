@@ -36,6 +36,8 @@ Configurator. Most users will not need these pages.
 - [Flight Dynamics](flight-dynamics.md) -- the flight-control signal chain, sign
   conventions, the rationale behind each stage, and a review of known defects
   with a test plan. Read it before changing flight-control code.
+- [Adaptive Attitude Lock Internals](aal.md) -- the AAL reference attitude,
+  spring, relaxation and bounds, its mode gating and its limits.
 - [RX serial wiring auto-detect](rx-wiring-autodetect.md) and
   [ESC telemetry signalling auto-detect](esc-signaling-autodetect.md) -- the
   design of the live trial that finds the right inversion, half-duplex and

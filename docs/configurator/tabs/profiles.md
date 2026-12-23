@@ -267,7 +267,8 @@ I-Term Decay and I gain overlap: under a steady load, a longer I-Term Decay hold
 much as a higher I gain would. Set I gain for how firmly a gust is
 corrected, then use I-Term Decay for how long the correction lasts. The ANGLE
 and ATT HOLD modes manage this themselves while they are
-holding, so I-Term Decay mainly shapes RATE flight.
+holding, and Adaptive Attitude Lock runs with the I-term off, so I-Term Decay
+mainly shapes RATE flight.
 
 In the CLI this is `iterm_decay_time`.
 Its maximum bleed rate, I-Term Decay Max Rate (35°/s), stays under PID
@@ -317,7 +318,7 @@ See [Trainer Mode](../../flight-modes/trainer.md) for how the limits affect flig
 
 ## Flight-mode settings
 
-ANGLE, TRAINER and ATT HOLD each have their own panel.
+ANGLE, TRAINER, ATT HOLD and ADAPTIVE ATT LOCK each have their own panel.
 These panels are available in both basic and Expert Mode, and appear only for
 modes with a saved switch range or linked-mode assignment. Visibility follows
 the configuration, not the current position of the transmitter switch.
@@ -338,4 +339,12 @@ target starts at the model's current attitude and moves toward the stick angle
 at that same rate, so the model rolls level smoothly instead of snapping.
 
 [Attitude Hold](../../flight-modes/atthold.md) has its own Gain, Deadband and
-Max Rate. See each mode's page for what these settings do.
+Max Rate.
+
+**Adaptive Attitude Lock** has a spring gain per axis (°/s of correction per
+degree of error), Stick deadband, Spring at full stick, Max attitude error,
+Reference relax time (ms), Capture fade-in (ms) and Max correction rate. The
+panel needs firmware that sends the AAL settings at the end of the PID
+profile. See [Adaptive Attitude Lock](../../flight-modes/aal.md#settings).
+
+See each mode's page for what these settings do.

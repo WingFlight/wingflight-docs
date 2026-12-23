@@ -117,6 +117,7 @@ nav:
   - Flight Modes & Features:
       - flight-modes/index.md
       - Attitude Hold: flight-modes/atthold.md
+      - Adaptive Attitude Lock: flight-modes/aal.md
       - Thrust Vector Attitude Hold: flight-modes/tv-hold.md
       - Trim Capture: flight-modes/trim-capture.md
       - Trainer Mode: flight-modes/trainer.md
@@ -167,6 +168,7 @@ nav:
           - Hardware Debugging: contributing/tech/hardware-debugging.md
           - Debugging with VS Code and J-Link: contributing/tech/hardware-debugging-vscode-jlink.md
           - Flight Dynamics: contributing/tech/flight-dynamics.md
+          - Adaptive Attitude Lock Internals: contributing/tech/aal.md
           - RX Wiring Auto-detect: contributing/tech/rx-wiring-autodetect.md
           - ESC Signalling Auto-detect: contributing/tech/esc-signaling-autodetect.md
           - MSP over Telemetry: contributing/tech/msp-over-telemetry.md

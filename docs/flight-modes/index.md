@@ -8,6 +8,7 @@ helicopter-focused mode set.
 | Mode / Feature | Summary |
 |---|---|
 | [Attitude Hold](atthold.md) | Holds commanded attitude per axis when that stick is released |
+| [Adaptive Attitude Lock](aal.md) | The stick moves a reference attitude and a bounded spring holds the aircraft to it, at any orientation; flies on RATE |
 | [Thrust Vector Attitude Hold](tv-hold.md) | Independent attitude/heading hold on the Thrust Vector loop only, decoupled from the main surfaces |
 | [Trim Capture](trim-capture.md) | Captures the radio trim in flight in MANUAL or DAMPED and keeps it in RAM until restart |
 | [Trainer Mode](trainer.md) | Rate control with pitch/bank limits, without self-leveling |
@@ -40,7 +41,7 @@ Disarm after landing to restore ground behavior; landing while still armed
 does not automatically clear the flight state.
 
 This changes the flight evidence, not the controllers: ANGLE, Attitude
-Hold and TV hold retain their existing 25% correction before flight is
+Hold, Adaptive Attitude Lock and TV hold retain their existing 25% correction before flight is
 detected. DAMPED and RATE control and MANUAL do not use this state.
 DAMPED and RATE stabilization is available before flight detection.
 

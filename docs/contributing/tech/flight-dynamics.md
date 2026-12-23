@@ -39,6 +39,7 @@ These are easy to get wrong and are not written down elsewhere.
           then leveling / hold layers: first match wins
            ANGLE|GPS_RESCUE|FAILSAFE|LOITER|RTH → leveling.c angleModeApply
            ATTHOLD → atthold.c → hold_engine.c
+           AAL (engaged) → aal.c aalApply  (forces RATE, I off)
            TRAINER → acroTrainerApply
                               │
                               ▼
@@ -55,9 +56,9 @@ These are easy to get wrong and are not written down elsewhere.
 
 ### Mode arbitration
 
-[core.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/fc/core.c) `processRxModes()` picks one leveling-family mode from the BOX switches. Priority: **ATTHOLD > ANGLE > TRAINER**; the winner clears the others' flags, so with ANGLE and ATTHOLD both switched on, ATTHOLD runs and `ANGLE_MODE` is off.
+[core.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/fc/core.c) `processRxModes()` picks one leveling-family mode from the BOX switches. Priority: **ATTHOLD > ANGLE > TRAINER > AAL**; the winner clears the others' flags, so with ANGLE and ATTHOLD both switched on, ATTHOLD runs and `ANGLE_MODE` is off. Adaptive Attitude Lock (`AAL_MODE`, bit 16) comes last so any established attitude mode switch is a way out of it.
 
-Separately, the "safety" set (`ANGLE | GPS_RESCUE | FAILSAFE | LOITER | RTH`) preempts ATTHOLD inside `pidApplySetpoint()`. GPS rescue, loiter and RTH are set from their own switches and are not cleared by the chain above, so they do preempt a hold. `core.c` then feeds the hold `mode && !safetyLevelingActive`, so the hold re-captures a fresh target when the safety mode releases.
+Separately, the "safety" set (`ANGLE | GPS_RESCUE | FAILSAFE | LOITER | RTH`) preempts ATTHOLD inside `pidApplySetpoint()`. GPS rescue, loiter and RTH are set from their own switches and are not cleared by the chain above, so they do preempt a hold. `core.c` then feeds the hold `mode && !safetyLevelingActive`, so the hold re-captures a fresh target when the safety mode releases. AAL is gated the same way and also by `!mixerStabilizationBypassed()` (PASSTHROUGH, MANUAL); it restarts from the current attitude when it is back in charge.
 
 Base mode is separate: `base_mode.c` sets `RATE_MODE` from the RATE switch;
 see §2.3. `PASSTHROUGH`
@@ -182,6 +183,19 @@ Euler math is acceptable here because ANGLE is limited to 55° and pitch never n
 - **Re-capture after a safety mode** (commit `fa54e333d`). The ATTHOLD flag stayed set while a safety mode preempted the setpoint, so the hold never saw a rising edge and resumed a stale target. `core.c` now feeds `mode && !safetyLevelingActive`.
 
 **Known limitation (documented in source):** does not subtract `accelerometerTrims`, unlike `leveling.c`/`trainer.c`, so a pilot with board-mount trim dialled in will hold slightly off where the sticks were released.
+
+### 2.6.1 Adaptive Attitude Lock — [aal.c](https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/aal.c)
+
+**What it does.** A cascaded lock on top of the RATE loop. The stick integrates a quaternion reference `q_ref` with the IMU's own first-order gyro step, in the gyro frame and sign, so the body-frame shortest-path error `e = rotvec(conj(q_est) · q_ref)` is the attitude-space integral of (setpoint − gyro). A spring adds `a_i · gain_i · e_i` (deg/s) to the rate setpoint, where the authority `a = a_min + (1 − a_min)(1 − x)²` falls with stick deflection `x` past the deadband.
+
+**Key decisions:**
+
+- **No track/freeze state machine.** Unlike the hold engine, the reference is always integrated, so a release needs no settle-then-capture and a stopped stick stops the reference where it is.
+- **Relax and bound instead of give-up timers.** Each axis's stored error relaxes towards the estimate by `1 − a_i` with time constant `relax_time`, fully on the ground and while the mixer is saturated on that axis. The stored error vector is bounded to `max_error` (≤ 80°, so the shortest path cannot flip), and the correction vector is clamped to `max_rate` keeping its direction.
+- **RATE forced, I off.** `pidRateAxis()` is true on all axes while the lock is engaged, because the reference moves by the rate command; `pidItermTarget()` is 0, so no hidden integral winds up behind the bounded error. A steady disturbance is held with a small steady error; a bias path is future work.
+- **True angle.** The rotation vector uses `2·atan2(|v|, w)`, not the hold engine's `2 × vector part`.
+
+Full detail, units and limitations: [Adaptive Attitude Lock Internals](aal.md).
 
 ### 2.7 AUTOHOVER (removed)
 
@@ -332,6 +346,7 @@ Rationale reconstructed from commit messages. Dates are commit dates.
 | 2026-12-21 | (flap interlock removal) | Remove the base-mode flap interlock and the `flap_channel`, `flap_retracted` and `flap_threshold` settings; base-mode MSP payload version 2 (15-byte read, 13-byte write), `PG_BASE_MODE_CONFIG` version 1; Blackbox `base_mode` drops to `rate_default` | With DAMPED the default base mode, flaps only need special handling in RATE, which is now an explicit switch choice; a flap-channel offset and interlock were complexity left over from rate-mode-first |
 | 2026-12-21 | (rate simplification) | `rcRates` is Rate % (1-200 %, 100 % = 500 °/s at full stick); one cubic `rcExpo` shared by the rate curve and the throws; Shape (`sRates`, CLI `*_srate`, adjustment IDs 5-7 reserved, Blackbox `rates`) and `throw_expo` removed; `MSP_RC_TUNING` drops the Shape bytes and base-mode payload version 3 drops `throw_expo` | Separate expo values and a separate Shape exponent made the stick feel hard to predict; one cubic expo with Rate % and Throw % covers both base modes |
 | 2026-12-21 | (rate default removal) | Remove `rate_default` and `PG_BASE_MODE_CONFIG` (ID 1030 stays reserved); base-mode MSP payload version 4 (11-byte read, 9-byte write), clients still read legacy version 3 and save it as DAMPED; Blackbox `base_mode` header removed; Configurator, Ethos and EdgeTX show/edit Rate in full-stick °/s over the stored Rate % (5 °/s per %) | API 22.17 stays unchanged; RATE is selected by the RATE switch and old backups are forced to DAMPED. Legacy firmware keeps working while clients move to the simpler wire layout |
+| 2026-12-23 | (AAL) | Add **ADAPTIVE ATT LOCK** (box 67, flight mode bit 16, `flightModeFlags` widened to 32 bits, `PG_AAL_CONFIG`, 11 bytes at the end of `MSP_PID_PROFILE`, debug mode `AAL`) | A lock that holds the commanded attitude without ATT HOLD's track/freeze switching: the stick moves a quaternion reference and a bounded, relaxing spring holds it, flown on RATE with I off. Lowest in the mode priority so ATT HOLD, ANGLE and TRAINER are a way out |
 
 ---
 
@@ -414,7 +429,7 @@ Dynamic notch and RPM filters, gyro/accelerometer drivers and calibration, `logi
 
 ## 5. Test coverage and verification plan
 
-Unit tests exist for PID, setpoint, curves, maths, the acro trainer, base mode, throws, the DAMPED/RATE fades and the hold engine's lost-target handling ([firmware#311](https://github.com/WingFlight/wingflight-firmware/pull/311)). The tests for the mixer, IMU and failsafe are present but **disabled** (`flight_mixer_unittest.cc.txt`, `flight_imu_unittest.cc.txt`, `flight_failsafe_unittest.cc.txt`). The airborne detector now has 15 focused tests, and the trainer/leveling suite has 30 tests covering independent limits, limiter-dependent I-term state, and the ANGLE engagement ramp, rate cap and damping. There are still no tests for ATTHOLD, the TV loop, servos, the Trim Capture take-over or nav. Unit coverage does not replace bench/flight validation.
+Unit tests exist for PID, setpoint, curves, maths, the acro trainer, base mode, throws, the DAMPED/RATE fades and the hold engine's lost-target handling ([firmware#311](https://github.com/WingFlight/wingflight-firmware/pull/311)). The tests for the mixer, IMU and failsafe are present but **disabled** (`flight_mixer_unittest.cc.txt`, `flight_imu_unittest.cc.txt`, `flight_failsafe_unittest.cc.txt`). The airborne detector now has 15 focused tests, and the trainer/leveling suite has 30 tests covering independent limits, limiter-dependent I-term state, and the ANGLE engagement ramp, rate cap and damping. Adaptive Attitude Lock has its own suite (`aal_unittest.cc`: rotation-vector round trip, authority curve, no-snap-back release, bounded error, vector clamp, ground, saturation, capture fade and re-engage). There are still no tests for ATTHOLD, the TV loop, servos, the Trim Capture take-over or nav. Unit coverage does not replace bench/flight validation.
 
 Suggested order, cheapest and highest-value first:
 

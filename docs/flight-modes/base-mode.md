@@ -127,7 +127,8 @@ so the airframe does not pitch when the flaps go down, or fly flaps in DAMPED.
 rescue, LOITER and RTH) close the roll and pitch loop on either base mode.
 [Attitude Hold](atthold.md) and [Trainer](trainer.md) layer on top of the base
 mode: on DAMPED an axis tracks through the throw and gets P on the error and I
-only while holding or limiting.
+only while holding or limiting. [Adaptive Attitude Lock](aal.md) always flies
+on RATE, with the I-term off, whatever the RATE switch says.
 
 Changes between DAMPED and RATE fade over 150 ms, so no surface steps when the
 mode changes. Once I has faded out in DAMPED it is cleared, so engaging RATE

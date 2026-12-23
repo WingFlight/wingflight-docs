@@ -53,7 +53,7 @@ through the receiver.
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
 | 14. Gain | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches). |
-| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. |
+| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. ADAPTIVE ATT LOCK is optional and needs a switch position of its own. |
 | 16. Flying style | Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
 
@@ -61,6 +61,12 @@ The Mode switches step groups **RATE** and **TRIM CAPTURE** together because
 RATE needs Trim Capture: capture the radio trim in MANUAL or DAMPED and RATE
 uses it as a surface offset instead of reading it as a rotation command. See
 [Trim Capture](../flight-modes/trim-capture.md).
+
+**ADAPTIVE ATT LOCK** is offered as an optional mode and is not assigned
+unless you add it. ATT HOLD, ANGLE and TRAINER override it, so the step warns
+when its range shares a switch position with one of them. The Ethos suite's
+Setup Wizard offers it the same way. See
+[Adaptive Attitude Lock](../flight-modes/aal.md).
 
 ## Servo bus
 

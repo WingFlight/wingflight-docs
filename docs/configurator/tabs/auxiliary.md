@@ -4,6 +4,7 @@ The Modes tab maps flight modes and other
 switchable features onto transmitter auxiliary channels -- defining which
 switch position(s) activate ARM,
 [Attitude Hold](../../flight-modes/atthold.md),
+[Adaptive Attitude Lock](../../flight-modes/aal.md),
 [Trim Capture](../../flight-modes/trim-capture.md),
 [Trainer Mode](../../flight-modes/trainer.md), and any other mode
 supported by the firmware.
@@ -65,3 +66,8 @@ is enabled, turn it off to find a mode that has no switch range yet.
 
 Give ANGLE and TRAINER separate switch ranges: enabling them together
 does not combine their behavior.
+
+**ADAPTIVE ATT LOCK** (box 67) needs a switch position of its own too:
+ATT HOLD, ANGLE and TRAINER all override it, so where its range overlaps one
+of theirs it never flies. See
+[Adaptive Attitude Lock](../../flight-modes/aal.md#mode-priority).

@@ -82,7 +82,8 @@ recommended when using independent limits.
 
 Use non-overlapping switch ranges for ANGLE and TRAINER. These are
 alternative modes, not layers: ATT HOLD and ANGLE each take priority over
-TRAINER when their mode switches overlap. Selecting ANGLE and TRAINER
+TRAINER when their mode switches overlap, and all three take priority over
+[Adaptive Attitude Lock](aal.md). Selecting ANGLE and TRAINER
 together does not add Trainer limits to Angle mode.
 
 ## Limits of the protection
