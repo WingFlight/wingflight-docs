@@ -4509,6 +4509,44 @@ an array of roll, pitch and yaw values):</p>
 </tr>
 </tbody>
 </table>
+<p><a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> settings, per PID
+profile (single values):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Range</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>damped_lock</code></td>
+<td>0-100</td>
+<td>0</td>
+<td>Lock strength; 0 is off (plain DAMPED). 100 gives 0.04 of surface travel per degree, easing into 30 % travel</td>
+</tr>
+<tr>
+<td><code>damped_lock_leak_time</code></td>
+<td>5-250</td>
+<td>30</td>
+<td>Time constant over which the held attitude lets go, 0.1 s (30 = 3 s)</td>
+</tr>
+<tr>
+<td><code>damped_lock_deadband</code></td>
+<td>0-100</td>
+<td>5</td>
+<td>Stick percent inside which the lock has full strength</td>
+</tr>
+<tr>
+<td><code>damped_lock_relax_time</code></td>
+<td>1-250</td>
+<td>20</td>
+<td>Time constant over which the held attitude follows the model at full stick, 10 ms (20 = 0.2 s)</td>
+</tr>
+</tbody>
+</table>
 <p><code>rate_default</code> was removed: RATE is selected only by the RATE switch (box
 66), and a <code>rate_default</code> line in an older backup is stripped when the
 Configurator restores it.</p>
@@ -4573,8 +4611,8 @@ is rejected as an invalid value. Set <code>debug_mode = NONE</code> instead.</p>
 </tr>
 </tbody>
 </table>
-<p>For Wingflight's own diagnostics use <code>ATTHOLD</code>, <code>TVHOLD</code>,
-<code>AIRBORNE</code>, <code>ALTITUDE</code>, <code>GAIN_ATTEN</code>, <code>SNAP_RELAX</code> or <code>PROP_HANG</code>. The first two log one axis at a
+<p>For Wingflight's own diagnostics use <code>ATTHOLD</code>, <code>TVHOLD</code>, <code>DAMPED_LOCK</code>,
+<code>AIRBORNE</code>, <code>ALTITUDE</code>, <code>GAIN_ATTEN</code>, <code>SNAP_RELAX</code> or <code>PROP_HANG</code>. The first three log one axis at a
 time, picked with <code>debug_axis</code>. With MSP API 22.17, <code>ITERM_RELAX</code> field 7 is
 P's share of the setpoint in use (x1000), and <code>SETPOINT</code> field 6 is the throw
 setpoint.</p>
@@ -4673,6 +4711,42 @@ that scales P, D, F and B (their product is floored at 25%):</p>
 <tr>
 <td>6</td>
 <td>Yaw I-term relax during a fast torque roll, x1000</td>
+</tr>
+</tbody>
+</table>
+<p><code>DAMPED_LOCK</code> shows the <a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a>
+for the <code>debug_axis</code> axis:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Lock surface correction, x1000 (1000 = full travel)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Attitude error, degrees x10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lock authority (stick fade times the DAMPED share of the axis), x1000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Let-go rate of the held attitude, 1/s x100</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Flags: 1 error clamped, 2 mixer saturated, 4 on the ground</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lock strength, percent</td>
 </tr>
 </tbody>
 </table>

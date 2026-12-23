@@ -1241,6 +1241,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#damped-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAMPED Lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#gain-curves" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3993,6 +4004,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#damped-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAMPED Lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#gain-curves" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4330,6 +4352,12 @@ language what each one does and which way to turn it:</p>
 <td>It bounces back when you centre the stick</td>
 <td>Long, sustained rolls or loops lose rate</td>
 </tr>
+<tr>
+<td><strong>DAMPED Lock</strong> [%] (one value, see <a href="#damped-lock">DAMPED Lock</a>)</td>
+<td>How firmly DAMPED holds the attitude against gusts</td>
+<td>Gusts still move the model</td>
+<td>It feels stiff</td>
+</tr>
 </tbody>
 </table>
 <p>The PID Gains table above is for detailed tuning; most pilots only need
@@ -4392,6 +4420,54 @@ falls to 60-70% at your fastest dive speed, with the speed curve range set a
 little above that dive speed. The Effective PID Gains preview shows the
 current Throttle and Speed attenuation on the bench; to see it in flight,
 log <code>debug_mode = GAIN_ATTEN</code> with <a href="../blackbox/">Blackbox</a>.</p>
+<h3 id="damped-lock">DAMPED Lock<a class="headerlink" href="#damped-lock" title="Permanent link">&para;</a></h3>
+<p>The <strong>DAMPED Lock [%]</strong> row, under the Throttle and Speed rows, holds the
+attitude in DAMPED, so a gust is pushed back instead of only damped, while
+the radio trim still sets where the model flies hands-off. 0 is off, plain
+DAMPED; higher holds the attitude harder. Raise it if gusts still move the
+model; lower it if the model feels stiff. See
+<a href="../../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> for how it works
+and how to tune it. The row is shown only with firmware that has the lock.</p>
+<p>In Expert Mode three more rows sit below it:</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Range</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DAMPED Lock [%]</strong></td>
+<td>0-100</td>
+<td>0</td>
+<td>Lock strength</td>
+</tr>
+<tr>
+<td><strong>Leak time</strong></td>
+<td>0.5-25 s</td>
+<td>3 s</td>
+<td>How fast the held attitude lets go towards the model. Shorter lets the radio trim take over sooner</td>
+</tr>
+<tr>
+<td><strong>Deadband</strong></td>
+<td>0-100 %</td>
+<td>5</td>
+<td>Stick deflection inside which the lock has full strength</td>
+</tr>
+<tr>
+<td><strong>Relax time</strong></td>
+<td>10-2500 ms</td>
+<td>200 ms</td>
+<td>How fast the held attitude follows the model at full stick</td>
+</tr>
+</tbody>
+</table>
+<p>DAMPED Lock belongs to the active PID profile and cannot be saved while the
+model is armed. The <strong>DAMPED Lock</strong> adjustment (function 126, in the Stability
+group on the <a href="../adjustments/">Adjustments</a> tab) sets the strength in flight.</p>
 <h3 id="gain-curves">Gain Curves<a class="headerlink" href="#gain-curves" title="Permanent link">&para;</a></h3>
 <p>Gain curves are an advanced shaping tool, so they are assigned in the
 <strong>Gain Curves</strong> panel, which appears in Expert Mode, rather than in Flight
