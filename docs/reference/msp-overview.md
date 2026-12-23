@@ -36,6 +36,11 @@ write them; refused while armed), retires the TRADITIONAL mode in favour of
 RATE (box 66), and changes the F gain to 0–200%. See
 [DAMPED and RATE](../flight-modes/base-mode.md).
 
+Base-mode payload version 5 appends the
+[DAMPED lock](../flight-modes/base-mode.md#damped-lock) settings (U8 strength,
+leak time, deadband, relax time) after the status byte.
+`MSP2_WING_SET_BASE_MODE_CONFIG` takes 9 bytes as before, or 13 with the lock.
+
 `MSP2_WING_TRIM_CAPTURE` (0x5F40) reads the [Trim Capture](../flight-modes/trim-capture.md)
 state, the saved trim, the trim in use and (from payload version 2) why the last
 request was refused or ended without a trim, and `MSP2_WING_SET_TRIM_CAPTURE`
