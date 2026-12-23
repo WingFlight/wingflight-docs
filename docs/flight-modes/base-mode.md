@@ -110,7 +110,20 @@ lower it if the model feels stiff or slow to answer small stick inputs. Trim
 with the radio as usual. If the model still wobbles after a gust at a high
 setting, fix the DAMPED damping (P, D and gyro authority) first.
 
-Set it in the CLI (see [Settings](#settings)) or with the adjustment.
+**Where to set it.**
+
+- Configurator: [Profiles](../configurator/tabs/profiles.md#damped-lock) tab,
+  **DAMPED lock** section after Axis feel. Strength is up front; Leak time,
+  Deadband and Relax time are under **Advanced**, in Expert Mode.
+- Ethos Lua suite: **Flight Feel → Axis Feel**, **DAMPED lock** group
+  (Strength, Deadband, Leak, Relax). See
+  [Flight Tuning](../ethos-suite/flight-tuning.md#axis-feel).
+- EdgeTX Lua script: **Base Mode** page, **DAMPED Lock** section (Strength,
+  Leak time and Relax time in seconds, Deadband in %). The adjustment
+  callout for function 126 says "gain" and the value.
+- CLI: the `damped_lock` settings (see [Settings](#settings)).
+
+The apps show the section only on firmware that has the lock.
 
 ## RATE
 

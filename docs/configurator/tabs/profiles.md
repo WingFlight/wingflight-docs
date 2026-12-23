@@ -307,6 +307,26 @@ them.
 Axis feel belongs to the active PID profile. Saving changes here is refused
 while the model is armed, like the base mode settings.
 
+## DAMPED lock
+
+**DAMPED lock** holds the attitude in DAMPED, so a gust is pushed back
+instead of only damped, while the radio trim still sets where the model flies
+hands-off. See [DAMPED lock](../../flight-modes/base-mode.md#damped-lock) for
+how it works and how to tune it. The section is shown only with firmware that
+has the lock.
+
+| Field | Range | Default | What it does |
+|---|---|---|---|
+| **DAMPED lock [%]** | 0-100 | 0 | Lock strength. 0 is off, plain DAMPED; higher holds the attitude harder |
+| **Leak time** (Advanced) | 0.5-25 s | 3 s | How fast the held attitude lets go towards the model. Shorter lets the radio trim take over sooner |
+| **Deadband** (Advanced) | 0-100 % | 5 | Stick deflection inside which the lock has full strength |
+| **Relax time** (Advanced) | 10-2500 ms | 200 ms | How fast the held attitude follows the model at full stick |
+
+The **Advanced** fields are shown in Expert Mode only. DAMPED lock belongs to
+the active PID profile and, like Axis feel, cannot be saved while the model is
+armed. The **DAMPED Lock** adjustment (function 126, in the Stability group on
+the [Adjustments](adjustments.md) tab) sets the strength in flight.
+
 ## Trainer (angle limits)
 
 **Trainer (angle limits)** exposes Trainer gain and independent bank/pitch
