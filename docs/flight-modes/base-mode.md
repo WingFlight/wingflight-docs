@@ -65,6 +65,66 @@ before the throws were split out, so a model already set up at the defaults
 keeps its full-stick travel. A model with its own rates or F sets the throws
 once, for example by measuring what full stick gives in MANUAL.
 
+### DAMPED lock
+
+DAMPED lock adds a light attitude lock to DAMPED. It is set per PID profile
+with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off,
+plain DAMPED. Higher values hold the attitude harder.
+
+- **The stick, throws and radio trim work exactly as in DAMPED.** On top of
+  them, the flight controller adds a small surface correction that pulls the
+  model back to the attitude it was left at. At 100 the correction is 0.04 of
+  surface travel per degree, easing into a maximum of 30 % of travel. Lower
+  values scale both down.
+- **Gusts and bumps are resisted, a steady offset is let go.** The held
+  attitude leaks away over the **leak time** (default 3 s). A gust is held
+  against for the first second or two. A steady offset, such as an out-of-trim
+  surface, is resisted at first and then let go. An out-of-trim model still
+  drifts, only more slowly, and you trim it with the radio as usual. In
+  trimmed, steady flight the correction is zero. There is no integral, so
+  nothing builds up behind the trims and nothing fights them.
+- **The stick fades the lock out.** Past the **deadband** (default 5 %) the
+  lock fades out with stick deflection, and is off at full stick. While the
+  stick is out, the held attitude follows the model over the **relax time**
+  (default 0.2 s), so centring the stick after a manoeuvre holds the attitude
+  you stopped at. There is no snap back.
+- **It only acts where the axis is flown on DAMPED.** It steps aside on axes
+  flown by RATE, by ANGLE and the modes that level with it, by
+  [Attitude Hold](atthold.md) while it holds the axis, and by
+  [Trainer](trainer.md) while it limits. MANUAL and PASSTHROUGH bypass it and it starts
+  again from the current attitude afterwards.
+- **Quarter strength before takeoff.** Until
+  [flight is detected](index.md#flight-detection) the lock works at 25 % and
+  the held attitude follows the model, so you can check it on the bench by
+  tilting the model by hand without large surface kicks.
+- **Any attitude.** The lock holds the attitude as a quaternion, so it works
+  the same upright, inverted and in knife-edge.
+- **In-flight adjustment.** The **DAMPED Lock** adjustment (function 126)
+  puts the strength on a knob, 0-100, on the
+  [Adjustments](../configurator/tabs/adjustments.md) tab. Turning it up from 0
+  holds the attitude at that moment. Like every adjustment, the value is not
+  saved automatically.
+
+**Tuning.** Start at 30-50 and fly in some wind. Raise it until gusts are held;
+lower it if the model feels stiff or slow to answer small stick inputs. Trim
+with the radio as usual. If the model still wobbles after a gust at a high
+setting, fix the DAMPED damping (P, D and gyro authority) first.
+
+**Where to set it.**
+
+- Configurator: [Profiles](../configurator/tabs/profiles.md#damped-lock) tab,
+  **Flight Feel** panel, **DAMPED Lock [%]** row under Throttle and Speed.
+  Leak time, Deadband and Relax time are below it, in Expert Mode only.
+- Ethos Lua suite: **Flight Feel → Axis Feel**, **DAMPED lock** group
+  (Strength, Deadband, Leak, Relax). See
+  [Flight Tuning](../ethos-suite/flight-tuning.md#axis-feel).
+- EdgeTX Lua script: **Base Mode** page, **DAMPED Lock** section (Strength,
+  Leak time and Relax time in seconds, Deadband in %). The adjustment
+  callout for function 126 says "gain" and the value.
+- CLI: the `damped_lock` settings (see [Settings](#settings)).
+
+The apps show the section only on firmware that has the lock.
+
 ## RATE
 
 In RATE the stick commands a rotation rate. The rate PID runs with P, I, D, F
@@ -143,12 +203,19 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `roll_expo` / `pitch_expo` / `yaw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Shared cubic expo on the RATE curve and the DAMPED/MANUAL throw path; 0 is linear |
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
+| `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.04 of surface travel per degree, easing into 30 % travel |
+| `damped_lock_leak_time` | PID profile | 5-250 (0.5-25 s) | 30 (3 s) | Time constant, in 0.1 s, over which the held attitude lets go, so a steady offset is left to the radio trim |
+| `damped_lock_deadband` | PID profile | 0-100% | 5 | Stick deflection inside which the lock has full strength; it fades out to zero at full stick |
+| `damped_lock_relax_time` | PID profile | 1-250 (10 ms-2.5 s) | 20 (0.2 s) | Time constant, in 10 ms, over which the held attitude follows the model at full stick |
 
 These settings need firmware with MSP API 22.17 (the DAMPED base mode). The
 throws and shared expo are per rate profile and are on the
 [Rates](../configurator/tabs/rates.md) tab; the gyro authority and I-term
 stick limit are per PID profile and are on the
-[Profiles](../configurator/tabs/profiles.md#axis-feel) tab. Saving them is
+[Profiles](../configurator/tabs/profiles.md#axis-feel) tab. The DAMPED lock
+settings are per PID profile too, and are sent with the base mode settings
+(base-mode payload version 5); a client that does not know them leaves them
+unchanged. Saving them is
 refused while the model is armed. `rate_default` was removed: RATE is
 selected only by the RATE switch. Earlier snapshots also had a separate
 `throw_expo` setting; it is removed and the throws use the shared axis expo

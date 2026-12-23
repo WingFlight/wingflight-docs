@@ -10,7 +10,8 @@ A/B comparing two settings values in the air.
 Adjustable functions are grouped by category -- [Flight Feel](profiles.md#flight-feel)
 (Master Gain, I-Term Decay and I-Term Relax), Accelerometer Trim, Setpoint Boost,
 PID/Rate/TV Profile switching, [Mixer](mixer.md#rule-roles) (Flap Compensation Gain,
-Differential Thrust Yaw Gain), and others -- and any function currently
+Differential Thrust Yaw Gain), [DAMPED Lock](../../flight-modes/base-mode.md#damped-lock)
+(function 126, the lock strength 0-100), and others -- and any function currently
 under live adjustment control shows its effective value on the owning tab
 while the switch/channel is active.
 

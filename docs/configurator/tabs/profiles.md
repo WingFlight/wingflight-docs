@@ -158,6 +158,7 @@ language what each one does and which way to turn it:
 | **Master Gain** [%] | How hard the axis pushes back against a disturbance | It feels soft or wanders | It oscillates or buzzes |
 | **I-Term Decay** [s] | How long the axis holds on to a correction after a gust | It doesn't feel pinned | It feels too locked in or pushes back after a manoeuvre |
 | **I-Term Relax** (1-10) | How strongly a fast roll or loop is stopped from bouncing back | It bounces back when you centre the stick | Long, sustained rolls or loops lose rate |
+| **DAMPED Lock** [%] (one value, see [DAMPED Lock](#damped-lock)) | How firmly DAMPED holds the attitude against gusts | Gusts still move the model | It feels stiff |
 
 The PID Gains table above is for detailed tuning; most pilots only need
 Flight Feel. Every column is also an [Adjustments](adjustments.md) function,
@@ -228,6 +229,29 @@ falls to 60-70% at your fastest dive speed, with the speed curve range set a
 little above that dive speed. The Effective PID Gains preview shows the
 current Throttle and Speed attenuation on the bench; to see it in flight,
 log `debug_mode = GAIN_ATTEN` with [Blackbox](blackbox.md).
+
+### DAMPED Lock
+
+The **DAMPED Lock [%]** row, under the Throttle and Speed rows, holds the
+attitude in DAMPED, so a gust is pushed back instead of only damped, while
+the radio trim still sets where the model flies hands-off. 0 is off, plain
+DAMPED; higher holds the attitude harder. Raise it if gusts still move the
+model; lower it if the model feels stiff. See
+[DAMPED lock](../../flight-modes/base-mode.md#damped-lock) for how it works
+and how to tune it. The row is shown only with firmware that has the lock.
+
+In Expert Mode three more rows sit below it:
+
+| Row | Range | Default | What it does |
+|---|---|---|---|
+| **DAMPED Lock [%]** | 0-100 | 0 | Lock strength |
+| **Leak time** | 0.5-25 s | 3 s | How fast the held attitude lets go towards the model. Shorter lets the radio trim take over sooner |
+| **Deadband** | 0-100 % | 5 | Stick deflection inside which the lock has full strength |
+| **Relax time** | 10-2500 ms | 200 ms | How fast the held attitude follows the model at full stick |
+
+DAMPED Lock belongs to the active PID profile and cannot be saved while the
+model is armed. The **DAMPED Lock** adjustment (function 126, in the Stability
+group on the [Adjustments](adjustments.md) tab) sets the strength in flight.
 
 ### Gain Curves
 
