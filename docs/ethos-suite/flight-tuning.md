@@ -57,10 +57,10 @@ I-term stick limit (when RATE stops holding against the stick) for the active
 PID profile (the title shows its number). Needs firmware with MSP API 22.17.
 Earlier Lua suite versions called this page **Base Mode**.
 
-The **DAMPED lock** group has Strength, Deadband, Leak and Relax for the
+The **DAMPED lock** group edits only Strength for the
 [DAMPED lock](../flight-modes/base-mode.md#damped-lock). It is greyed out on
 firmware without the lock. The **DAMPED Lock** adjustment (126) can be
-assigned on the Adjustments page.
+assigned on the Adjustments page. Set Deadband, Leak and Relax in Configurator.
 
 See [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
 [DAMPED and RATE](../flight-modes/base-mode.md).

@@ -224,7 +224,7 @@ profile (single values):
 | `damped_lock` | 0-100 | 0 | Lock strength; 0 is off (plain DAMPED). 100 gives 0.04 of surface travel per degree, easing into 30 % travel |
 | `damped_lock_leak_time` | 5-250 | 30 | Time constant over which the held attitude lets go, 0.1 s (30 = 3 s) |
 | `damped_lock_deadband` | 0-100 | 5 | Stick percent inside which the lock has full strength |
-| `damped_lock_relax_time` | 1-250 | 20 | Time constant over which the held attitude follows the model at full stick, 10 ms (20 = 0.2 s) |
+| `damped_lock_relax_time` | 1-250 | 20 | Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s) |
 
 `rate_default` was removed: RATE is selected only by the RATE switch (box
 66), and a `rate_default` line in an older backup is stripped when the
@@ -305,7 +305,13 @@ for the `debug_axis` axis:
 | 2 | Lock authority (stick fade times the DAMPED share of the axis), x1000 |
 | 3 | Let-go rate of the held attitude, 1/s x100 |
 | 4 | Flags: 1 error clamped, 2 mixer saturated, 4 on the ground |
-| 5 | Lock strength, percent |
+| 5 | Lock strength after ground scaling, percent |
+
+Enable `blackbox_log_lock` for all three axes (field mask bit 22, default off).
+`lockU`, `lockErr`, `lockAuth` and `lockK` use the units of rows 0 through 3.
+`lockStr` is the ground-scaled fraction times 1000. In `lockFlags`, bit 0
+means clamped, bits 1 through 3 mean roll, pitch and yaw saturation, bit 4
+means on the ground and bit 5 means holding.
 
 `ALTITUDE` shows the [altitude estimate](#altitude-estimation) next to its
 sources, to check the fusion against the raw readings:
