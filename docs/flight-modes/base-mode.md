@@ -105,7 +105,7 @@ with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off with
   for a knob. Low is off, centre uses the saved profile and high is 100%,
   even when the profile is set to zero. The knob leaves the profile unchanged.
   The [Setup Wizard](../getting-started/aircraft-setup.md#lock-knob) can set the
-  knob up, with 50% saved for centre.
+  knob up, and saves 50% for centre in the current PID profile only.
 
 **Tuning.** Lower the strength if the model oscillates or feels stiff.
 Turning the lock off can remove up to 30% surface travel in one step.

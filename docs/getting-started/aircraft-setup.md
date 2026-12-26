@@ -52,7 +52,7 @@ through the receiver.
 | 11. Throws | Set how far each surface moves at full stick, with a throw meter or ruler on the surface. |
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
-| 14. Gain and lock | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre 50 %, fully up 100 %. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches) and [Lock knob](#lock-knob). |
+| 14. Gain and lock | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre is the PID profile's lock strength (the wizard saves 50 %), fully up 100 %. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches) and [Lock knob](#lock-knob). |
 | 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. |
 | 16. Flying style | Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
@@ -177,12 +177,13 @@ The Gain and lock step can put the
 set in flight how firmly DAMPED holds the attitude against gusts. It is shown
 only with firmware that has the lock, and does nothing in RATE.
 
-- Fully down is off, centre is 50 % and fully up is 100 %. Start with it fully
-  down and turn it up in flight. Turn it down if the model feels stiff or
+- Fully down is off, centre is the lock strength saved in the active PID
+  profile, and fully up is 100 %. Start with it fully down and turn it up in
+  flight. Turn it down if the model feels stiff or
   oscillates.
-- Centre is the lock strength saved in the PID profile. The wizard saves 50 %
-  in the current profile when it finds a new knob. In another PID profile,
-  centre is that profile's own strength (0 % by default).
+- The wizard saves 50 % for centre in the current PID profile when it finds a
+  new knob. Another PID profile keeps its own strength (0 % by default), so
+  centre can be off there.
 - The knob needs its own channel. The firmware ignores it on a channel that
   also switches a mode or a profile, so the wizard refuses those channels here
   and in Mode switches. Sharing a channel with the gain knob works, but both
