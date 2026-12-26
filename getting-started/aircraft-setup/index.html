@@ -774,6 +774,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lock-knob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lock knob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#after-the-wizard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3981,6 +3992,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lock-knob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lock knob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#after-the-wizard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4111,8 +4133,8 @@ through the receiver.</p>
 <td>Tilt the model by hand: the surfaces should push back toward level.</td>
 </tr>
 <tr>
-<td>14. Gain</td>
-<td>Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. See <a href="#radio-mixes-for-a-gain-knob-and-mode-switches">Radio mixes</a>.</td>
+<td>14. Gain and lock</td>
+<td>Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre is the PID profile's lock strength (the wizard saves 50 %), fully up 100 %. See <a href="#radio-mixes-for-a-gain-knob-and-mode-switches">Radio mixes</a> and <a href="#lock-knob">Lock knob</a>.</td>
 </tr>
 <tr>
 <td>15. Mode switches</td>
@@ -4209,7 +4231,7 @@ in the ESC's settings.</p>
 channel</strong>. The wizard's <strong>Detect</strong> and <strong>Assign</strong> buttons watch the channels,
 so without that mix they find nothing. This is the most common reason the gain
 knob or a mode switch "doesn't work".</p>
-<p><img alt="The radio mix guide on the Gain step" src="../../assets/images/configurator-wizard-radio-mix.png" /></p>
+<p><img alt="The radio mix guide on the Gain and lock step" src="../../assets/images/configurator-wizard-radio-mix.png" /></p>
 <p>Both steps show how, with Ethos as the example. On the radio:</p>
 <ol>
 <li><strong>Model → Mixes</strong>: press <strong>+</strong> and choose <strong>Free mix</strong>.</li>
@@ -4222,6 +4244,25 @@ knob or a mode switch "doesn't work".</p>
 press <strong>Assign</strong> and flick the switch to its on position.</p>
 <p>On other radios (EdgeTX, OpenTX, Jeti and so on) do the same: one mix per
 control, with the control as its source and a spare channel as its output.</p>
+<h2 id="lock-knob">Lock knob<a class="headerlink" href="#lock-knob" title="Permanent link">&para;</a></h2>
+<p>The Gain and lock step can put the
+<a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> on a knob, so you can
+set in flight how firmly DAMPED holds the attitude against gusts. It is shown
+only with firmware that has the lock, and does nothing in RATE.</p>
+<ul>
+<li>Fully down is off, centre is the lock strength saved in the active PID
+  profile, and fully up is 100 %. Start with it fully down and turn it up in
+  flight. Turn it down if the model feels stiff or
+  oscillates.</li>
+<li>The wizard saves 50 % for centre in the current PID profile when it finds a
+  new knob. Another PID profile keeps its own strength (0 % by default), so
+  centre can be off there.</li>
+<li>The knob needs its own channel. The firmware ignores it on a channel that
+  also switches a mode or a profile, so the wizard refuses those channels here
+  and in Mode switches. Sharing a channel with the gain knob works, but both
+  then move together.</li>
+<li><strong>None</strong> removes the knob and turns the lock off in the current profile.</li>
+</ul>
 <h2 id="after-the-wizard">After the wizard<a class="headerlink" href="#after-the-wizard" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Take a <a href="../backup-and-restore/">backup</a> before you start tuning.</li>
