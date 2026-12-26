@@ -174,7 +174,7 @@ stabilizer off on that axis. Snapshots up to 0.0.46 stopped at 200%, and
 earlier firmware allowed up to 1000%: a value above 300% is brought down to
 300% on update. A gain knob from the Setup Wizard covers 0-180%, centre 90%
 (0-150%, centre 75% before 0.0.47; a knob set up then keeps that range until
-you run the Gain step again or change it on the
+you run the Gain and lock step again or change it on the
 [Adjustments](adjustments.md) tab). A gain curve can optionally shape it by stick position,
 so gain tapers in or out as the stick moves away from centre -- see
 [Gain Curves](#gain-curves). A **CURVE** badge on Master Gain shows when one is

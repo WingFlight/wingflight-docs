@@ -52,7 +52,7 @@ through the receiver.
 | 11. Throws | Set how far each surface moves at full stick, with a throw meter or ruler on the surface. |
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
-| 14. Gain | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches). |
+| 14. Gain and lock | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre 50 %, fully up 100 %. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches) and [Lock knob](#lock-knob). |
 | 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. |
 | 16. Flying style | Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
@@ -154,7 +154,7 @@ channel**. The wizard's **Detect** and **Assign** buttons watch the channels,
 so without that mix they find nothing. This is the most common reason the gain
 knob or a mode switch "doesn't work".
 
-![The radio mix guide on the Gain step](../assets/images/configurator-wizard-radio-mix.png)
+![The radio mix guide on the Gain and lock step](../assets/images/configurator-wizard-radio-mix.png)
 
 Both steps show how, with Ethos as the example. On the radio:
 
@@ -169,6 +169,25 @@ press **Assign** and flick the switch to its on position.
 
 On other radios (EdgeTX, OpenTX, Jeti and so on) do the same: one mix per
 control, with the control as its source and a spare channel as its output.
+
+## Lock knob
+
+The Gain and lock step can put the
+[DAMPED lock](../flight-modes/base-mode.md#damped-lock) on a knob, so you can
+set in flight how firmly DAMPED holds the attitude against gusts. It is shown
+only with firmware that has the lock, and does nothing in RATE.
+
+- Fully down is off, centre is 50 % and fully up is 100 %. Start with it fully
+  down and turn it up in flight. Turn it down if the model feels stiff or
+  oscillates.
+- Centre is the lock strength saved in the PID profile. The wizard saves 50 %
+  in the current profile when it finds a new knob. In another PID profile,
+  centre is that profile's own strength (0 % by default).
+- The knob needs its own channel. The firmware ignores it on a channel that
+  also switches a mode or a profile, so the wizard refuses those channels here
+  and in Mode switches. Sharing a channel with the gain knob works, but both
+  then move together.
+- **None** removes the knob and turns the lock off in the current profile.
 
 ## After the wizard
 
