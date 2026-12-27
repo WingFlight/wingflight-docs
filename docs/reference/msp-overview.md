@@ -57,7 +57,11 @@ unchanged.
 armed) and `MSP2_WING_REVERSE_FLIGHT_STATUS` (0x5F44, the live direction,
 thrust and gyro factors). `MSP2_WING_BASE_MODE_CONFIG` gets one byte appended
 after the DAMPED lock for the per-axis RATE switch, still as payload version 5,
-which the set message takes as an optional 14th byte, and Trim Capture gets reason 12 (not flying forward). Arming disable
+which the set message takes as an optional 14th byte. Firmware newer than 0.0.47
+then appends three U16, the
+[DAMPED stick rate](../flight-modes/base-mode.md#damped-stick-rate) of roll, pitch
+and yaw in °/s, also as version 5, and the set message takes 20 bytes with them.
+Trim Capture gets reason 12 (not flying forward). Arming disable
 flag 14 is now `NO_ARM_SWITCH`.
 
 Commands for features that were removed (VTX, camera control, the

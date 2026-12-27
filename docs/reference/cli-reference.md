@@ -214,6 +214,7 @@ These are per PID profile (arrays of roll, pitch and yaw values):
 | Setting | Range | Default | Description |
 |---|---|---|---|
 | `gyro_authority` | 5-100 | 40,40,40 | Cap on the P and D terms in DAMPED, percent of full surface travel; 100 leaves them uncapped |
+| `damped_stick_rate` | 0-2000 | 0,0,0 | How fast the model turns at full stick in DAMPED, °/s; steady rotation with the stick up to this rate is not damped. 0 is off. Firmware newer than 0.0.47. See [DAMPED stick rate](../flight-modes/base-mode.md#damped-stick-rate) |
 | `iterm_stick_limit` | 0-100 | 0,0,0 | Stick deflection in RATE beyond which I stops building, fading out from half the limit; 0 is off |
 
 [DAMPED lock](../flight-modes/base-mode.md#damped-lock) settings, per PID

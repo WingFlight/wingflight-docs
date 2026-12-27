@@ -50,7 +50,9 @@ without a gyro, and the gyro only damps rotation:
   settings.
 - The gyro correction is P on the gyro rate plus D, capped by the axis's
   **gyro authority** (5-100% of full surface travel, default 40%). It evens
-  out gusts and stops rotation without taking the stick's travel.
+  out gusts and stops rotation without taking the stick's travel. By default it
+  also resists the rotation you command; see
+  [DAMPED stick rate](#damped-stick-rate) to stop that.
 - There is no I-term, so radio trims and deployed flaps are plain surface
   offsets: nothing integrates them away and gives them back as a bump when
   they change.
@@ -64,6 +66,46 @@ At the default throws, full stick in DAMPED gives the same travel MANUAL had
 before the throws were split out, so a model already set up at the defaults
 keeps its full-stick travel. A model with its own rates or F sets the throws
 once, for example by measuring what full stick gives in MANUAL.
+
+### DAMPED stick rate
+
+By default the gyro in DAMPED resists every rotation, including a roll you are
+asking for. **DAMPED stick rate** (`damped_stick_rate`, one value per axis, 0-2000
+°/s, default 0) tells it how fast the model turns at full stick, so it can tell
+your roll from a gust. 0 is off: all rotation is damped.
+
+| The model is | The gyro |
+|---|---|
+| Turning steadily with the stick, up to the stick rate (less at part stick) | Leaves it alone |
+| Turning faster than that | Damps only the excess |
+| Turning against the stick, or with the stick centred | Damps it in full |
+| Still turning after you let go | Damps it in full at once |
+| Wobbling while you hold stick | Still damps most of it |
+
+The [DAMPED lock](#damped-lock) uses the same rule, so it does not fight a roll
+you command.
+
+It is not a rate setting. The model does not turn at this rate, and the gyro adds
+nothing to reach it: the throw still decides how fast it turns. D is unchanged, and
+RATE, ANGLE and the other leveling modes ignore it. In TRAINER and ATT HOLD it
+works on an axis only while the mode is not limiting or holding that axis.
+
+**Setting it up.**
+
+1. Trim the model and record a [Blackbox](../configurator/tabs/blackbox.md) log
+   with a few full-stick rolls and loops in DAMPED.
+2. Read the steady gyro rate at full stick on each axis.
+3. Start with roll only, at about half that rate, and raise it if it feels good.
+   Then do the same for pitch. Don't go above the rate you measured.
+
+Too high gives stability away: gusts in the direction of your stick are ignored,
+also when you hold a little stick to keep the model in trim. Go back towards 0 if
+the model feels loose or wobbles while you hold stick. Don't copy the rates from
+the Rates tab; the model can turn much slower than those in DAMPED.
+
+**Where to set it.** Configurator: [Profiles](../configurator/tabs/profiles.md#axis-feel)
+tab, **Axis feel**. Ethos Lua suite: **Flight Feel → Axis Feel**. CLI:
+`damped_stick_rate`. It needs firmware newer than 0.0.47.
 
 ### DAMPED lock
 
@@ -85,7 +127,9 @@ with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off. Hig
   rotation immediately. At full stick the lock releases that axis. Relax
   time (default 0.2 s) clears existing error faster. Rotation after you
   centre the stick still counts as overshoot. Radio trim outside the deadband
-  also weakens the lock and speeds up release.
+  also weakens the lock and speeds up release. With a
+  [DAMPED stick rate](#damped-stick-rate) set, the held attitude follows the
+  rotation you command at any stick position.
 - **Heading stays free.** The gyro measures the rotation. The attitude
   estimate supplies the vertical so the lock can follow turns. Near vertical
   flight this heading release fades out between 60 and 80 degrees of pitch
@@ -224,6 +268,7 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `throw` | rate profile | 10-100% | 41 / 33 / 30 | Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw, shaped by the shared axis expo; also RATE's full-stick feedforward reference |
 | `roll_expo` / `pitch_expo` / `yaw_expo` | rate profile | 0-100% | 30 / 30 / 30 | Shared cubic expo on the RATE curve and the DAMPED/MANUAL throw path; 0 is linear |
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
+| `damped_stick_rate` | PID profile | 0-2000 °/s | 0 / 0 / 0 | How fast the model turns at full stick in [DAMPED](#damped-stick-rate); steady rotation with the stick up to this rate is not damped. 0 is off. Firmware newer than 0.0.47 |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
 | `roll_rate_mode` / `pitch_rate_mode` / `yaw_rate_mode` | PID profile | OFF, ON | ON | OFF keeps that axis DAMPED while the RATE switch is on |
 | `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel (firmware 0.0.47: 0.04 and 30 %) |
