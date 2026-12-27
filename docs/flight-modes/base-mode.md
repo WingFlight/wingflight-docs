@@ -226,7 +226,7 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
 | `roll_rate_mode` / `pitch_rate_mode` / `yaw_rate_mode` | PID profile | OFF, ON | ON | OFF keeps that axis DAMPED while the RATE switch is on |
-| `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel |
+| `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel (firmware 0.0.47: 0.04 and 30 %) |
 | `damped_lock_leak_time` | PID profile | 5-250 (0.5-25 s) | 30 (3 s) | Time constant, in 0.1 s, over which the held attitude lets go, so a steady offset is left to the radio trim |
 | `damped_lock_deadband` | PID profile | 0-100% | 5 | Stick deflection inside which the lock has full strength; it fades out to zero at full stick |
 | `damped_lock_relax_time` | PID profile | 1-250 (10 ms-2.5 s) | 20 (0.2 s) | Time constant, in 10 ms, for releasing existing error at full stick |

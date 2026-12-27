@@ -221,7 +221,7 @@ profile (single values):
 
 | Setting | Range | Default | Description |
 |---|---|---|---|
-| `damped_lock` | 0-100 | 0 | Lock strength; 0 is off (plain DAMPED). 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel |
+| `damped_lock` | 0-100 | 0 | Lock strength; 0 is off (plain DAMPED). 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel (firmware 0.0.47: 0.04 and 30 %) |
 | `damped_lock_leak_time` | 5-250 | 30 | Time constant over which the held attitude lets go, 0.1 s (30 = 3 s) |
 | `damped_lock_deadband` | 0-100 | 5 | Stick percent inside which the lock has full strength |
 | `damped_lock_relax_time` | 1-250 | 20 | Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s) |
