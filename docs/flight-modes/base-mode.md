@@ -68,12 +68,12 @@ once, for example by measuring what full stick gives in MANUAL.
 ### DAMPED lock
 
 DAMPED lock adds a light attitude lock to DAMPED. It is set per PID profile
-with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off with the knob centred or unassigned. Higher values hold the attitude harder.
+with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off. Higher values hold the attitude harder.
 
 - **The stick, throws and radio trim work exactly as in DAMPED.** On top of
   them, the flight controller adds a small surface correction that pulls the
-  model back to the attitude it was left at. At 100 the correction is 0.04 of
-  surface travel per degree, easing into a maximum of 30 % of travel. Lower
+  model back to the attitude it was left at. At 100 the correction is 0.014 of
+  surface travel per degree, easing into a maximum of 10.5 % of travel. Lower
   values scale both down.
 - **Gusts and trim.** A sudden change of bank or nose angle produces a
   correction. If the model stops rotating, the error decays with the leak
@@ -102,13 +102,22 @@ with one value, **DAMPED lock** (`damped_lock`, 0-100, default 0). 0 is off with
 - **Gain.** Master Gain and its knob can be at zero with the lock still
   active. Throttle and speed attenuation still scale the surface correction.
 - **Live adjustment.** Use [adjustment 126](../configurator/tabs/adjustments.md)
-  for a knob. Low is off, centre uses the saved profile and high is 100%,
-  even when the profile is set to zero. The knob leaves the profile unchanged.
+  for a knob. Fully down is off, fully up is the strength saved in the
+  profile, and centre is half of it. Set a strength first: with 0 saved the
+  knob does nothing. The knob leaves the profile unchanged.
   The [Setup Wizard](../getting-started/aircraft-setup.md#lock-knob) can set the
-  knob up, and saves 50% for centre in the current PID profile only.
+  knob up, and saves a strength of 50% in the current PID profile only.
 
 **Tuning.** Lower the strength if the model oscillates or feels stiff.
-Turning the lock off can remove up to 30% surface travel in one step.
+Turning the lock off can remove up to 10.5% surface travel in one step.
+
+!!! warning "Firmware 0.0.47 is stronger and maps the knob differently"
+
+    In firmware 0.0.47 the lock is about three times as strong at the same value:
+    100 gives 0.04 of surface travel per degree, up to 30 % of travel. A knob
+    there gives the saved strength at centre and always 100% fully up, even with 0
+    saved. On that version keep the knob low. After updating, review your saved
+    strength: the same value holds much less.
 
 **Where to set it.**
 
@@ -217,7 +226,7 @@ The [Tune Advisor](../ethos-suite/tune-advisor.md) only measures in RATE.
 | `gyro_authority` | PID profile | 5-100% | 40 / 40 / 40 | Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped |
 | `iterm_stick_limit` | PID profile | 0-100% | 0 / 0 / 0 | Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off |
 | `roll_rate_mode` / `pitch_rate_mode` / `yaw_rate_mode` | PID profile | OFF, ON | ON | OFF keeps that axis DAMPED while the RATE switch is on |
-| `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.04 of surface travel per degree, easing into 30 % travel |
+| `damped_lock` | PID profile | 0-100 | 0 | [DAMPED lock](#damped-lock) strength. 0 is off; 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel |
 | `damped_lock_leak_time` | PID profile | 5-250 (0.5-25 s) | 30 (3 s) | Time constant, in 0.1 s, over which the held attitude lets go, so a steady offset is left to the radio trim |
 | `damped_lock_deadband` | PID profile | 0-100% | 5 | Stick deflection inside which the lock has full strength; it fades out to zero at full stick |
 | `damped_lock_relax_time` | PID profile | 1-250 (10 ms-2.5 s) | 20 (0.2 s) | Time constant, in 10 ms, for releasing existing error at full stick |

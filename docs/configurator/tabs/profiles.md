@@ -252,7 +252,8 @@ In Expert Mode three more rows sit below it:
 DAMPED Lock belongs to the active PID profile and cannot be saved while the
 model is armed. The **DAMPED Lock** adjustment (function 126, in the Stability
 group on the [Adjustments](adjustments.md) tab) changes the live strength without editing
-the profile. **Live** reports the effective percentage before ground scaling.
+the profile. A knob runs from off to the strength set here, so at 0 it does
+nothing. **Live** reports the effective percentage before ground scaling.
 Master Gain does not affect the lock.
 
 ### Gain Curves
