@@ -4105,12 +4105,12 @@ keeps its full-stick travel. A model with its own rates or F sets the throws
 once, for example by measuring what full stick gives in MANUAL.</p>
 <h3 id="damped-lock">DAMPED lock<a class="headerlink" href="#damped-lock" title="Permanent link">&para;</a></h3>
 <p>DAMPED lock adds a light attitude lock to DAMPED. It is set per PID profile
-with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, default 0). 0 is off with the knob centred or unassigned. Higher values hold the attitude harder.</p>
+with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, default 0). 0 is off. Higher values hold the attitude harder.</p>
 <ul>
 <li><strong>The stick, throws and radio trim work exactly as in DAMPED.</strong> On top of
   them, the flight controller adds a small surface correction that pulls the
-  model back to the attitude it was left at. At 100 the correction is 0.04 of
-  surface travel per degree, easing into a maximum of 30 % of travel. Lower
+  model back to the attitude it was left at. At 100 the correction is 0.014 of
+  surface travel per degree, easing into a maximum of 10.5 % of travel. Lower
   values scale both down.</li>
 <li><strong>Gusts and trim.</strong> A sudden change of bank or nose angle produces a
   correction. If the model stops rotating, the error decays with the leak
@@ -4139,13 +4139,22 @@ with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, d
 <li><strong>Gain.</strong> Master Gain and its knob can be at zero with the lock still
   active. Throttle and speed attenuation still scale the surface correction.</li>
 <li><strong>Live adjustment.</strong> Use <a href="../../configurator/tabs/adjustments/">adjustment 126</a>
-  for a knob. Low is off, centre uses the saved profile and high is 100%,
-  even when the profile is set to zero. The knob leaves the profile unchanged.
+  for a knob. Fully down is off, fully up is the strength saved in the
+  profile, and centre is half of it. Set a strength first: with 0 saved the
+  knob does nothing. The knob leaves the profile unchanged.
   The <a href="../../getting-started/aircraft-setup/#lock-knob">Setup Wizard</a> can set the
-  knob up, and saves 50% for centre in the current PID profile only.</li>
+  knob up, and saves a strength of 50% in the current PID profile only.</li>
 </ul>
 <p><strong>Tuning.</strong> Lower the strength if the model oscillates or feels stiff.
-Turning the lock off can remove up to 30% surface travel in one step.</p>
+Turning the lock off can remove up to 10.5% surface travel in one step.</p>
+<div class="admonition warning">
+<p class="admonition-title">Firmware 0.0.47 is stronger and maps the knob differently</p>
+<p>In firmware 0.0.47 the lock is about three times as strong at the same value:
+100 gives 0.04 of surface travel per degree, up to 30 % of travel. A knob
+there gives the saved strength at centre and always 100% fully up, even with 0
+saved. On that version keep the knob low. After updating, review your saved
+strength: the same value holds much less.</p>
+</div>
 <p><strong>Where to set it.</strong></p>
 <ul>
 <li>Configurator: <a href="../../configurator/tabs/profiles/#damped-lock">Profiles</a> tab,
@@ -4281,7 +4290,7 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>PID profile</td>
 <td>0-100</td>
 <td>0</td>
-<td><a href="#damped-lock">DAMPED lock</a> strength. 0 is off; 100 gives 0.04 of surface travel per degree, easing into 30 % travel</td>
+<td><a href="#damped-lock">DAMPED lock</a> strength. 0 is off; 100 gives 0.014 of surface travel per degree, easing into 10.5 % travel (firmware 0.0.47: 0.04 and 30 %)</td>
 </tr>
 <tr>
 <td><code>damped_lock_leak_time</code></td>

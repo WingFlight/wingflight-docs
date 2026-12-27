@@ -4496,7 +4496,10 @@ and how to tune it. The row is shown only with firmware that has the lock.</p>
 <p>DAMPED Lock belongs to the active PID profile and cannot be saved while the
 model is armed. The <strong>DAMPED Lock</strong> adjustment (function 126, in the Stability
 group on the <a href="../adjustments/">Adjustments</a> tab) changes the live strength without editing
-the profile. <strong>Live</strong> reports the effective percentage before ground scaling.
+the profile. A knob runs from off to the strength set here, so at 0 it does
+nothing. On firmware 0.0.47 the knob
+<a href="../../../flight-modes/base-mode/#damped-lock">works differently</a> and reaches
+100% even with 0 set here. <strong>Live</strong> reports the effective percentage before ground scaling.
 Master Gain does not affect the lock.</p>
 <h3 id="gain-curves">Gain Curves<a class="headerlink" href="#gain-curves" title="Permanent link">&para;</a></h3>
 <p>Gain curves are an advanced shaping tool, so they are assigned in the
