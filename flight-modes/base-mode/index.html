@@ -2275,6 +2275,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#damped-stick-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAMPED stick rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#damped-lock" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3916,6 +3927,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#damped-stick-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAMPED stick rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#damped-lock" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4089,7 +4111,9 @@ without a gyro, and the gyro only damps rotation:</p>
   settings.</li>
 <li>The gyro correction is P on the gyro rate plus D, capped by the axis's
   <strong>gyro authority</strong> (5-100% of full surface travel, default 40%). It evens
-  out gusts and stops rotation without taking the stick's travel.</li>
+  out gusts and stops rotation without taking the stick's travel. By default it
+  also resists the rotation you command; see
+  <a href="#damped-stick-rate">DAMPED stick rate</a> to stop that.</li>
 <li>There is no I-term, so radio trims and deployed flaps are plain surface
   offsets: nothing integrates them away and gives them back as a bump when
   they change.</li>
@@ -4103,6 +4127,63 @@ without a gyro, and the gyro only damps rotation:</p>
 before the throws were split out, so a model already set up at the defaults
 keeps its full-stick travel. A model with its own rates or F sets the throws
 once, for example by measuring what full stick gives in MANUAL.</p>
+<h3 id="damped-stick-rate">DAMPED stick rate<a class="headerlink" href="#damped-stick-rate" title="Permanent link">&para;</a></h3>
+<p>By default the gyro in DAMPED resists every rotation, including a roll you are
+asking for. <strong>DAMPED stick rate</strong> (<code>damped_stick_rate</code>, one value per axis, 0-2000
+°/s, default 0) tells it how fast the model turns at full stick, so it can tell
+your roll from a gust. 0 is off: all rotation is damped.</p>
+<table>
+<thead>
+<tr>
+<th>The model is</th>
+<th>The gyro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turning steadily with the stick, up to the stick rate (less at part stick)</td>
+<td>Leaves it alone</td>
+</tr>
+<tr>
+<td>Turning faster than that</td>
+<td>Damps only the excess</td>
+</tr>
+<tr>
+<td>Turning against the stick, or with the stick centred</td>
+<td>Damps it in full</td>
+</tr>
+<tr>
+<td>Still turning after you let go</td>
+<td>Damps it in full at once</td>
+</tr>
+<tr>
+<td>Wobbling while you hold stick</td>
+<td>Still damps most of it</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="#damped-lock">DAMPED lock</a> uses the same rule, so it does not fight a roll
+you command.</p>
+<p>It is not a rate setting. The model does not turn at this rate, and the gyro adds
+nothing to reach it: the throw still decides how fast it turns. D is unchanged, and
+RATE, ANGLE and the other leveling modes ignore it. In TRAINER and ATT HOLD it
+works on an axis only while the mode is not limiting or holding that axis.</p>
+<p><strong>Setting it up.</strong></p>
+<ol>
+<li>Trim the model and record a <a href="../../configurator/tabs/blackbox/">Blackbox</a> log
+   with a few full-stick rolls and loops in DAMPED.</li>
+<li>Read the steady gyro rate at full stick on each axis.</li>
+<li>Start with roll only, at about half that rate, and raise it if it feels good.
+   Then do the same for pitch. Don't go above the rate you measured.</li>
+</ol>
+<p>Too high gives stability away: gusts in the direction of your stick are ignored,
+also when you hold a little stick to keep the model in trim. Go back towards 0 if
+the model feels loose or wobbles while you hold stick. Don't copy the rates from
+the Rates tab; the model can turn much slower than those in DAMPED.</p>
+<p><strong>Where to set it.</strong> Configurator: <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a>
+tab, <strong>Axis feel</strong>. Ethos Lua suite: <strong>Flight Feel → Axis Feel</strong>. EdgeTX Lua
+script: <strong>Base Mode</strong> page, <strong>DAMPED Stick Rate</strong> section. CLI:
+<code>damped_stick_rate</code>. It needs firmware newer than 0.0.47.</p>
 <h3 id="damped-lock">DAMPED lock<a class="headerlink" href="#damped-lock" title="Permanent link">&para;</a></h3>
 <p>DAMPED lock adds a light attitude lock to DAMPED. It is set per PID profile
 with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, default 0). 0 is off. Higher values hold the attitude harder.</p>
@@ -4122,7 +4203,9 @@ with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, d
   rotation immediately. At full stick the lock releases that axis. Relax
   time (default 0.2 s) clears existing error faster. Rotation after you
   centre the stick still counts as overshoot. Radio trim outside the deadband
-  also weakens the lock and speeds up release.</li>
+  also weakens the lock and speeds up release. With a
+  <a href="#damped-stick-rate">DAMPED stick rate</a> set, the held attitude follows the
+  rotation you command at any stick position.</li>
 <li><strong>Heading stays free.</strong> The gyro measures the rotation. The attitude
   estimate supplies the vertical so the lock can follow turns. Near vertical
   flight this heading release fades out between 60 and 80 degrees of pitch
@@ -4270,6 +4353,13 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>5-100%</td>
 <td>40 / 40 / 40</td>
 <td>Cap on P and D in DAMPED, as a percentage of full surface travel; 100 leaves them uncapped</td>
+</tr>
+<tr>
+<td><code>damped_stick_rate</code></td>
+<td>PID profile</td>
+<td>0-2000 °/s</td>
+<td>0 / 0 / 0</td>
+<td>How fast the model turns at full stick in <a href="#damped-stick-rate">DAMPED</a>; steady rotation with the stick up to this rate is not damped. 0 is off. Firmware newer than 0.0.47</td>
 </tr>
 <tr>
 <td><code>iterm_stick_limit</code></td>

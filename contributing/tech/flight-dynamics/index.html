@@ -4567,8 +4567,8 @@ switch assignment is cleared when the configuration loads.</p>
 <tbody>
 <tr>
 <td>P</td>
-<td><code>Kp · masterGain · gainCurve · TPA · SPA · crossAxisRelax · snapRelaxP · (pWeight · setpoint − gyro)</code></td>
-<td><code>pWeight</code> is 1 in RATE, leveling, an ATT HOLD axis that is holding and TRAINER while limiting; 0 in DAMPED, so P only acts on the gyro.</td>
+<td><code>Kp · masterGain · gainCurve · TPA · SPA · crossAxisRelax · snapRelaxP · (pWeight · setpoint + (1 − pWeight) · commandedRate − gyro)</code></td>
+<td><code>pWeight</code> is 1 in RATE, leveling, an ATT HOLD axis that is holding and TRAINER while limiting; 0 in DAMPED, so P only acts on the gyro, less the commanded rotation (below; 0 by default).</td>
 </tr>
 <tr>
 <td>I</td>
@@ -4596,6 +4596,13 @@ switch assignment is cleared when the configuration loads.</p>
 <code>gyro_authority</code> (5-100% of full surface travel, default 40%). The allowed
 share is <code>gyroAuthority + (1 − gyroAuthority) · pWeight</code>, so the cap lifts as
 <code>pWeight</code> rises: RATE, leveling and a holding axis have full authority.</p>
+<p><strong>Commanded rotation.</strong> With <code>damped_stick_rate</code> set, <code>updateCommandedRate()</code> low-passes
+the filtered gyro with a 0.2 s time constant and clamps the filter state between 0 and
+<code>damped_stick_rate · applyThrowExpo(stick)</code>, in the aircraft's frame. P in DAMPED acts on
+the gyro minus that rate. Because the state itself is clamped, centring the stick restores
+full damping in the same loop, and because it is smoothed, a wobble is still damped both
+ways. It fades out over 0.15 s in the leveling modes, on yaw too, and with the size of the
+reverse flight factor. D is untouched.</p>
 <p><strong>I-term stick limit.</strong> With <code>iterm_stick_limit</code> (0-100%, default 0 = off),
 the I-term accumulation factor is 1 up to half the limit, falls linearly to 0
 at the limit, and stays 0 beyond it. I already held is kept and decays
@@ -4654,7 +4661,7 @@ pitch, P 190 / I 45 on yaw, from <a href="https://github.com/WingFlight/wingflig
 <li><strong>DAMPED.</strong> The stick setpoint is <code>getThrowSetpoint()</code> (see §2.1). <code>pidApplySetpoint()</code> blends it with <code>getSetpoint()</code> using <code>rateBlend</code>. P uses <code>pWeight = 0</code>, so it acts on the gyro rate only; D is gyro-only; <code>iWeight = 0</code>, so there is no I and <code>axisError</code> is cleared once the weight fades out; B is off. F with <code>Kf = throw / fullRate</code> turns the throw setpoint back into the throw, so the stick travel is <code>stick_throw · applyThrowExpo()</code> whatever the gains, F or rates; TPA and SPA still scale the surface command. <code>gyro_authority</code> caps P + D to that share of full travel, so the gyro damps rotation without taking the stick's travel.</li>
 <li><strong>RATE.</strong> The stick setpoint is <code>getSetpoint()</code>, <code>pWeight</code> and <code>iWeight</code> are 1, F uses <code>Kf = F%/100 · throw / fullRate</code> (F gain 0-200%, default 65; loaded values above 200 clamped), B acts on the rate setpoint, and the gyro authority cap lifts with <code>pWeight</code> to full authority. P, I, D, F and B then close the rate loop as in §2.2. There is no flap interlock or flap-channel detection: flaps are a mixer offset in both base modes. In RATE a deployed flap's pitching moment is a persistent rate error, so I absorbs part of it up to the point where its decay (<code>iterm_decay_time</code>, default 0.60 s, with the <code>iterm_decay_limit</code> cap) balances the accumulation, bounded by <code>error_limit</code> — it settles rather than winds up, and bleeds out after retraction. Correctly tuned flap-to-elevator compensation removes the moment in the mixer before the loop sees it; an uncompensated deployment leaves a steady rate error for the pilot to correct with the stick.</li>
 <li><strong>Weights and fades.</strong> <code>updateBaseModeWeights()</code> fades <code>rateBlend</code>, <code>pWeight</code> and <code>iWeight</code> linearly over <code>P_WEIGHT_FADE_TIME</code> (0.15 s), so a mode or profile change does not step the surface. <code>pidRateAxis()</code> drives <code>rateBlend</code>: true in RATE and on roll/pitch under ANGLE, GPS rescue, failsafe, LOITER and RTH. <code>pidClosedLoopTarget()</code> drives <code>pWeight</code>/<code>iWeight</code>: true where <code>pidRateAxis()</code> is true, an ATT HOLD axis that is holding, and TRAINER while it limits. Once <code>iWeight</code> reaches 0, <code>axisError</code> is cleared, so a later RATE or hold starts from zero.</li>
-<li><strong>DAMPED lock</strong> (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/damped_lock.c">damped_lock.c</a>). The filtered body gyro advances a rotation-vector error using inverse aircraft and forward stick increments. Project both rates off the released vertical and clamp each stick component to actual motion before following it. Remove the remaining heading twist about <code>rMat[2]</code>, fading release near vertical. Leak the shortest error per axis, relax faster with reduced authority, saturation or ground state, then bound the vector to 60 degrees. The capped tanh surface term follows throttle and speed attenuation independently of master gain. Its 0.3 s mode fade covers all axes. Prop-hang release reduces roll authority. See <a href="../../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> for capture and adjustment behaviour.</li>
+<li><strong>DAMPED lock</strong> (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/damped_lock.c">damped_lock.c</a>). The filtered body gyro advances a rotation-vector error using inverse aircraft and forward stick increments. Project both rates off the released vertical and clamp each stick component to actual motion before following it. The followed increment is <code>(1 − authority) · gyro + authority · commandedRate</code>; the clamp also admits the commanded rate, without its vertical part, as far as the 0.2 s average of the actual non-heading motion goes. Without the first part a wobble on a commanded roll is rectified into error; without the second a banked turn held with elevator is resisted. Remove the remaining heading twist about <code>rMat[2]</code>, fading release near vertical. Leak the shortest error per axis, relax faster with reduced authority, saturation or ground state, then bound the vector to 60 degrees. The capped tanh surface term follows throttle and speed attenuation independently of master gain. Its 0.3 s mode fade covers all axes. Prop-hang release reduces roll authority. See <a href="../../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> for capture and adjustment behaviour.</li>
 <li><strong>TRADITIONAL is retired.</strong> Box 65 and flight mode bit 14 stay reserved, and a leftover switch assignment is cleared when the configuration loads.</li>
 <li><strong>Tune Advisor</strong> only measures in RATE (<code>RATE_MODE</code>); DAMPED has no rate command for it to measure.</li>
 </ul>
@@ -5015,6 +5022,12 @@ bench/flight validation of the initial thresholds remains required.</p>
 <td>(rate default removal)</td>
 <td>Remove <code>rate_default</code> and <code>PG_BASE_MODE_CONFIG</code> (ID 1030 stays reserved); base-mode MSP payload version 4 (11-byte read, 9-byte write), clients still read legacy version 3 and save it as DAMPED; Blackbox <code>base_mode</code> header removed; Configurator, Ethos and EdgeTX show/edit Rate in full-stick °/s over the stored Rate % (5 °/s per %)</td>
 <td>API 22.17 stays unchanged; RATE is selected by the RATE switch and old backups are forced to DAMPED. Legacy firmware keeps working while clients move to the simpler wire layout</td>
+</tr>
+<tr>
+<td>2026-12-27</td>
+<td><a href="https://github.com/WingFlight/wingflight-firmware/pull/331">firmware#331</a></td>
+<td>Per-axis <code>damped_stick_rate</code> (default 0, off): P in DAMPED and the lock leave sustained rotation with the stick alone up to that rate; three U16 appended to base-mode payload version 5; <code>PG_STICK_RATE_CONFIG</code> (1033)</td>
+<td>Logs: damping took back 26-42 % of the roll throw at small sticks and 16-27 % at full stick, and the lock pushed against small commanded rolls. Chosen over closing the gyro authority cap at large sticks (firmware#327), which only helped past 60 % stick. Based on log replay; not flown when merged</td>
 </tr>
 </tbody>
 </table>
