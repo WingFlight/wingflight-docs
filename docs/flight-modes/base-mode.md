@@ -104,7 +104,8 @@ the model feels loose or wobbles while you hold stick. Don't copy the rates from
 the Rates tab; the model can turn much slower than those in DAMPED.
 
 **Where to set it.** Configurator: [Profiles](../configurator/tabs/profiles.md#axis-feel)
-tab, **Axis feel**. Ethos Lua suite: **Flight Feel → Axis Feel**. CLI:
+tab, **Axis feel**. Ethos Lua suite: **Flight Feel → Axis Feel**. EdgeTX Lua
+script: **Base Mode** page, **DAMPED Stick Rate** section. CLI:
 `damped_stick_rate`. It needs firmware newer than 0.0.47.
 
 ### DAMPED lock
