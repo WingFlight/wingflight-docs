@@ -16,10 +16,9 @@ under live adjustment control shows its effective value on the owning tab
 while the switch/channel is active.
 
 For **DAMPED Lock** (126), choose one AUX knob in mapped mode. The
-knob scales linearly from off at 988 microseconds to the strength saved in the
-current PID profile at 2012, so with 0 saved it does nothing. This mapping
-replaces the usual input and value ranges. Firmware 0.0.47
-[maps the knob differently](../../flight-modes/base-mode.md#damped-lock). The knob
+knob sets strength directly from off to 100%, with 50% at centre. It
+overrides the saved profile strength until you remove the assignment.
+The input and output ranges are fixed. The knob
 may share a gain channel. Mode and profile channels conflict and disable
 the override. With no receiver signal the last position stays in effect.
 To keep a value, enter the **Live** percentage in Profiles and save.
