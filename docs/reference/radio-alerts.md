@@ -69,7 +69,7 @@ it starts" and "When it clears" are the callouts.
 
 | Banner | When it starts | When it clears | What it means | What to do |
 |---|---|---|---|---|
-| **BACKUP RX IN CONTROL** (red) | "Backup receiver active" | "Main receiver restored" | The main receiver has lost its signal and the [backup receiver](../flight-modes/backup-rx-input.md) is now flying the model. See the note below. | Fly back towards you and land. Find out why the main link dropped before the next flight. |
+| **BACKUP RX IN CONTROL** (red) | "Backup receiver active" | "Main receiver restored" | The main receiver has lost its signal, or was [voted out](../flight-modes/backup-rx-input.md#voting-with-three-receivers), and the [backup receiver](../flight-modes/backup-rx-input.md) is now flying the model. See the note below. | Fly back towards you and land. Find out why the main link dropped before the next flight. |
 | **FAILSAFE** (red) | (the flight mode callout says "Failsafe") | – | The flight controller is in a failsafe stage. You will rarely see this, because telemetry travels over the main link, so a link loss usually cuts telemetry too. | Follow your failsafe plan. See [Failsafe](../configurator/tabs/failsafe.md). |
 | **BATTERY CRITICAL** (red) | (the low voltage callout covers this) | – | Pack voltage is below the critical level set on the [Power tab](../configurator/tabs/power.md), or, if consumption alerts are on, the pack capacity is used up. | Land now. |
 | **GYRO OVERFLOW** (red) | "Gyro overflow" | – | The gyro has been driven past its measuring range, usually by violent vibration or a crash. The stabiliser can't trust its readings while this lasts. | Land and check the flight controller's mounting, props and motor balance. |

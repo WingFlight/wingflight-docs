@@ -35,6 +35,45 @@ in control. There is no signal-quality comparison -- a backup's own
 telemetry or RSSI is never read -- so the order you assign the ports is the
 order they take over. Put the receiver you trust most as Backup 1.
 
+With all three receivers fitted you can also have them [vote](#voting-with-three-receivers).
+
+## Voting with three receivers
+
+The priority chain only reacts to a link that goes silent. It can't tell when a
+receiver keeps sending frames with wrong values, for example one that holds its
+last position or goes to preset positions without reporting failsafe. With the
+primary and both backups in use, set **Receiver Selection** to **Vote** in the
+Receiver tab's **Receiver Voting** box (CLI: `set rx_input_backup_mode = VOTE`)
+to catch that too. The default is **Priority**.
+
+- The four stick channels of all three receivers are compared. A receiver that
+  is more than 100 µs away from the other two for 150 ms, while those two agree,
+  is voted out. The comparison allows for the different delays of the links.
+- The aircraft always flies on one whole receiver: the highest in the priority
+  order that is not voted out. Aux channels come from that receiver and are not
+  compared.
+- A voted-out receiver is let back in once it has followed the sticks correctly
+  for a second, including a real stick movement.
+- With only two links up there is no majority, so the priority chain applies. A
+  receiver already voted out is then used last.
+- If all three disagree with each other, nobody is voted out.
+- All three receivers must be up and agree before the first arm after power-up.
+
+What the receivers need:
+
+- They can use different protocols, but must be bound to the **same
+  transmitter** and carry the same channels in the same order.
+- Set each one to send **no pulses** (or no output) on failsafe, never *hold*.
+  Two receivers that silently hold their last position agree with each other.
+  They can't vote out a receiver that is still moving, but if the one in control
+  is among the two holding, the vote does not take control away from it.
+
+!!! warning "Test it on the bench"
+    With the propeller off, make each receiver in turn misbehave (for example
+    bind it to another model or change its channel order), move the sticks, and
+    check that the Receiver tab shows it as **Voted Out** and that the surfaces
+    keep following the sticks.
+
 ## Setting it up
 
 1. Wire an RX-capable satellite receiver to a spare UART, then assign
@@ -151,7 +190,8 @@ is also shown on the dashboard and announced:
   Check this before takeoff. The **Rx Backup** diagnostics page shows
   which one.
 - **BACKUP RX IN CONTROL** (red banner, "Backup receiver active" /
-  "Main receiver restored"): a backup is flying the model.
+  "Main receiver restored"): a backup is flying the model, because the main
+  receiver lost its signal or was voted out.
 
 Telemetry normally travels over the main link, so while the main link is
 down the radio often can't hear the flight controller. See
@@ -183,7 +223,7 @@ before relying on it in the air:
 
 ## CLI settings
 
-Backup 1 uses `rx_input_backup_provider`, `rx_input_backup_inverted`,
+`rx_input_backup_mode` is `PRIORITY` (default) or `VOTE`. Backup 1 uses `rx_input_backup_provider`, `rx_input_backup_inverted`,
 `rx_input_backup_halfduplex` and `rx_input_backup_pinswap`. Backup 2 uses
 `rx_input_backup2_provider`, `rx_input_backup2_inverted`,
 `rx_input_backup2_halfduplex` and `rx_input_backup2_pinswap`. The `serial`
