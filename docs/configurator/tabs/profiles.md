@@ -253,7 +253,7 @@ DAMPED Lock belongs to the active PID profile and cannot be saved while the
 model is armed. The **DAMPED Lock** adjustment (function 126, in the Stability
 group on the [Adjustments](adjustments.md) tab) changes the live strength without editing
 the profile. A mapped knob sets strength directly from 0% to 100%,
-even when this setting is zero. **Live** reports the effective percentage before ground scaling.
+even when this setting is zero. On [firmware 0.0.47](../../flight-modes/base-mode.md#damped-lock), centre selects the saved strength. **Live** reports the effective percentage before ground scaling.
 Master Gain does not affect the lock.
 
 ### Gain Curves

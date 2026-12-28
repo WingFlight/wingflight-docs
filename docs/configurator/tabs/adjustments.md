@@ -18,7 +18,7 @@ while the switch/channel is active.
 For **DAMPED Lock** (126), choose one AUX knob in mapped mode. The
 knob sets strength directly from off to 100%, with 50% at centre. It
 overrides the saved profile strength until you remove the assignment.
-The input and output ranges are fixed. The knob
+The input and output ranges are fixed. On [firmware 0.0.47](../../flight-modes/base-mode.md#damped-lock), centre selects the saved strength. The knob
 may share a gain channel. Mode and profile channels conflict and disable
 the override. With no receiver signal the last position stays in effect.
 To keep a value, enter the **Live** percentage in Profiles and save.

@@ -177,7 +177,7 @@ The Gain and lock step can put the
 set in flight how firmly DAMPED holds the attitude against gusts. It is shown
 only with firmware that has the lock, and does nothing in RATE.
 
-- Fully down is off, centre is 50% and fully up is 100%.
+- Fully down is off, centre is 50% and fully up is 100%. On [firmware 0.0.47](../flight-modes/base-mode.md#damped-lock), centre selects the saved strength.
 - The knob controls lock strength across all PID profiles. The wizard leaves
   the fixed strength on the [Profiles](../configurator/tabs/profiles.md#damped-lock)
   tab unchanged.
