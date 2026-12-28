@@ -123,6 +123,27 @@ through the primary receiver's channel map.
   channels even while a backup link is otherwise healthy -- the switch
   is honored the same way regardless of which link is currently active.
 
+## Arm and governor switches
+
+Put the arm switch and the **GOVERNOR** switch on channels that **every**
+receiver carries, main and backups. Channels 5-8 are the safest choice.
+Channels 9-16 also work, unless a receiver sends 8-channel F.Bus frames: check
+the number of channels each receiver is set to send.
+
+While a backup is in control:
+
+| Switch | The backup carries its channel | The backup doesn't carry it |
+| --- | --- | --- |
+| Arm | Disarms once the switch has read off for 100ms | **The switch can't disarm the model** until the main link returns |
+| [Governor](governor.md) | Works as on the main receiver | The governor is bypassed and the throttle stick drives the motor directly. The switch no longer holds the motor off |
+
+If a mode uses more than one switch, every channel it uses must be carried.
+
+!!! warning "Older firmware"
+    Firmware built on or before 28 December 2026 may not do this. Without
+    it, the arm switch can't disarm the model while a backup is in control,
+    and the governor is always bypassed.
+
 ## Arming check
 
 Every configured backup receiver has to prove it works before you can fly
@@ -173,6 +194,8 @@ before relying on it in the air:
    and confirm control switches to Backup 1 within roughly 100ms, arm
    state is preserved, and aux switches on the backup radio work as
    expected. The **Active Source** badges name the backup in control.
+   While the backup is in control, also check that the governor switch still
+   works, if you use one, and that the arm switch disarms.
 4. With a second backup fitted, power off Backup 1 as well and confirm
    control moves to Backup 2; power Backup 1 back on and confirm it takes
    control back.

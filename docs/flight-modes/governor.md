@@ -33,6 +33,10 @@ If a mode other than Off is selected but no switch is assigned to
 governor were Off -- throttle passes straight through at all times. Assign
 the switch if you want the mode you've configured to actually take effect.
 
+With a [backup receiver](backup-rx-input.md#arm-and-governor-switches), put
+this switch on a channel every receiver carries. Otherwise the governor is
+bypassed while that backup is in control.
+
 ## Modes
 
 | Mode | Behavior |
