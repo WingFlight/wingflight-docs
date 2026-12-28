@@ -2509,6 +2509,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#arm-and-governor-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arm and governor switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#arming-check" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3892,6 +3903,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#arm-and-governor-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arm and governor switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#arming-check" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4079,6 +4101,40 @@ through the primary receiver's channel map.</p>
   channels even while a backup link is otherwise healthy -- the switch
   is honored the same way regardless of which link is currently active.</li>
 </ul>
+<h2 id="arm-and-governor-switches">Arm and governor switches<a class="headerlink" href="#arm-and-governor-switches" title="Permanent link">&para;</a></h2>
+<p>Put the arm switch and the <strong>GOVERNOR</strong> switch on channels that <strong>every</strong>
+receiver carries, main and backups. Channels 5-8 are the safest choice.
+Channels 9-16 also work, unless a receiver sends 8-channel F.Bus frames: check
+the number of channels each receiver is set to send.</p>
+<p>While a backup is in control:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>The backup carries its channel</th>
+<th>The backup doesn't carry it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arm</td>
+<td>Disarms once the switch has read off for 100ms</td>
+<td><strong>The switch can't disarm the model</strong> until the main link returns</td>
+</tr>
+<tr>
+<td><a href="../governor/">Governor</a></td>
+<td>Works as on the main receiver</td>
+<td>The governor is bypassed and the throttle stick drives the motor directly. The switch no longer holds the motor off</td>
+</tr>
+</tbody>
+</table>
+<p>If a mode uses more than one switch, every channel it uses must be carried.</p>
+<div class="admonition warning">
+<p class="admonition-title">Older firmware</p>
+<p>Firmware built on or before 28 December 2026 may not do this. Without
+it, the arm switch can't disarm the model while a backup is in control,
+and the governor is always bypassed.</p>
+</div>
 <h2 id="arming-check">Arming check<a class="headerlink" href="#arming-check" title="Permanent link">&para;</a></h2>
 <p>Every configured backup receiver has to prove it works before you can fly
 relying on it. Once the boot arming-grace window has passed, arming is
@@ -4122,7 +4178,9 @@ before relying on it in the air:</p>
 <li>Power off (or walk the main receiver's transmitter out of range),
    and confirm control switches to Backup 1 within roughly 100ms, arm
    state is preserved, and aux switches on the backup radio work as
-   expected. The <strong>Active Source</strong> badges name the backup in control.</li>
+   expected. The <strong>Active Source</strong> badges name the backup in control.
+   While the backup is in control, also check that the governor switch still
+   works, if you use one, and that the arm switch disarms.</li>
 <li>With a second backup fitted, power off Backup 1 as well and confirm
    control moves to Backup 2; power Backup 1 back on and confirm it takes
    control back.</li>
