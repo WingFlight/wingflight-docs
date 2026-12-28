@@ -126,8 +126,9 @@ through the primary receiver's channel map.
 ## Arm and governor switches
 
 Put the arm switch and the **GOVERNOR** switch on channels that **every**
-receiver carries, main and backups. Channels 5-16 are safe with every backup
-protocol, as long as the main receiver sends them too.
+receiver carries, main and backups. Channels 5-8 are the safest choice.
+Channels 9-16 also work, unless a receiver sends 8-channel F.Bus frames: check
+the number of channels each receiver is set to send.
 
 While a backup is in control:
 
