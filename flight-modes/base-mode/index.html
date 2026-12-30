@@ -1822,6 +1822,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tune Advisor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -3923,7 +3951,7 @@ the gyro only damps rotation: P on the gyro plus D, capped by gyro authority.
 It needs no switch. To hold the attitude as well, add the
 <a href="#damped-lock">DAMPED lock</a> or use <a href="../atthold/">Attitude Hold</a>.</p>
 <p>The throws and expo are on the <a href="../../configurator/tabs/rates/">Rates</a> tab, or
-the <strong>Rates</strong> page in the Ethos Lua suite. Gyro authority, stick rate and
+the <strong>Rates</strong> page in the Ethos Lua suite. Gyro authority and
 I-term stick limit are on the
 <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab, or
 <strong>Flight Feel → Axis Feel</strong> in the Ethos Lua suite.</p>
@@ -4015,21 +4043,15 @@ you command.</p>
 nothing to reach it: the throw still decides how fast it turns. D is unchanged, and
 ANGLE and the other leveling modes ignore it. In TRAINER and ATT HOLD it
 works on an axis only while the mode is not limiting or holding that axis.</p>
-<p><strong>Setting it up.</strong></p>
-<ol>
-<li>Trim the model and record a <a href="../../configurator/tabs/blackbox/">Blackbox</a> log
-   with a few full-stick rolls and loops in DAMPED.</li>
-<li>Read the steady gyro rate at full stick on each axis.</li>
-<li>Start with roll only, at about half that rate, and raise it if it feels good.
-   Then do the same for pitch. Don't go above the rate you measured.</li>
-</ol>
+<p><strong>Setting it up.</strong> Fly with the <a href="../../ethos-suite/tune-advisor/">Tune Advisor</a>. It
+measures how fast the model turns and sets the value for you: half of it first, and
+all of it if the gyro still takes your stick on the next flights.</p>
 <p>Too high gives stability away: gusts in the direction of your stick are ignored,
-also when you hold a little stick to keep the model in trim. Go back towards 0 if
-the model feels loose or wobbles while you hold stick.</p>
-<p><strong>Where to set it.</strong> Configurator: <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a>
-tab, <strong>Axis feel</strong>. Ethos Lua suite: <strong>Flight Feel → Axis Feel</strong>. EdgeTX Lua
-script: <strong>Base Mode</strong> page, <strong>DAMPED Stick Rate</strong> section. CLI:
-<code>damped_stick_rate</code>. It needs firmware newer than 0.0.47.</p>
+also when you hold a little stick to keep the model in trim. If the model feels
+loose, or wobbles while you hold stick, lower it in the CLI, for example
+<code>set damped_stick_rate = 150,0,0</code> for roll, pitch and yaw, then <code>save</code>. 0 turns it
+off. The Configurator and the radio scripts do not show the value. It needs firmware
+newer than 0.0.47.</p>
 <h3 id="damped-lock">DAMPED lock<a class="headerlink" href="#damped-lock" title="Permanent link">&para;</a></h3>
 <p>DAMPED lock adds a light attitude lock to DAMPED. It is set per PID profile
 with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, default 0). 0 is off. Higher values hold the attitude harder.</p>
