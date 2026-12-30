@@ -28,6 +28,21 @@ That means you can fly one axis while the others stay held:
   held, so torque roll can't creep in while you're not touching the
   ailerons.
 
+## Radio trim can stop an axis from holding
+
+!!! warning "Keep the radio trims small"
+    The radio trim counts as stick. If it is larger than **Deadband** (5% by
+    default), that axis never holds, even with your hands off the sticks. It
+    flies as in [DAMPED](base-mode.md) while Attitude Hold still shows as
+    active, and nothing tells you.
+
+Once the model flies straight, move a large trim into the linkage or the
+[servo center](../configurator/tabs/servos.md), then zero the radio trim.
+
+A trim smaller than the deadband doesn't stop the hold, but its surface offset
+drops out while the axis holds. The attitude can sag slightly until the I-term
+has built up to replace it.
+
 ## Tuning
 
 **Gain** sets how aggressively it corrects back to the held attitude,
