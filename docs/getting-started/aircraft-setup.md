@@ -54,7 +54,7 @@ through the receiver.
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
 | 14. Gain and lock | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre is 50 %, fully up is 100 %. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches) and [Lock knob](#lock-knob). |
 | 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. |
-| 16. Flying style | Trainer, Sport, 3D or XA: starting throws, expo and stabilizer behaviour to tune from. |
+| 16. Flying style | Trainer, Sport or 3D: starting expo and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
 
 ## Servo bus
