@@ -30,8 +30,11 @@ pages.
 Trim with the radio. In DAMPED and MANUAL a trim click moves its surface, as
 on a model without a gyro. ANGLE, ATT HOLD and the thrust vector loop read the
 trim as a small stick input, so keep the radio trims small: once the model
-flies straight, move a large trim into the linkage or the servo center. Don't widen the stick deadbands to hide the rest:
-they would also remove the trim in DAMPED and MANUAL.
+flies straight, move a large trim into the linkage or the servo center. A trim
+above the ATT HOLD deadband
+[stops that axis from holding](atthold.md#radio-trim-can-stop-an-axis-from-holding).
+Don't widen the stick deadbands to hide the rest: they would also remove the
+trim in DAMPED and MANUAL.
 
 ## DAMPED
 
