@@ -30,9 +30,8 @@ pages.
 Trim with the radio. In DAMPED and MANUAL a trim click moves its surface, as
 on a model without a gyro. ANGLE, ATT HOLD and the thrust vector loop read the
 trim as a small stick input, so keep the radio trims small: once the model
-flies straight, move a large trim into the linkage or the servo center. A
-small rest can be hidden from them with `roll_deadband`, `pitch_deadband` and
-`yaw_deadband`, on the [Receiver](../configurator/tabs/receiver.md) tab.
+flies straight, move a large trim into the linkage or the servo center. Don't widen the stick deadbands to hide the rest:
+they would also remove the trim in DAMPED and MANUAL.
 
 ## DAMPED
 

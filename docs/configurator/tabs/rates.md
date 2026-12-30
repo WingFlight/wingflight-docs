@@ -43,7 +43,7 @@ uses instead.
 
 | What you're seeing in the air | Try |
 |---|---|
-| Not enough punch, too slow to snap into a hard maneuver at full stick | Raise Throw |
+| Not enough punch, too slow to snap into a hard maneuver at full stick in DAMPED or MANUAL | Raise Throw |
 | Uncontrollable/overshoots on big stick inputs, feels dangerous at full deflection | Lower Throw |
 | Small corrections near center feel too sensitive or nervous | Raise Expo |
 | Feels numb/dead right around center, hard to make fine corrections | Lower Expo |

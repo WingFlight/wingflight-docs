@@ -21,8 +21,8 @@ read this page before you flash, and **change your radio before you fly**.
 - **A trim saved with Trim Capture is lost.** The radio's trims still move the
   surfaces in DAMPED and MANUAL, but ANGLE, ATT HOLD and the thrust vector loop
   read an offset trim as stick input. Trim the model mechanically and centre
-  the radio trims, or raise `roll_deadband`, `pitch_deadband` and
-  `yaw_deadband` past what is left of the trim.
+  the radio trims. Don't widen the stick deadbands instead: they would also
+  remove the trim in DAMPED and MANUAL.
 - **For more hold than DAMPED gives**, consider the
   [DAMPED lock](../flight-modes/base-mode.md#damped-lock) or
   [Attitude Hold](../flight-modes/atthold.md). This also applies to

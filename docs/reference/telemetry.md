@@ -83,10 +83,10 @@ as a signed number.
 | 19 | Accelerometer not calibrated |
 | 20 | Setup state: a setup tool is holding the model (setup wizard, forced mode, servo probe, or servo, mixer or motor override) |
 | 21 | A flight aid is holding (Attitude Hold, thrust vector hold, or the Trainer limiting) |
-| 22-23 | Spare, always 0 (were Trim Capture) |
+| 22-23 | Spare, 0 on firmware newer than 0.0.47 (were the Trim Capture state) |
 | 24 | Blackbox logging |
 | 25-28 | Logic conditions 1-4 |
-| 29 | Spare, always 0 (was Trim Capture) |
+| 29 | Spare, 0 on firmware newer than 0.0.47 (was Trim Capture: trim saved) |
 
 **System Config (121)**
 

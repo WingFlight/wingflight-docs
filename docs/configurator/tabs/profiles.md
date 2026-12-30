@@ -193,9 +193,8 @@ keeps the roll and pitch rate you get for a given stick the same at any
 throttle, not just the damping. Its gain curve, if any, is evaluated on
 throttle.
 
-To tune it, first set F so the model rolls at the commanded rate at low
-throttle. Then log a few rolls at high throttle and set the curve's
-high-throttle point to low-throttle rate ÷ high-throttle rate. For example,
+To tune it, log a few full-stick rolls at low and at high throttle, and set
+the curve's high-throttle point to low-throttle rate ÷ high-throttle rate. For example,
 if the model rolls 1.7× faster at full throttle, set about 60%.
 
 Throttle and Speed together never scale the gains below 25%, so no curve can
