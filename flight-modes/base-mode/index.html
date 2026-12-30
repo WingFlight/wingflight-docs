@@ -27,7 +27,7 @@
     
     
       
-        <title>DAMPED and RATE - WingFlight Documentation</title>
+        <title>DAMPED - WingFlight Documentation</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#damped-and-rate" class="md-skip">
+        <a href="#damped-the-base-mode" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              DAMPED and RATE
+              DAMPED
             
           </span>
         </div>
@@ -1822,34 +1822,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2136,34 +2108,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../trainer/" class="md-nav__link">
         
   
@@ -2208,7 +2152,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -2226,7 +2170,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -2302,40 +2246,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RATE
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RATE">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#rate-on-some-axes-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RATE on some axes only
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rate-trim-capture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RATE + TRIM CAPTURE
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#flaps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2345,8 +2255,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#leveling-and-hold-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2354,11 +2264,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3954,40 +3859,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RATE
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RATE">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#rate-on-some-axes-only" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RATE on some axes only
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rate-trim-capture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RATE + TRIM CAPTURE
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#flaps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3997,8 +3868,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#leveling-and-hold-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4006,11 +3877,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -4050,54 +3916,35 @@
   
 
 
-<h1 id="damped-and-rate">DAMPED and RATE<a class="headerlink" href="#damped-and-rate" title="Permanent link">&para;</a></h1>
+<h1 id="damped-the-base-mode">DAMPED: the base mode<a class="headerlink" href="#damped-the-base-mode" title="Permanent link">&para;</a></h1>
 <p>With no MANUAL, PASSTHROUGH or leveling mode active, the aircraft flies its
-<strong>base mode</strong>. There are two: <strong>DAMPED</strong> (the default) and <strong>RATE</strong>. Both read
-the same flat stick channels and share the common stick conditioning
-(smoothing, response/accel limiting and yaw dynamic range) and the same
-per-axis cubic <strong>Expo</strong>, but they shape the stick differently: DAMPED uses
-the <strong>Throws</strong> (<code>throw</code>), while RATE uses the rate profile's <strong>Rates</strong> curve
-(<code>rc_rates</code>). They do different things with the stick:</p>
-<table>
-<thead>
-<tr>
-<th>Base mode</th>
-<th>Stick to surface</th>
-<th>Gyro</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>DAMPED</strong></td>
-<td>Moves the surface through the throw</td>
-<td>Only damps rotation: P on the gyro plus D, capped by gyro authority</td>
-</tr>
-<tr>
-<td><strong>RATE</strong></td>
-<td>Commands a rotation rate</td>
-<td>The rate PID closes the loop on the commanded rate, with P, I, D, F and B</td>
-</tr>
-</tbody>
-</table>
-<p>The base mode is selected by the <strong>RATE</strong> switch (box 66). With no RATE
-switch assigned, or the switch off, the aircraft flies <strong>DAMPED</strong>, the
-default. Assign <strong>RATE</strong> on the <a href="../../configurator/tabs/auxiliary/">Modes</a>
-tab of the Configurator, or on the <strong>Modes</strong> page under <em>Flight Tuning</em> in
-the <a href="../../ethos-suite/flight-tuning/#flight-modes">Ethos Lua suite</a>. The
-throws, rate and expo are on the <a href="../../configurator/tabs/rates/">Rates</a> tab,
-or the <strong>Rates</strong> page in the Ethos Lua suite; gyro authority and I-term stick
-limit are on the <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab,
-or <strong>Flight Feel → Axis Feel</strong> in the Ethos Lua suite.</p>
+<strong>base mode</strong>, <strong>DAMPED</strong>. The stick moves the surface through the throw, and
+the gyro only damps rotation: P on the gyro plus D, capped by gyro authority.
+It needs no switch. To hold the attitude as well, add the
+<a href="#damped-lock">DAMPED lock</a> or use <a href="../atthold/">Attitude Hold</a>.</p>
+<p>The throws and expo are on the <a href="../../configurator/tabs/rates/">Rates</a> tab, or
+the <strong>Rates</strong> page in the Ethos Lua suite. Gyro authority, stick rate and
+I-term stick limit are on the
+<a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab, or
+<strong>Flight Feel → Axis Feel</strong> in the Ethos Lua suite.</p>
+<div class="admonition note">
+<p class="admonition-title">RATE mode and Trim Capture are gone</p>
+<p>Firmware 0.0.47 also had a <strong>RATE</strong> base mode on a switch (box 66), and
+<strong>Trim Capture</strong> (box 60) to go with it. Newer firmware has neither, and a
+model that was flown in RATE flies DAMPED. Read
+<a href="../../getting-started/upgrading-to-damped/#rate-mode-and-trim-capture-removed">RATE mode and Trim Capture removed</a>
+before you update.</p>
+</div>
 <h2 id="radio-setup">Radio setup<a class="headerlink" href="#radio-setup" title="Permanent link">&para;</a></h2>
 <p>Leave the transmitter's roll, pitch and yaw channels linear -- 100% weight,
-no dual rates, expo or custom curves -- and keep the same radio trims in both
-modes. All rates, expo and throws are set in the flight controller, on
-the <a href="../../configurator/tabs/rates/">Rates</a> tab or the Ethos Lua pages. The
-RATE switch only chooses which base mode the controller flies; no radio mix
-or mode-specific rate curve is needed.</p>
-<p>Trim with the radio in MANUAL or DAMPED, then use
-<a href="../trim-capture/">Trim Capture</a> before flying RATE so the trim is applied as
-a surface offset rather than as a rotation command.</p>
+no dual rates, expo or custom curves. Expo and throws are set in the flight
+controller, on the <a href="../../configurator/tabs/rates/">Rates</a> tab or the Ethos Lua
+pages.</p>
+<p>Trim with the radio. In DAMPED and MANUAL a trim click moves its surface, as
+on a model without a gyro. ANGLE, ATT HOLD and the thrust vector loop read the
+trim as a small stick input, so keep the radio trims small: once the model
+flies straight, move a large trim into the linkage or the servo center. Don't widen the stick deadbands to hide the rest:
+they would also remove the trim in DAMPED and MANUAL.</p>
 <h2 id="damped">DAMPED<a class="headerlink" href="#damped" title="Permanent link">&para;</a></h2>
 <p>In DAMPED the stick moves the control surface, the way it would on an aircraft
 without a gyro, and the gyro only damps rotation:</p>
@@ -4107,7 +3954,7 @@ without a gyro, and the gyro only damps rotation:</p>
   41% roll, 33% pitch and 30% yaw, with 30% expo. Set the throws on the
   <a href="../../configurator/tabs/rates/#throws">Rates</a> tab, the <strong>Rates</strong> page in
   the Ethos Lua suite, or with the CLI <code>throw</code> setting; set the expo on the
-  Rates table or with the CLI <code>roll_expo</code>, <code>pitch_expo</code> and <code>yaw_expo</code>
+  same table or with the CLI <code>roll_expo</code>, <code>pitch_expo</code> and <code>yaw_expo</code>
   settings.</li>
 <li>The gyro correction is P on the gyro rate plus D, capped by the axis's
   <strong>gyro authority</strong> (5-100% of full surface travel, default 40%). It evens
@@ -4117,7 +3964,7 @@ without a gyro, and the gyro only damps rotation:</p>
 <li>There is no I-term, so radio trims and deployed flaps are plain surface
   offsets: nothing integrates them away and gives them back as a bump when
   they change.</li>
-<li>P, I, D, F, the master gain, gain curves and the rates do not change how far
+<li>P, I, D, F, the master gain and gain curves do not change how far
   the stick moves the surface. Throttle and GPS speed attenuation still scale
   the whole surface command as before (100% with the defaults).</li>
 <li><strong>MANUAL</strong> is DAMPED without the gyro: the same throw and expo, with no
@@ -4166,7 +4013,7 @@ your roll from a gust. 0 is off: all rotation is damped.</p>
 you command.</p>
 <p>It is not a rate setting. The model does not turn at this rate, and the gyro adds
 nothing to reach it: the throw still decides how fast it turns. D is unchanged, and
-RATE, ANGLE and the other leveling modes ignore it. In TRAINER and ATT HOLD it
+ANGLE and the other leveling modes ignore it. In TRAINER and ATT HOLD it
 works on an axis only while the mode is not limiting or holding that axis.</p>
 <p><strong>Setting it up.</strong></p>
 <ol>
@@ -4178,8 +4025,7 @@ works on an axis only while the mode is not limiting or holding that axis.</p>
 </ol>
 <p>Too high gives stability away: gusts in the direction of your stick are ignored,
 also when you hold a little stick to keep the model in trim. Go back towards 0 if
-the model feels loose or wobbles while you hold stick. Don't copy the rates from
-the Rates tab; the model can turn much slower than those in DAMPED.</p>
+the model feels loose or wobbles while you hold stick.</p>
 <p><strong>Where to set it.</strong> Configurator: <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a>
 tab, <strong>Axis feel</strong>. Ethos Lua suite: <strong>Flight Feel → Axis Feel</strong>. EdgeTX Lua
 script: <strong>Base Mode</strong> page, <strong>DAMPED Stick Rate</strong> section. CLI:
@@ -4211,7 +4057,7 @@ with one value, <strong>DAMPED lock</strong> (<code>damped_lock</code>, 0-100, d
   flight this heading release fades out between 60 and 80 degrees of pitch
   to keep roll held. In knife-edge flight the rudder holds nose angle.
   Errors in estimated vertical can cause some correction in a long shallow turn.</li>
-<li><strong>Mode changes.</strong> The lock fades out over 0.3 s in RATE, ANGLE, ATT HOLD,
+<li><strong>Mode changes.</strong> The lock fades out over 0.3 s in ANGLE, ATT HOLD,
   TRAINER and active navigation or failsafe modes. Prop-hang release reduces
   roll lock. MANUAL, PASSTHROUGH, loss of attitude or zero strength clear
   the correction immediately. Re-enabling captures the current attitude.
@@ -4249,77 +4095,24 @@ strength: the same value holds much less.</p>
 <li>CLI: the <code>damped_lock</code> settings (see <a href="#settings">Settings</a>).</li>
 </ul>
 <p>The apps show the section only on firmware that has the lock.</p>
-<h2 id="rate">RATE<a class="headerlink" href="#rate" title="Permanent link">&para;</a></h2>
-<p>In RATE the stick commands a rotation rate. The rate PID runs with P, I, D, F
-and B as before, with two differences:</p>
-<ul>
-<li><strong>F is a feedforward match in percent</strong> (0-200%, default 65), not an
-  absolute gain. At 100 the feedforward alone gives the throw at the
-  full-stick rate, and P and I correct the rest. The throw is shared with
-  DAMPED and MANUAL: it sets the surface travel RATE's feedforward matches at
-  full-stick rate. RATE and DAMPED use the same per-axis expo, so one expo
-  setting shapes both stick paths. Stored F values are kept and read as
-  percent; values above 200 are clamped when the configuration loads.</li>
-<li><strong>B</strong> adds stick feel in RATE only. It is off in DAMPED.</li>
-</ul>
-<p>The RATE box is permanent ID 66 (flight mode bit 15). Assign <strong>RATE</strong> on the
-<a href="../../configurator/tabs/auxiliary/">Modes</a> tab, or choose it in the Setup
-Wizard. <strong>TRADITIONAL</strong> is retired: its box ID 65 and bit 14 stay reserved, and
-a leftover TRADITIONAL switch assignment is cleared when the configuration
-loads.</p>
-<h3 id="rate-on-some-axes-only">RATE on some axes only<a class="headerlink" href="#rate-on-some-axes-only" title="Permanent link">&para;</a></h3>
-<p>Each axis can be kept out of RATE. With <strong>RATE</strong> off for an axis under
-<a href="../../configurator/tabs/profiles/#axis-feel">Axis feel</a> on the Profiles tab
-(<code>roll_rate_mode</code>, <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code>, per PID profile,
-default on), that axis stays DAMPED while the RATE switch is on: the stick
-moves its surface directly and the gyro only damps. For example, roll can fly
-DAMPED with pitch and yaw in RATE. Without the RATE switch every axis is
-DAMPED either way.</p>
-<p>Leveling, the holds and the fades between modes work per axis as before. The
-<a href="../../ethos-suite/tune-advisor/">Tune Advisor</a> skips an axis that stays
-DAMPED, and <a href="../trim-capture/">Trim Capture</a> is still refused while the RATE
-switch is on.</p>
-<h3 id="rate-trim-capture">RATE + TRIM CAPTURE<a class="headerlink" href="#rate-trim-capture" title="Permanent link">&para;</a></h3>
-<p>If you fly RATE, set up <a href="../trim-capture/">Trim Capture</a> alongside it, on its
-own switch. The Configurator groups <strong>RATE</strong> and <strong>TRIM CAPTURE</strong> together on
-the Modes tab and in the Setup Wizard for this reason.</p>
-<p>RATE reads the stick as a rotation command, so a radio trim offset would keep
-commanding a turn. Trim Capture records the radio trim in MANUAL or DAMPED and
-applies it as a surface offset on the flight controller. The RATE stick input
-then sits at center with the surfaces trimmed, so radio trim is not read as a
-rotation command. The capture does not run in RATE, and the captured offset
-stays in RAM until restart.</p>
-<h3 id="flaps">Flaps<a class="headerlink" href="#flaps" title="Permanent link">&para;</a></h3>
-<p>Flaps are not interlocked with the base mode: lowering them does not switch
-modes or beep. The mixer moves the flap surfaces, and any
+<h2 id="flaps">Flaps<a class="headerlink" href="#flaps" title="Permanent link">&para;</a></h2>
+<p>The mixer moves the flap surfaces, and any
 <a href="../../configurator/tabs/mixer/#flap-to-elevator-compensation">flap-to-elevator compensation</a>,
-in either mode. What changes is what the gyro does about the pitch change the
-flaps cause:</p>
+in every mode. DAMPED has no I-term, so a deployed flap is a plain surface
+offset, as on an aircraft without a gyro. Tune the compensation so the
+airframe does not pitch when the flaps go down.</p>
+<h2 id="leveling-and-hold-modes">Leveling and hold modes<a class="headerlink" href="#leveling-and-hold-modes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>DAMPED:</strong> there is no I-term, so a deployed flap is a plain surface offset,
-  as on an aircraft without a gyro.</li>
-<li><strong>RATE:</strong> with the stick centred the loop commands zero pitch rate, so the
-  flap's pitching moment is seen as a rate error. P and D resist it, and I
-  absorbs part of an uncompensated moment. I is capped by its error limit and
-  decays (default 0.6 s time constant), so it settles while the flaps stay
-  down rather than winding up, and its small contribution fades out as a brief
-  bump when they retract. With flap compensation tuned to cancel the pitch
-  change in the mixer, only the short deployment transient reaches the loop.</li>
+<li><strong><a href="../../configurator/tabs/auxiliary/">ANGLE</a></strong> and the modes that level with
+  it (failsafe, GPS rescue, LOITER and RTH) run the full PID loop on roll and
+  pitch, with P, I, D, F and B. Yaw stays DAMPED.</li>
+<li><strong><a href="../atthold/">Attitude Hold</a></strong> and <strong><a href="../trainer/">Trainer</a></strong> layer on top
+  of DAMPED: an axis moves through the throw, and gets P on the error and I
+  only while it is holding or limiting.</li>
 </ul>
-<p>RATE is a rate command, not an attitude hold. With uncompensated flaps the
-aircraft pitches and needs stick correction in RATE. Tune
-<a href="../../configurator/tabs/mixer/#flap-to-elevator-compensation">flap-to-elevator compensation</a>
-so the airframe does not pitch when the flaps go down, or fly flaps in DAMPED.</p>
-<h3 id="leveling-and-hold-modes">Leveling and hold modes<a class="headerlink" href="#leveling-and-hold-modes" title="Permanent link">&para;</a></h3>
-<p><a href="../../configurator/tabs/auxiliary/">ANGLE</a> and the modes that level with it (failsafe, GPS
-rescue, LOITER and RTH) close the roll and pitch loop on either base mode.
-<a href="../atthold/">Attitude Hold</a> and <a href="../trainer/">Trainer</a> layer on top of the base
-mode: on DAMPED an axis tracks through the throw and gets P on the error and I
-only while holding or limiting.</p>
-<p>Changes between DAMPED and RATE fade over 150 ms, so no surface steps when the
-mode changes. Once I has faded out in DAMPED it is cleared, so engaging RATE
-or a hold starts from zero rather than a stale trim.</p>
-<p>The <a href="../../ethos-suite/tune-advisor/">Tune Advisor</a> only measures in RATE.</p>
+<p>Changes between DAMPED and these modes fade over 150 ms, so no surface steps
+when the mode changes. Once I has faded out in DAMPED it is cleared, so a hold
+starts from zero rather than a stale trim.</p>
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4337,14 +4130,14 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>rate profile</td>
 <td>10-100%</td>
 <td>41 / 33 / 30</td>
-<td>Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw, shaped by the shared axis expo; also RATE's full-stick feedforward reference</td>
+<td>Full-stick travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw, shaped by the axis expo</td>
 </tr>
 <tr>
 <td><code>roll_expo</code> / <code>pitch_expo</code> / <code>yaw_expo</code></td>
 <td>rate profile</td>
 <td>0-100%</td>
 <td>30 / 30 / 30</td>
-<td>Shared cubic expo on the RATE curve and the DAMPED/MANUAL throw path; 0 is linear</td>
+<td>Cubic expo on the DAMPED and MANUAL throw; 0 is linear</td>
 </tr>
 <tr>
 <td><code>gyro_authority</code></td>
@@ -4365,14 +4158,7 @@ or a hold starts from zero rather than a stale trim.</p>
 <td>PID profile</td>
 <td>0-100%</td>
 <td>0 / 0 / 0</td>
-<td>Stick deflection in RATE beyond which I stops building; fades out from half this limit. 0 is off</td>
-</tr>
-<tr>
-<td><code>roll_rate_mode</code> / <code>pitch_rate_mode</code> / <code>yaw_rate_mode</code></td>
-<td>PID profile</td>
-<td>OFF, ON</td>
-<td>ON</td>
-<td>OFF keeps that axis DAMPED while the RATE switch is on</td>
+<td>Stick deflection beyond which I stops building; fades out from half this limit. 0 is off. DAMPED has no I, so it only matters while ATT HOLD holds or TRAINER limits the axis</td>
 </tr>
 <tr>
 <td><code>damped_lock</code></td>
@@ -4411,12 +4197,7 @@ stick limit are per PID profile and are on the
 <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab. The DAMPED lock
 settings are per PID profile too, and are sent with the base mode settings
 (base-mode payload version 5); a client that does not know them leaves them
-unchanged. The per-axis RATE switch needs firmware from after MSP API 22.17
-that includes it; on older firmware every axis follows the RATE switch.
-Saving these settings is refused while the model is armed. <code>rate_default</code> was removed: RATE is
-selected only by the RATE switch. Earlier snapshots also had a separate
-<code>throw_expo</code> setting; it is removed and the throws use the shared axis expo
-above.</p>
+unchanged. Saving these settings is refused while the model is armed.</p>
 
 
 

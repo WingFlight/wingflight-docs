@@ -1896,34 +1896,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2205,34 +2177,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2268,7 +2212,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3855,26 +3799,18 @@
 switchable features onto transmitter auxiliary channels -- defining which
 switch position(s) activate ARM,
 <a href="../../../flight-modes/atthold/">Attitude Hold</a>,
-<a href="../../../flight-modes/trim-capture/">Trim Capture</a>,
 <a href="../../../flight-modes/trainer/">Trainer Mode</a>, and any other mode
 supported by the firmware.</p>
 <p><img alt="Modes tab" src="../../../assets/images/configurator-auxiliary.png" /></p>
 <p>Each mode card shows the live channel position (a marker on the slider) so
 you can confirm a switch flip actually lands inside the range you've set,
 without needing to fly to find out.</p>
-<p><strong>RATE</strong> (box 66) selects the RATE base mode; with the switch off the
-aircraft flies DAMPED. <strong>TRIM CAPTURE</strong> (box 60) captures the radio trim in
-MANUAL or DAMPED and keeps it in RAM until restart. The two are grouped
-together as <strong>RATE + TRIM CAPTURE</strong>, because if you fly RATE you need Trim
-Capture so the radio trim is applied as a surface offset instead of a rotation
-command. <strong>TRADITIONAL</strong> is retired: its box is reserved and a leftover
-TRADITIONAL assignment is cleared when the configuration loads. See
-<a href="../../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
-<p>For <a href="../../../flight-modes/trim-capture/">Trim Capture</a>, the card's <strong>?</strong> help
-and the <strong>Add mode</strong> description explain the capture steps: arm in MANUAL or
-DAMPED, trim with the radio, keep the sticks still and hold the switch until
-captured. An in-flight capture stays in RAM until restart; the same switch
-used disarmed on the ground saves the trim to the settings.</p>
+<p>With no flight mode switch on, the aircraft flies
+<a href="../../../flight-modes/base-mode/">DAMPED</a>, which needs no assignment. Firmware
+0.0.47 also offered <strong>RATE</strong> (box 66) and <strong>TRIM CAPTURE</strong> (box 60), and older
+firmware <strong>TRADITIONAL</strong> (box 65). They are gone: the boxes stay reserved, and
+leftover assignments, and conditions linked to them, are cleared when the
+configuration loads.</p>
 <h2 id="ranges-and-links">Ranges and Links<a class="headerlink" href="#ranges-and-links" title="Permanent link">&para;</a></h2>
 <p>A mode activates from one of two kinds of assignment, and a single mode can
 have several of either:</p>
@@ -3896,7 +3832,7 @@ conditions are true, or when <em>at least one</em> OR condition is true.</p>
 Save.</p>
 <h2 id="choosing-a-training-mode">Choosing a training mode<a class="headerlink" href="#choosing-a-training-mode" title="Permanent link">&para;</a></h2>
 <p>Use <strong>ANGLE</strong> for stick-commanded attitude and a return toward level when the
-sticks are centered. Use <strong>TRAINER</strong> for rate control with pitch/bank
+sticks are centered. Use <strong>TRAINER</strong> for DAMPED flight with pitch/bank
 limits and no self-leveling. See <a href="../../../flight-modes/trainer/">Trainer Mode</a>
 for a comparison and setup instructions.</p>
 <p>TRAINER is available without Expert Mode in updated Configurators; older

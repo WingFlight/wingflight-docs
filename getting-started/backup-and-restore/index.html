@@ -1896,34 +1896,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2205,34 +2177,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2268,7 +2212,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3874,7 +3818,7 @@ is the easiest route around a firmware update:</p>
 <li>A backup made before MSP API 22.17 (the DAMPED base mode) is translated
   when restored. Base mode is forced to the new default <strong>DAMPED</strong>
   (<code>rate_default</code> is removed from the settings, and a <code>rate_default</code> line in
-  any backup is stripped); RATE is selected only by the RATE switch. An old
+  any backup is stripped). An old
   TRADITIONAL switch assignment (box 65) is dropped. Shape and Expo are
   folded into the shared cubic Expo, throws are set from the old full-stick
   travel, old F gains are converted to the 0-200% feedforward match, and
@@ -3891,6 +3835,11 @@ is the easiest route around a firmware update:</p>
   and again when the update finishes. In the CLI tab, loading a backup made
   on older firmware, or one that still contains the removed <code>rate_default</code>
   setting, shows the same warning before it is replayed.</li>
+<li>Lines for the removed RATE mode and Trim Capture are left out when a backup
+  is restored: the <code>aux</code> lines of boxes 60 and 66, <code>roll_rate_mode</code>,
+  <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code> and <code>trim_capture_roll</code>, <code>_pitch</code>,
+  <code>_yaw</code>. See
+  <a href="../upgrading-to-damped/#rate-mode-and-trim-capture-removed">RATE mode and Trim Capture removed</a>.</li>
 <li>If you replay a backup made before the 24-servo firmware (MSP API 22.16)
   by hand, it restores servos 1-8 with their settings, apart from the
   per-servo Rate, which no longer exists. Its lines for servo 9 and above are
@@ -3935,7 +3884,15 @@ fly wrong. Even after the Configurator's translation, check every setting
 before flying; setting the model up again with the Setup Wizard is safer.
 The radio's trim set-up has to change as well. See
 <a href="../upgrading-to-damped/">Upgrading to DAMPED</a> and
-<a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
+<a href="../../flight-modes/base-mode/">DAMPED</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Backups with RATE mode or Trim Capture</p>
+<p>Current firmware has neither. Before pasting a backup by hand, delete its
+<code>aux</code> lines for boxes 60 and 66 (also when they are the linked mode, the
+last number on the line), and the <code>*_rate_mode</code> and <code>trim_capture_*</code>
+settings. Left in, each gives a CLI error; an <code>aux</code> line like that
+clears its slot.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Backups from before MSP API 22.16</p>

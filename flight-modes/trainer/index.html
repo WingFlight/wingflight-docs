@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://doc.wingflight.org/flight-modes/trainer/">
       
       
-        <link rel="prev" href="../trim-capture/">
+        <link rel="prev" href="../tv-hold/">
       
       
         <link rel="next" href="../base-mode/">
@@ -1822,34 +1822,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2133,34 +2105,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -2296,7 +2240,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3907,24 +3851,24 @@
 
 
 <h1 id="trainer-mode">Trainer Mode<a class="headerlink" href="#trainer-mode" title="Permanent link">&para;</a></h1>
-<p>TRAINER provides <strong>rate control with pitch and bank angle limits</strong>, without
+<p>TRAINER provides <strong>DAMPED flight with pitch and bank angle limits</strong>, without
 self-leveling. It is the closest Wingflight equivalent to the behavior Spektrum
 calls SAFE Intermediate or Envelope mode. This is a behavioral comparison,
 not an implementation of Spektrum's proprietary controller.</p>
 <h2 id="flying-with-trainer">Flying with Trainer<a class="headerlink" href="#flying-with-trainer" title="Permanent link">&para;</a></h2>
-<p>Inside the configured limits, the sticks command rotation rate as in RATE
-flight. Use aileron to establish a bank, center it to stop
+<p>Inside the configured limits, the model flies as in
+<a href="../base-mode/">DAMPED</a>: the sticks move the surfaces through the throws. Use aileron to establish a bank, center it to stop
 commanding roll, and apply opposite aileron to roll out. Centering the sticks
 does not command wings-level flight or capture an ATT HOLD target.</p>
 <p>Near a limit, Trainer uses the current gyro rate to anticipate overshoot and
 intervenes against commands that would carry the aircraft farther out. If an
 angle is already beyond the limit, it commands a return toward the boundary.
 Pilot input that helps return remains available.</p>
-<p>Trainer uses the RATE PID controller. Each axis keeps its I-term decay
-while its rate command passes through unchanged, including stronger
-pilot input back into the envelope. I-term decay is suspended only on an
-axis whose command the limiter is changing, so it can sustain the correction
-at the limit.</p>
+<p>Trainer uses P on the error and the I-term only on an axis whose command the
+limiter is changing, so it can sustain the correction at the limit. Inside the
+limits, and for stronger pilot input back into the envelope, the axis flies
+DAMPED without an I-term. The <a href="../base-mode/#damped-lock">DAMPED lock</a> is off in
+Trainer.</p>
 <table>
 <thead>
 <tr>
@@ -3943,7 +3887,7 @@ at the limit.</p>
 </tr>
 <tr>
 <td>TRAINER</td>
-<td>Rate control inside the limits</td>
+<td>Moves the surfaces through the throws, as in DAMPED</td>
 <td>No deliberate self-leveling</td>
 <td>Intervenes near/beyond the configured limit</td>
 </tr>
@@ -4040,7 +3984,7 @@ output, so cutting throttle does not disable its limits during a glide.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../trim-capture/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Trim Capture">
+          <a href="../tv-hold/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Thrust Vector Attitude Hold">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4050,20 +3994,20 @@ output, so cutting throttle does not disable its limits during a glide.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Trim Capture
+                Thrust Vector Attitude Hold
               </div>
             </div>
           </a>
         
         
           
-          <a href="../base-mode/" class="md-footer__link md-footer__link--next" aria-label="Next: DAMPED and RATE">
+          <a href="../base-mode/" class="md-footer__link md-footer__link--next" aria-label="Next: DAMPED">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                DAMPED and RATE
+                DAMPED
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -1990,34 +1990,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2299,34 +2271,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2362,7 +2306,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -4138,11 +4082,11 @@ through the receiver.</p>
 </tr>
 <tr>
 <td>15. Mode switches</td>
-<td>Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both.</td>
+<td>Put ARM, and any other modes you want, on switches. Only ARM is required.</td>
 </tr>
 <tr>
 <td>16. Flying style</td>
-<td>Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from.</td>
+<td>Trainer, Sport or 3D: starting expo and stabilizer behaviour to tune from.</td>
 </tr>
 <tr>
 <td>17. Finish</td>
@@ -4150,10 +4094,6 @@ through the receiver.</p>
 </tr>
 </tbody>
 </table>
-<p>The Mode switches step groups <strong>RATE</strong> and <strong>TRIM CAPTURE</strong> together because
-RATE needs Trim Capture: capture the radio trim in MANUAL or DAMPED and RATE
-uses it as a surface offset instead of reading it as a rotation command. See
-<a href="../../flight-modes/trim-capture/">Trim Capture</a>.</p>
 <h2 id="servo-bus">Servo bus<a class="headerlink" href="#servo-bus" title="Permanent link">&para;</a></h2>
 <p>A flight controller has a fixed number of servo pins. Servos on an <strong>F.Bus</strong>
 or <strong>SBUS</strong> line plug into a serial port instead, which gives the model more
@@ -4248,7 +4188,7 @@ control, with the control as its source and a spare channel as its output.</p>
 <p>The Gain and lock step can put the
 <a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> on a knob, so you can
 set in flight how firmly DAMPED holds the attitude against gusts. It is shown
-only with firmware that has the lock, and does nothing in RATE.</p>
+only with firmware that has the lock.</p>
 <ul>
 <li>Fully down is off, centre is 50% and fully up is 100%. On <a href="../../flight-modes/base-mode/#damped-lock">firmware 0.0.47</a>, centre selects the saved strength.</li>
 <li>The knob controls lock strength across all PID profiles. The wizard leaves

@@ -2040,34 +2040,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2349,34 +2321,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2412,7 +2356,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -4151,6 +4095,11 @@ same airframe.</p>
 <p>The PID Gains table holds the actual per-axis P, I, D, F (Feedforward), and B
 (Boost) terms -- the static tune itself, as distinct from Master Gain below,
 which scales it live rather than editing it directly.</p>
+<p>In <a href="../../../flight-modes/base-mode/">DAMPED</a>, the base mode, only P and D act,
+and only to damp rotation. I acts in the modes that hold or level the model
+(<a href="../../../flight-modes/atthold/">Attitude Hold</a>,
+<a href="../../../flight-modes/trainer/">Trainer</a> at its limit, ANGLE, failsafe and the
+GPS modes), and F and B only in those that level it.</p>
 <p>Most people tune by feel in the air, not by reasoning about control theory,
 so here's what each one is actually doing to the way the plane flies rather
 than a textbook definition:</p>
@@ -4170,18 +4119,17 @@ than a textbook definition:</p>
   much and servos start to growl, buzz, or run hot -- D is by far the most
   noise-sensitive term, so if you're chasing heat/buzzing here, check
   <a href="../gyro/">Gyro</a> filtering first.</li>
-<li><strong>F</strong> is the feedforward match. In RATE it makes stick input feel instant
+<li><strong>F</strong> is the feedforward match. In ANGLE it makes stick input feel instant
   instead of rubbery -- it pushes toward where you're asking the plane to go
   the moment you move the stick, rather than waiting for it to fall behind
-  first. It is a percentage: at 100 the feedforward alone gives the throw at
-  the full-stick rate, and P and I correct the rest. Too little feels
+  first. See <a href="#f-and-the-base-mode">F and the base mode</a>. Too little feels
   delayed, and the plane keeps rotating briefly after you let go of the
   stick. Too much snaps past where you wanted and kicks back
   ("strikeback") as the stick returns to center.</li>
 <li><strong>B</strong> is a finishing touch on top of F, reacting to how <em>fast</em> you move
   the stick rather than how far. Too little and quick flicks feel
   soft/rounded; too much and quick flicks get twitchy, sharing D's noise
-  sensitivity. B acts in RATE only.</li>
+  sensitivity. B acts in ANGLE only, on roll and pitch.</li>
 </ul>
 <h3 id="f-and-the-base-mode">F and the base mode<a class="headerlink" href="#f-and-the-base-mode" title="Permanent link">&para;</a></h3>
 <p>F now means the feedforward match in percent, from <strong>0 to 200%</strong> (default
@@ -4189,17 +4137,18 @@ than a textbook definition:</p>
 clamped when the flight controller starts. The range applies in the
 Configurator, the CLI, the Lua scripts and in-flight adjustments. Thrust
 Vector F gains have their own range and meaning.</p>
-<p>In <strong>RATE</strong>, <code>Kf = F% × throw / full-stick rate</code>: at F = 100 the feedforward
-alone gives the throw at the full-stick rate, and P and I only correct what
-is left. This is why the 0% minimum is safe: in DAMPED and MANUAL the stick
+<p>F acts on roll and pitch in <strong>ANGLE</strong> and the modes that level with it
+(failsafe and the GPS modes): at F = 100 the feedforward alone gives the throw
+when the model is asked to turn as fast as these modes allow, and P and I only
+correct what is left. This is why the 0% minimum is safe: in DAMPED and MANUAL the stick
 reaches the surface through the <strong>throw</strong>, not through F.</p>
-<p>In <strong>DAMPED</strong> (the default base mode) and <strong>MANUAL</strong>, the stick moves the
+<p>In <strong>DAMPED</strong> (the base mode) and <strong>MANUAL</strong>, the stick moves the
 surface through the per-axis throw and the shared axis expo on the
-<a href="../rates/">Rates</a> tab. P, D, F, the master gain, gain curves and the rates do
-not change that travel. DAMPED adds the gyro's damping (P on the
+<a href="../rates/">Rates</a> tab. P, D, F, the master gain and gain curves do not change
+that travel. DAMPED adds the gyro's damping (P on the
 gyro plus D, capped by <a href="#axis-feel">gyro authority</a>) and has no I; MANUAL is
 the same stick path with no gyro at all. See
-<a href="../../../flight-modes/base-mode/">DAMPED and RATE</a> and
+<a href="../../../flight-modes/base-mode/">DAMPED</a> and
 <a href="../../../flight-modes/setup-gyro-off/">Passthrough and Manual</a>. Set each
 servo's full travel in
 <a href="../../../flight-modes/setup-gyro-off/#passthrough-set-your-throws-here">PASSTHROUGH</a>
@@ -4231,7 +4180,7 @@ first, then choose the axis throws.</p>
 </tr>
 <tr>
 <td>Stick input feels laggy or rubbery</td>
-<td>Raise F in RATE, or check the throws in DAMPED/MANUAL</td>
+<td>Check the <a href="../rates/#throws">throws</a> in DAMPED/MANUAL; raise F in ANGLE</td>
 </tr>
 <tr>
 <td>Keeps drifting/rotating a moment after you center the stick</td>
@@ -4336,11 +4285,11 @@ are there to avoid.</p>
 rudder authority and yaw stability vary more from airframe to airframe than
 aileron/elevator response typically does.</p>
 <p>F and B are split 65 / 35 to cut bounce-back at the end of a roll or loop.
-In RATE, F is the feedforward match: at 65 the feedforward alone gives 65%
-of the throw at the full-stick rate, while B only acts while the stick is
+They act in ANGLE and the modes that level with it: F gives the steady part of
+the surface movement, while B only acts while the stick is
 moving. B kicks the surface when the stick starts to move and kicks it the
 other way when the stick comes back to centre, which stops the rotation
-crisply. If the stick feels sluggish in RATE, raise F; if starts and stops
+crisply. If the stick feels sluggish in ANGLE, raise F; if starts and stops
 feel too sharp, lower B.</p>
 <p>In DAMPED and MANUAL, F does not set the stick's travel: the throws on the
 <a href="../rates/#throws">Rates</a> tab do. See <a href="#f-and-the-base-mode">F and the base mode</a>.</p>
@@ -4411,9 +4360,8 @@ usually used to reduce gain at high throttle. Because F is included, it also
 keeps the roll and pitch rate you get for a given stick the same at any
 throttle, not just the damping. Its gain curve, if any, is evaluated on
 throttle.</p>
-<p>To tune it, first set F so the model rolls at the commanded rate at low
-throttle. Then log a few rolls at high throttle and set the curve's
-high-throttle point to low-throttle rate ÷ high-throttle rate. For example,
+<p>To tune it, log a few full-stick rolls at low and at high throttle, and set
+the curve's high-throttle point to low-throttle rate ÷ high-throttle rate. For example,
 if the model rolls 1.7× faster at full throttle, set about 60%.</p>
 <p>Throttle and Speed together never scale the gains below 25%, so no curve can
 leave the surfaces without throw. MANUAL mode is not attenuated.</p>
@@ -4547,7 +4495,7 @@ roll I-Term Decay keeps rolls free.</p>
 much as a higher I gain would. Set I gain for how firmly a gust is
 corrected, then use I-Term Decay for how long the correction lasts. The ANGLE
 and ATT HOLD modes manage this themselves while they are
-holding, so I-Term Decay mainly shapes RATE flight.</p>
+holding, and DAMPED has no I-term, so I-Term Decay has no effect there.</p>
 <p>In the CLI this is <code>iterm_decay_time</code>.
 Its maximum bleed rate, I-Term Decay Max Rate (35°/s), stays under PID
 Settings in Expert Mode; leave it at the default.</p>
@@ -4569,7 +4517,7 @@ I-Term Relax alone doesn't remove the bounce-back.</p>
 <h2 id="axis-feel">Axis feel<a class="headerlink" href="#axis-feel" title="Permanent link">&para;</a></h2>
 <p>Axis feel holds the per-axis damping and I-term limits for the active PID
 profile. It needs firmware with MSP API 22.17. See
-<a href="../../../flight-modes/base-mode/">DAMPED and RATE</a> for how the base mode uses
+<a href="../../../flight-modes/base-mode/">DAMPED</a> for how the base mode uses
 them.</p>
 <table>
 <thead>
@@ -4594,16 +4542,10 @@ them.</p>
 <td>How fast this axis turns at full stick in DAMPED. The gyro and the DAMPED lock leave a steady rotation with the stick alone up to this rate. 0 is off: all rotation is damped. Shown on firmware that has it. See <a href="../../../flight-modes/base-mode/#damped-stick-rate">DAMPED stick rate</a> for how to set it.</td>
 </tr>
 <tr>
-<td><strong>RATE</strong></td>
-<td>On, Off</td>
-<td>On</td>
-<td>On: this axis flies RATE while the RATE switch is on. Off: it stays DAMPED, so the stick moves the surface directly and the gyro only damps, even while the other axes fly RATE. Shown on firmware that has it. See <a href="../../../flight-modes/base-mode/#rate-on-some-axes-only">RATE on some axes only</a>.</td>
-</tr>
-<tr>
 <td><strong>I-term stick limit [%]</strong></td>
 <td>0-100</td>
 <td>0</td>
-<td>Stick deflection in RATE beyond which I stops building. Accumulation fades out from half the limit and stops at the limit; 0 turns it off. I already held stays and decays normally. Ignored on roll and pitch while a leveling mode shapes the axis.</td>
+<td>Stick deflection beyond which I stops building. DAMPED has no I, so it only matters while ATT HOLD holds or TRAINER limits the axis. Accumulation fades out from half the limit and stops at the limit; 0 turns it off. I already held stays and decays normally. Ignored on roll and pitch while a leveling mode shapes the axis.</td>
 </tr>
 </tbody>
 </table>
@@ -4630,8 +4572,8 @@ the configuration, not the current position of the transmitter switch.</p>
   feedforward, so it follows the rest of the tune. Higher values level more
   slowly; 0 turns it off. It needs firmware with MSP API 22.13 or later.</li>
 </ul>
-<p>Angle mode never commands more roll or pitch rate than your rate profile's
-full-stick rate. When Angle mode, failsafe or a GPS mode takes over, the
+<p>Angle mode limits how fast it turns the model on roll and pitch
+(see <a href="../../../reference/cli-reference/#angle-turn-rate">the CLI reference</a>). When Angle mode, failsafe or a GPS mode takes over, the
 target starts at the model's current attitude and moves toward the stick angle
 at that same rate, so the model rolls level smoothly instead of snapping.</p>
 <p><a href="../../../flight-modes/atthold/">Attitude Hold</a> has its own Gain, Deadband and

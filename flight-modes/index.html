@@ -1822,34 +1822,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2194,34 +2166,6 @@
   
   
     <li class="md-nav__item">
-      <a href="trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="trainer/" class="md-nav__link">
         
   
@@ -2257,7 +2201,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3850,16 +3794,12 @@ helicopter-focused mode set.</p>
 <td>Independent attitude/heading hold on the Thrust Vector loop only, decoupled from the main surfaces</td>
 </tr>
 <tr>
-<td><a href="trim-capture/">Trim Capture</a></td>
-<td>Captures the radio trim in flight in MANUAL or DAMPED and keeps it in RAM until restart</td>
-</tr>
-<tr>
 <td><a href="trainer/">Trainer Mode</a></td>
-<td>Rate control with pitch/bank limits, without self-leveling</td>
+<td>DAMPED flight with pitch/bank limits, without self-leveling</td>
 </tr>
 <tr>
-<td><a href="base-mode/">DAMPED and RATE</a></td>
-<td>The base mode: DAMPED (default) moves the surfaces through the throws with the gyro only damping, and RATE commands a rotation rate</td>
+<td><a href="base-mode/">DAMPED</a></td>
+<td>The base mode: the stick moves the surfaces through the throws and the gyro only damps, with an optional light attitude lock</td>
 </tr>
 <tr>
 <td><a href="setup-gyro-off/">Passthrough and Manual</a></td>
@@ -3915,8 +3855,9 @@ Disarm after landing to restore ground behavior; landing while still armed
 does not automatically clear the flight state.</p>
 <p>This changes the flight evidence, not the controllers: ANGLE, Attitude
 Hold and TV hold retain their existing 25% correction before flight is
-detected. DAMPED and RATE control and MANUAL do not use this state.
-DAMPED and RATE stabilization is available before flight detection.</p>
+detected, and so does the <a href="base-mode/#damped-lock">DAMPED lock</a>. MANUAL and
+the damping in DAMPED do not use this state, so damping is available before
+flight detection.</p>
 <p>The thresholds need bench and flight validation. Hand movement following a
 stick command can imitate flight, while a launch without a qualifying command
 and response can remain undetected. Do not rely on this as a ground safety

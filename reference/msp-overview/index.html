@@ -1822,34 +1822,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2131,34 +2103,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2194,7 +2138,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3856,9 +3800,8 @@ Configurator and Lua suites from the same snapshot as the firmware. An older
 client that doesn't know 22.3 falls back to CLI-only mode.</p>
 <p>MSP API <strong>22.17</strong> adds <code>MSP2_WING_BASE_MODE_CONFIG</code> (0x5F3E, read the base
 mode settings and status) and <code>MSP2_WING_SET_BASE_MODE_CONFIG</code> (0x5F3F,
-write them; refused while armed), retires the TRADITIONAL mode in favour of
-RATE (box 66), and changes the F gain to 0–200%. See
-<a href="../../flight-modes/base-mode/">DAMPED and RATE</a>.</p>
+write them; refused while armed), retires the TRADITIONAL mode, and changes
+the F gain to 0–200%. See <a href="../../flight-modes/base-mode/">DAMPED</a>.</p>
 <p>Base-mode payload version 5 appends the
 <a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> settings (U8 strength,
 leak time, deadband, relax time) after the status byte.
@@ -3866,24 +3809,29 @@ leak time, deadband, relax time) after the status byte.
 Payload version 4 of <code>MSP2_WING_EFFECTIVE_PID_GAINS</code> appends one U8 after
 the speed attenuation fields. This is live lock strength in percent before
 ground scaling. The profile read still returns the stored strength.</p>
-<p><code>MSP2_WING_TRIM_CAPTURE</code> (0x5F40) reads the <a href="../../flight-modes/trim-capture/">Trim Capture</a>
-state, the saved trim, the trim in use and (from payload version 2) why the last
-request was refused or ended without a trim, and <code>MSP2_WING_SET_TRIM_CAPTURE</code>
-(0x5F41) starts a ground save (action 1) or clears the saved trim (action 2);
-both are refused while armed. They are additive, so the API version is
-unchanged.</p>
+<p>Firmware newer than 0.0.47 has no RATE mode, Trim Capture or Tune Advisor, at an
+unchanged API version, so a client tells by the offered modes: boxes 60 and 66
+are missing from <code>MSP_BOXIDS</code> and <code>MSP_BOXNAMES</code>.</p>
+<ul>
+<li><code>MSP2_WING_BASE_MODE_CONFIG</code> keeps its version and length. Its status and
+  per-axis RATE bytes are always 0, and the set message ignores the RATE byte.</li>
+<li><code>MSP2_WING_TRIM_CAPTURE</code> (0x5F40), <code>MSP2_WING_SET_TRIM_CAPTURE</code> (0x5F41),
+  <code>MSP2_WING_TUNE_ADVISOR</code> (0x5F18) and <code>MSP2_WING_TUNE_ADVISOR_CLEAR</code> (0x5F19)
+  answer with an error.</li>
+<li><code>MSP_SET_MODE_RANGE</code> refuses a mode the firmware does not have, and a
+  condition linked to one.</li>
+</ul>
 <p><a href="../../flight-modes/reverse-flight/">Bidirectional (4D) throttle</a> adds
 <code>MSP2_WING_REVERSE_FLIGHT_CONFIG</code> (0x5F42, read the settings),
 <code>MSP2_WING_SET_REVERSE_FLIGHT_CONFIG</code> (0x5F43, write them; refused while
 armed) and <code>MSP2_WING_REVERSE_FLIGHT_STATUS</code> (0x5F44, the live direction,
 thrust and gyro factors). <code>MSP2_WING_BASE_MODE_CONFIG</code> gets one byte appended
-after the DAMPED lock for the per-axis RATE switch, still as payload version 5,
-which the set message takes as an optional 14th byte. Firmware newer than 0.0.47
+after the DAMPED lock for the per-axis RATE switch (now unused, see above),
+still as payload version 5, which the set message takes as an optional 14th byte. Firmware newer than 0.0.47
 then appends three U16, the
 <a href="../../flight-modes/base-mode/#damped-stick-rate">DAMPED stick rate</a> of roll, pitch
 and yaw in °/s, also as version 5, and the set message takes 20 bytes with them.
-Trim Capture gets reason 12 (not flying forward). Arming disable
-flag 14 is now <code>NO_ARM_SWITCH</code>.</p>
+Arming disable flag 14 is now <code>NO_ARM_SWITCH</code>.</p>
 <p>Commands for features that were removed (VTX, camera control, the
 rangefinder and the servo trims) are gone too, so <code>MSP_SONAR_ALTITUDE</code>,
 <code>MSP_SERVO_TRIM</code> and the others now answer as unsupported instead of

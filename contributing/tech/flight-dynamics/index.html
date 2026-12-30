@@ -1822,34 +1822,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2131,34 +2103,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2194,7 +2138,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3723,10 +3667,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-base-modes-damped-and-rate-base_modec-setpointc-pidc" class="md-nav__link">
+  <a href="#23-base-mode-damped-setpointc-pidc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.3 Base modes: DAMPED and RATE — base_mode.c, setpoint.c, pid.c
+        2.3 Base mode: DAMPED — setpoint.c, pid.c
       
     </span>
   </a>
@@ -3811,10 +3755,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#211-servo-output-and-trim-servosc-trim_capturec-setpointc-pidc-rcc" class="md-nav__link">
+  <a href="#211-servo-output-and-trim-servosc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.11 Servo output and trim — servos.c, trim_capture.c, setpoint.c, pid.c, rc.c
+        2.11 Servo output and trim — servos.c
       
     </span>
   </a>
@@ -4183,10 +4127,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-base-modes-damped-and-rate-base_modec-setpointc-pidc" class="md-nav__link">
+  <a href="#23-base-mode-damped-setpointc-pidc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.3 Base modes: DAMPED and RATE — base_mode.c, setpoint.c, pid.c
+        2.3 Base mode: DAMPED — setpoint.c, pid.c
       
     </span>
   </a>
@@ -4271,10 +4215,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#211-servo-output-and-trim-servosc-trim_capturec-setpointc-pidc-rcc" class="md-nav__link">
+  <a href="#211-servo-output-and-trim-servosc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.11 Servo output and trim — servos.c, trim_capture.c, setpoint.c, pid.c, rc.c
+        2.11 Servo output and trim — servos.c
       
     </span>
   </a>
@@ -4515,18 +4459,19 @@
                               ▼
         setpoint.c: airborne update ─► yaw sign ─► PT3 smoothing ─► yaw dynamic range
                     ─► response/accel limit ─► sp.deflection
-                         ├─► FF boost ─► rates curve (shared expo) ─► sp.setpoint  (RATE stick)
+                         ├─► FF boost ─► rates curve (shared expo) ─► sp.setpoint  (rate command)
                          └─► shared expo ─► getThrowSetpoint()                  (DAMPED stick)
                               │
                               ▼
-        pid.c pidApplySetpoint(): base mode blend (RATE sp.setpoint / DAMPED throw),
+        pid.c pidApplySetpoint(): stick path blend (leveling sp.setpoint / DAMPED throw),
           then leveling / hold layers: first match wins
            ANGLE|GPS_RESCUE|FAILSAFE|LOITER|RTH → leveling.c angleModeApply
            ATTHOLD → atthold.c → hold_engine.c
            TRAINER → acroTrainerApply
                               │
                               ▼
-        pid.c mode 1: RATE/leveling/hold: P, I, D, F, B on the rate error
+        pid.c mode 1: leveling: P, I, D, F, B on the rate error
+                      holding / limiting: P, I, D on the error, F = throw
                       DAMPED: P + D on the gyro only (capped by gyro_authority),
                               F = throw, no I, B off
         tv_pid.c (optional, independent loop, reuses the final main setpoint)
@@ -4539,18 +4484,19 @@
 <h3 id="mode-arbitration">Mode arbitration<a class="headerlink" href="#mode-arbitration" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/fc/core.c">core.c</a> <code>processRxModes()</code> picks one leveling-family mode from the BOX switches. Priority: <strong>ATTHOLD &gt; ANGLE &gt; TRAINER</strong>; the winner clears the others' flags, so with ANGLE and ATTHOLD both switched on, ATTHOLD runs and <code>ANGLE_MODE</code> is off.</p>
 <p>Separately, the "safety" set (<code>ANGLE | GPS_RESCUE | FAILSAFE | LOITER | RTH</code>) preempts ATTHOLD inside <code>pidApplySetpoint()</code>. GPS rescue, loiter and RTH are set from their own switches and are not cleared by the chain above, so they do preempt a hold. <code>core.c</code> then feeds the hold <code>mode &amp;&amp; !safetyLevelingActive</code>, so the hold re-captures a fresh target when the safety mode releases.</p>
-<p>Base mode is separate: <code>base_mode.c</code> sets <code>RATE_MODE</code> from the RATE switch;
-see §2.3. <code>PASSTHROUGH</code>
+<p>With none of these on, the base mode is DAMPED; see §2.3. <code>PASSTHROUGH</code>
 and <code>MANUAL</code> are independent flags, not part of the leveling chain.
-<code>TRADITIONAL</code> is retired: box 65 and bit 14 stay reserved, and a leftover
-switch assignment is cleared when the configuration loads.</p>
+<code>TRADITIONAL</code> (box 65, bit 14), <code>RATE</code> (box 66, bit 15) and <code>TRIM CAPTURE</code>
+(box 60, bit 11) are removed: their IDs stay reserved, and leftover switch
+assignments and conditions linked to them are cleared when the configuration
+loads.</p>
 <hr />
 <h2 id="2-subsystems-what-they-do-and-why">2. Subsystems: what they do and why<a class="headerlink" href="#2-subsystems-what-they-do-and-why" title="Permanent link">&para;</a></h2>
 <h3 id="21-setpoint-shaping-setpointc">2.1 Setpoint shaping — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/setpoint.c">setpoint.c</a><a class="headerlink" href="#21-setpoint-shaping-setpointc" title="Permanent link">&para;</a></h3>
-<p>Order of operations: airborne update, yaw negation, PT3 smoothing (cutoff derived from measured RX frame interval), yaw dynamic deadband/ceiling, response-time and acceleration limit (→ <code>sp.deflection</code>). From <code>sp.deflection</code> the path splits: feed-forward "boost" and the rates curve produce <code>sp.setpoint</code> for RATE, while the shared cubic expo and the axis throw produce <code>sp.throwSetpoint</code> for DAMPED (and <code>getManualDeflection()</code> for MANUAL).</p>
+<p>Order of operations: airborne update, yaw negation, PT3 smoothing (cutoff derived from measured RX frame interval), yaw dynamic deadband/ceiling, response-time and acceleration limit (→ <code>sp.deflection</code>). From <code>sp.deflection</code> the path splits: feed-forward "boost" and the rates curve produce <code>sp.setpoint</code>, the rate command, while the shared cubic expo and the axis throw produce <code>sp.throwSetpoint</code> for DAMPED (and <code>getManualDeflection()</code> for MANUAL).</p>
 <ul>
 <li><strong>Stick curves.</strong> <code>controlRateConfig_t.rcRates[3]</code> is Rate % (1-200, 100 % = 500 °/s at full stick); the UI clients show and edit it as full-stick °/s (Rate % × 5). <code>applyWingflightRates()</code> multiplies the shaped stick by <code>rcRates[axis] * 5</code>, then clamps to <code>SETPOINT_RATE_LIMIT</code>. <code>rcExpo[3]</code> (0-100 %) is one cubic expo, <code>x(1-e) + x^3 e</code>, used by both the rate curve (<code>applyWingflightRates()</code>) and the throw path (<code>applyThrowExpo()</code>). There is no separate Shape curve.</li>
-<li><strong>Two outputs on purpose.</strong> <code>sp.deflection</code> (before boost and curve) feeds the leveling/hold layers, the DAMPED/MANUAL throw path and MANUAL. <code>sp.setpoint</code> (after) feeds RATE. The boost exists only to sharpen the gyro loop's target; it has no meaning for a mode that skips the gyro loop. Commit <code>062e79151</code>: reusing the boosted setpoint for MANUAL made fast stick moves saturate early "and felt like passthrough".</li>
+<li><strong>Two outputs on purpose.</strong> <code>sp.deflection</code> (before boost and curve) feeds the leveling/hold layers, the DAMPED/MANUAL throw path and MANUAL. <code>sp.setpoint</code> (after) is the rate command. The boost exists only to sharpen the gyro loop's target; it has no meaning for a mode that skips the gyro loop. Commit <code>062e79151</code>: reusing the boosted setpoint for MANUAL made fast stick moves saturate early "and felt like passthrough".</li>
 <li><strong>Throw path.</strong> <code>throwConfig_t</code> holds <code>stick_throw[3]</code> per rate profile (defaults 41/33/30); the shape comes from the shared <code>rcExpo[3]</code> (defaults 30/30/30). <code>getStickThrow()</code> is <code>stick_throw</code> as a fraction (10-100%); <code>applyThrowExpo()</code> applies the same cubic expo as the rates curve. <code>getThrowSetpoint()</code> scales the throw shape to the profile's full-stick rate (<code>getSetpointFullRate()</code>, floored at 10 °/s), so it is a rate-like setpoint that the F-term turns back into the throw with <code>Kf = throw / fullRate</code>. No gain, F or rate changes the surface travel it gives.</li>
 <li><strong>Smoothing tied to the RX frame rate.</strong> Inherited from Rotorflight; it removes stair-stepping from 50–150 Hz link updates without a fixed lag.</li>
 </ul>
@@ -4568,7 +4514,7 @@ switch assignment is cleared when the configuration loads.</p>
 <tr>
 <td>P</td>
 <td><code>Kp · masterGain · gainCurve · TPA · SPA · crossAxisRelax · snapRelaxP · (pWeight · setpoint + (1 − pWeight) · commandedRate − gyro)</code></td>
-<td><code>pWeight</code> is 1 in RATE, leveling, an ATT HOLD axis that is holding and TRAINER while limiting; 0 in DAMPED, so P only acts on the gyro, less the commanded rotation (below; 0 by default).</td>
+<td><code>pWeight</code> is 1 in leveling (roll and pitch), an ATT HOLD axis that is holding and TRAINER while limiting; 0 in DAMPED, so P only acts on the gyro, less the commanded rotation (below; 0 by default).</td>
 </tr>
 <tr>
 <td>I</td>
@@ -4583,19 +4529,19 @@ switch assignment is cleared when the configuration loads.</p>
 <tr>
 <td>F</td>
 <td><code>Kf · TPA · SPA · setpoint</code></td>
-<td><code>Kf = throw / fullRate · (1 + (F%/100 − 1) · rateBlend)</code>. In RATE <code>Kf = F%/100 · throw / fullRate</code>: at F = 100 the feedforward alone gives the throw at the full-stick rate. Default F = 65. In DAMPED <code>Kf = throw / fullRate</code>, so F gives exactly the throw and the F gain does not change stick travel.</td>
+<td><code>Kf = throw / fullRate · (1 + (F%/100 − 1) · rateBlend)</code>. Under leveling (<code>rateBlend</code> 1) <code>Kf = F%/100 · throw / fullRate</code>: at F = 100 the feedforward alone gives the throw at the full-stick rate. Default F = 65. In DAMPED, ATT HOLD and TRAINER <code>Kf = throw / fullRate</code>, so F gives exactly the throw and the F gain does not change stick travel.</td>
 </tr>
 <tr>
 <td>B</td>
 <td><code>Kb · TPA · SPA · rateBlend · d/dt(rateSetpoint)</code></td>
-<td>FF boost, RATE only: default B = 35, so stick starts and stops get a kick that cuts bounce-back. Off in DAMPED. <code>rateSetpoint</code> swaps the throw path back to the rate path while the modes blend, so changing mode adds no derivative kick.</td>
+<td>FF boost, leveling only (roll and pitch): default B = 35. Off in DAMPED, so yaw F, B and <code>setpoint_boost_gain</code> do nothing for the surfaces. <code>rateSetpoint</code> swaps the throw path back to the rate path while the modes blend, so changing mode adds no derivative kick.</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Gyro authority.</strong> In DAMPED, P and D feedback together are capped at
 <code>gyro_authority</code> (5-100% of full surface travel, default 40%). The allowed
 share is <code>gyroAuthority + (1 − gyroAuthority) · pWeight</code>, so the cap lifts as
-<code>pWeight</code> rises: RATE, leveling and a holding axis have full authority.</p>
+<code>pWeight</code> rises: leveling and a holding axis have full authority.</p>
 <p><strong>Commanded rotation.</strong> With <code>damped_stick_rate</code> set, <code>updateCommandedRate()</code> low-passes
 the filtered gyro with a 0.2 s time constant and clamps the filter state between 0 and
 <code>damped_stick_rate · applyThrowExpo(stick)</code>, in the aircraft's frame. P in DAMPED acts on
@@ -4603,7 +4549,8 @@ the gyro minus that rate. Because the state itself is clamped, centring the stic
 full damping in the same loop, and because it is smoothed, a wobble is still damped both
 ways. It fades out over 0.15 s in the leveling modes, on yaw too, and with the size of the
 reverse flight factor. D is untouched.</p>
-<p><strong>I-term stick limit.</strong> With <code>iterm_stick_limit</code> (0-100%, default 0 = off),
+<p><strong>I-term stick limit.</strong> DAMPED has no I, so this only acts on an axis ATT HOLD holds or
+TRAINER limits. With <code>iterm_stick_limit</code> (0-100%, default 0 = off),
 the I-term accumulation factor is 1 up to half the limit, falls linearly to 0
 at the limit, and stays 0 beyond it. I already held is kept and decays
 normally. The limit is ignored on roll and pitch while a leveling mode shapes
@@ -4648,28 +4595,31 @@ pitch, P 190 / I 45 on yaw, from <a href="https://github.com/WingFlight/wingflig
 <li><strong>Anti-windup:</strong> accumulation stops only when the mixer input for that axis is saturated <em>and</em> the error would push further into saturation (<code>pidAxisSaturated</code>). Servo travel clipping also raises saturation (<code>mixerSaturateServoOutput</code>), so trim-induced clipping is covered.</li>
 <li><strong><code>rotateAxisError()</code>:</strong> rotates roll/pitch <code>axisError</code> by the yaw gyro so a stored error stays fixed in the earth-ish frame during a yaw rotation. Physically correct for a knife-edge or hover, harmless in cruise.</li>
 <li><strong>I-term decay policy</strong> (the most-edited rule in this file):</li>
-<li>Per-axis <code>iterm_decay_time</code>, default <code>60,60,60</code> (0.01 s units, range 1-100, no 0 = off) → decay rate 100/60 s⁻¹, i.e. τ ≈ 0.6 s, capped at 35 °/s. Plain RATE flight bleeds I at this rate; DAMPED has no I and clears it once its weight reaches 0.</li>
+<li>Per-axis <code>iterm_decay_time</code>, default <code>60,60,60</code> (0.01 s units, range 1-100, no 0 = off) → decay rate 100/60 s⁻¹, i.e. τ ≈ 0.6 s, capped at 35 °/s. DAMPED has no I and clears it once its weight reaches 0.</li>
 <li><strong>Suspended</strong> on roll/pitch while any of ANGLE/GPS-rescue/failsafe/loiter/RTH/TRAINER shapes the setpoint. Reason (commit <code>8a2b5233c</code>): the decay was inherited from the helicopter lineage to stop servo creep, but it "quietly erod[es] exactly the sustained I-term those layers need … felt like the correction giving up after a couple of seconds".</li>
 <li><strong>Slowed to 10%</strong> (τ ≈ 6 s, 3.5 °/s) on an ATTHOLD axis that is holding (<code>QUATHOLD_HOLD_I_DECAY_SCALE</code>), except for 3 s after a stall re-capture, when it runs at full rate (see §2.6). Reason (commit <code>10bf9b81d</code>): with no bleed, stale I "parks the surfaces off-centre forever" at zero error and zero motion, e.g. on the bench. A real steady disturbance is still held because the outer loop re-grows the I it needs.</li>
-<li><strong>Unchanged (full rate)</strong> for an axis that is free-tracking or settling inside a hold mode. Commit <code>92c9de190</code>: it is plain rate flight, so it should not carry stale I from an earlier manoeuvre into the next hold.</li>
+<li><strong>Unchanged (full rate)</strong> for an axis that is free-tracking or settling inside a hold mode. Commit <code>92c9de190</code>: it is plain flight, so it should not carry stale I from an earlier manoeuvre into the next hold.</li>
 <li><strong>Gyro overflow</strong> (<code>gyroOverflowDetected()</code>): <code>pidReset()</code> zeros all PID state and outputs until the gyro has read sane values for 50 ms. Protects against "yaw spin to the moon" after a crash-level over-range.</li>
 </ul>
 <p><strong>Mode 0</strong> (<code>pid_mode</code> ≠ 1) outputs F only: a stick-proportional command with no stabilization. In DAMPED <code>Kf = throw / fullRate</code>, so it is the throw itself.</p>
-<h3 id="23-base-modes-damped-and-rate-base_modec-setpointc-pidc">2.3 Base modes: DAMPED and RATE — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/base_mode.c">base_mode.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/setpoint.c">setpoint.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/pid.c">pid.c</a><a class="headerlink" href="#23-base-modes-damped-and-rate-base_modec-setpointc-pidc" title="Permanent link">&para;</a></h3>
-<p>The base mode is what the aircraft flies with no MANUAL, PASSTHROUGH or leveling mode active. <code>base_mode.c</code> selects it each RX frame: <code>RATE_MODE</code> (box 66, flight mode bit 15) is on when the RATE switch is on. With <code>RATE_MODE</code> off the base mode is DAMPED.</p>
+<h3 id="23-base-mode-damped-setpointc-pidc">2.3 Base mode: DAMPED — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/setpoint.c">setpoint.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/pid.c">pid.c</a><a class="headerlink" href="#23-base-mode-damped-setpointc-pidc" title="Permanent link">&para;</a></h3>
+<p>The base mode is what the aircraft flies with no MANUAL, PASSTHROUGH or leveling mode active. DAMPED is the only one. The rate loop remains underneath the leveling modes.</p>
 <ul>
 <li><strong>DAMPED.</strong> The stick setpoint is <code>getThrowSetpoint()</code> (see §2.1). <code>pidApplySetpoint()</code> blends it with <code>getSetpoint()</code> using <code>rateBlend</code>. P uses <code>pWeight = 0</code>, so it acts on the gyro rate only; D is gyro-only; <code>iWeight = 0</code>, so there is no I and <code>axisError</code> is cleared once the weight fades out; B is off. F with <code>Kf = throw / fullRate</code> turns the throw setpoint back into the throw, so the stick travel is <code>stick_throw · applyThrowExpo()</code> whatever the gains, F or rates; TPA and SPA still scale the surface command. <code>gyro_authority</code> caps P + D to that share of full travel, so the gyro damps rotation without taking the stick's travel.</li>
-<li><strong>RATE.</strong> The stick setpoint is <code>getSetpoint()</code>, <code>pWeight</code> and <code>iWeight</code> are 1, F uses <code>Kf = F%/100 · throw / fullRate</code> (F gain 0-200%, default 65; loaded values above 200 clamped), B acts on the rate setpoint, and the gyro authority cap lifts with <code>pWeight</code> to full authority. P, I, D, F and B then close the rate loop as in §2.2. There is no flap interlock or flap-channel detection: flaps are a mixer offset in both base modes. In RATE a deployed flap's pitching moment is a persistent rate error, so I absorbs part of it up to the point where its decay (<code>iterm_decay_time</code>, default 0.60 s, with the <code>iterm_decay_limit</code> cap) balances the accumulation, bounded by <code>error_limit</code> — it settles rather than winds up, and bleeds out after retraction. Correctly tuned flap-to-elevator compensation removes the moment in the mixer before the loop sees it; an uncompensated deployment leaves a steady rate error for the pilot to correct with the stick.</li>
-<li><strong>Weights and fades.</strong> <code>updateBaseModeWeights()</code> fades <code>rateBlend</code>, <code>pWeight</code> and <code>iWeight</code> linearly over <code>P_WEIGHT_FADE_TIME</code> (0.15 s), so a mode or profile change does not step the surface. <code>pidRateAxis()</code> drives <code>rateBlend</code>: true in RATE and on roll/pitch under ANGLE, GPS rescue, failsafe, LOITER and RTH. <code>pidClosedLoopTarget()</code> drives <code>pWeight</code>/<code>iWeight</code>: true where <code>pidRateAxis()</code> is true, an ATT HOLD axis that is holding, and TRAINER while it limits. Once <code>iWeight</code> reaches 0, <code>axisError</code> is cleared, so a later RATE or hold starts from zero.</li>
+<li><strong>The rate loop under leveling.</strong> On roll and pitch under ANGLE, GPS rescue, failsafe, LOITER and RTH the setpoint is the leveling loop's rate command, <code>pWeight</code> and <code>iWeight</code> are 1, F uses <code>Kf = F%/100 · throw / fullRate</code> (F gain 0-200%, default 65; loaded values above 200 clamped), B acts on the rate setpoint, and the gyro authority cap lifts with <code>pWeight</code> to full authority. P, I, D, F and B then close the rate loop as in §2.2.</li>
+<li><strong>The Rate setting</strong> (<code>roll_rc_rate</code>, <code>pitch_rc_rate</code>, <code>yaw_rc_rate</code>: percent, 100 = 500 °/s; default 50/40/30) no longer sets how the model answers the stick in DAMPED. It cancels out of the DAMPED surface travel. It caps the target slew and the rate command of ANGLE and the modes that level with it, sets <code>fullRate</code> in <code>Kf</code>, and scales the stick for the thrust vector loop. The defaults suit nearly every model, so the Configurator and the radio scripts hide it and it is changed in the CLI.</li>
+<li><strong>Flaps</strong> are a mixer offset. There is no flap interlock or flap-channel detection.</li>
+<li><strong>Weights and fades.</strong> <code>updateBaseModeWeights()</code> fades <code>rateBlend</code>, <code>pWeight</code> and <code>iWeight</code> linearly over <code>P_WEIGHT_FADE_TIME</code> (0.15 s), so a mode or profile change does not step the surface. <code>pidRateAxis()</code> drives <code>rateBlend</code>: true on roll/pitch under ANGLE, GPS rescue, failsafe, LOITER and RTH. <code>pidClosedLoopTarget()</code> drives <code>pWeight</code>/<code>iWeight</code>: true where <code>pidRateAxis()</code> is true, an ATT HOLD axis that is holding, and TRAINER while it limits. Once <code>iWeight</code> reaches 0, <code>axisError</code> is cleared, so a later leveling mode or hold starts from zero.</li>
 <li><strong>DAMPED lock</strong> (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/damped_lock.c">damped_lock.c</a>). The filtered body gyro advances a rotation-vector error using inverse aircraft and forward stick increments. Project both rates off the released vertical and clamp each stick component to actual motion before following it. The followed increment is <code>(1 − authority) · gyro + authority · commandedRate</code>; the clamp also admits the commanded rate, without its vertical part, as far as the 0.2 s average of the actual non-heading motion goes. Without the first part a wobble on a commanded roll is rectified into error; without the second a banked turn held with elevator is resisted. Remove the remaining heading twist about <code>rMat[2]</code>, fading release near vertical. Leak the shortest error per axis, relax faster with reduced authority, saturation or ground state, then bound the vector to 60 degrees. The capped tanh surface term follows throttle and speed attenuation independently of master gain. Its 0.3 s mode fade covers all axes. Prop-hang release reduces roll authority. See <a href="../../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> for capture and adjustment behaviour.</li>
 <li><strong>TRADITIONAL is retired.</strong> Box 65 and flight mode bit 14 stay reserved, and a leftover switch assignment is cleared when the configuration loads.</li>
-<li><strong>Tune Advisor</strong> only measures in RATE (<code>RATE_MODE</code>); DAMPED has no rate command for it to measure.</li>
+<li><strong>Tune Advisor</strong> measured the RATE stick command and is compiled out (<code>USE_TUNE_ADVISOR</code>); DAMPED has no rate command for it to measure.</li>
+<li><strong>Prop-hang relax</strong> only runs in DAMPED, where it releases the roll axis of the DAMPED lock. Its I handling acts only while it fades out into a mode with I.</li>
 </ul>
 <h3 id="24-passthrough-and-manual-mixerc-setpointc">2.4 PASSTHROUGH and MANUAL — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/mixer.c">mixer.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/setpoint.c">setpoint.c</a><a class="headerlink" href="#24-passthrough-and-manual-mixerc-setpointc" title="Permanent link">&para;</a></h3>
 <p>Two distinct modes since commit <code>621dd3712</code>:</p>
 <ul>
 <li><strong>PASSTHROUGH</strong> replaces the stabilized mixer inputs with raw RC channels. No rates, no expo, no PID. Takes priority over MANUAL. TV stabilized inputs are zeroed because no raw channel maps to them. This is the "bail-out" mode.</li>
-<li><strong>MANUAL</strong> uses the DAMPED throw path without the gyro correction: output = <code>getManualDeflection()</code> = <code>stick_throw · (applyThrowExpo(sp.deflection) + applyThrowExpo(sp.trimDeflection))</code>, clamped ±1. The second term is the captured Trim Capture offset (§2.11), so radio trim still moves the surfaces in MANUAL. It is built from the pre-boost <code>sp.deflection</code> (smoothing, yaw range and response limit applied), so the setpoint boost does not saturate it. TPA and SPA are not applied. Before <a href="https://github.com/WingFlight/wingflight-firmware/pull/311">firmware#311</a> MANUAL was <code>Kf · applyRatesCurve(sp.deflection)</code> with a 30% full-stick floor (<code>MANUAL_MIN_THROW</code>, <a href="https://github.com/WingFlight/wingflight-firmware/pull/181">firmware#181</a>); the throw settings now set its travel directly, independent of F and the rates. See finding <strong>M-3</strong>.</li>
+<li><strong>MANUAL</strong> uses the DAMPED throw path without the gyro correction: output = <code>getManualDeflection()</code> = <code>stick_throw · applyThrowExpo(sp.deflection)</code>. It is built from the pre-boost <code>sp.deflection</code> (smoothing, yaw range and response limit applied), so the setpoint boost does not saturate it. TPA and SPA are not applied. Before <a href="https://github.com/WingFlight/wingflight-firmware/pull/311">firmware#311</a> MANUAL was <code>Kf · applyRatesCurve(sp.deflection)</code> with a 30% full-stick floor (<code>MANUAL_MIN_THROW</code>, <a href="https://github.com/WingFlight/wingflight-firmware/pull/181">firmware#181</a>); the throw settings now set its travel directly, independent of F and the rates. See finding <strong>M-3</strong>.</li>
 <li><strong>I held while bypassed.</strong> While PASSTHROUGH or MANUAL drives the surfaces (<code>mixerStabilizationBypassed()</code>, false once failsafe is active), the PID does not integrate I; decay still runs. The gyro is not tracking the setpoint then, so I used to wind up and bump the aircraft on switching back.</li>
 </ul>
 <h3 id="25-angle-levelingc">2.5 ANGLE — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/leveling.c">leveling.c</a><a class="headerlink" href="#25-angle-levelingc" title="Permanent link">&para;</a></h3>
@@ -4709,9 +4659,10 @@ roll and pitch limits to both TRAINER and ANGLE (including consumers of
 U8 fields are appended to <code>MSP_PID_PROFILE</code>/<code>MSP_SET_PID_PROFILE</code> in order:
 ANGLE roll, ANGLE pitch, TRAINER roll, TRAINER pitch. Old writes leave them intact;
 PID profile copy/reset includes this array. CLI uses its own profile stride.</p>
-<p>Trainer retains RATE-mode I-term decay on each axis whose command passes
-through unchanged, including helping input back into the envelope. Decay is
-suspended only while the limiter changes that axis's rate command. The limit
+<p>Trainer flies DAMPED, without I, on each axis whose command passes through
+unchanged, including helping input back into the envelope. P on the error and I
+are on, and I decay is suspended, only while the limiter changes that axis's
+command. The limit
 extension does not change self-leveling gains or the prediction algorithm. Its envelope is a control objective; finite
 control authority and the body-rate-based Euler prediction can still permit
 overshoot. It does not measure angle of attack or provide stall protection.</p>
@@ -4726,7 +4677,7 @@ overshoot. It does not measure angle of attack or provide stall protection.</p>
 <li><strong>Saturation flags</strong> last <code>MIXER_SATURATION_TIME</code> (5) ticks and gate the PID's anti-windup.</li>
 <li><strong>Overrides and wiggle</strong> apply only while disarmed.</li>
 </ul>
-<h3 id="211-servo-output-and-trim-servosc-trim_capturec-setpointc-pidc-rcc">2.11 Servo output and trim — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/servos.c">servos.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/trim_capture.c">trim_capture.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/setpoint.c">setpoint.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/pid.c">pid.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/fc/rc.c">rc.c</a><a class="headerlink" href="#211-servo-output-and-trim-servosc-trim_capturec-setpointc-pidc-rcc" title="Permanent link">&para;</a></h3>
+<h3 id="211-servo-output-and-trim-servosc">2.11 Servo output and trim — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/servos.c">servos.c</a><a class="headerlink" href="#211-servo-output-and-trim-servosc" title="Permanent link">&para;</a></h3>
 <p>Order: mixer output → geometry correction → <strong>balance curve</strong> → speed limit → reverse → <code>rpos</code>/<code>rneg</code> scale → travel limit → <code>mid</code>.</p>
 <ul>
 <li>
@@ -4736,8 +4687,7 @@ overshoot. It does not measure angle of attack or provide stall protection.</p>
 <p><strong>Balance curve</strong> (commit <code>aa362d09a</code>): a small additive delta so two servos on one surface can be matched across the throw, the same idea as ETHOS "Balance channels". Additive, not a reshape, so an unconfigured curve is a zero delta.</p>
 </li>
 <li><strong>No saved or per-servo trim.</strong> The saved/runtime servo trim settings, the trim monitor, the Servo Trim adjustments, the <code>servo trim</code> CLI command and the <code>MSP_SERVO_TRIM</code> / <code>MSP2_WING_SET_SERVO_TRIM</code> messages were removed. <code>servoUpdate()</code> has no trim stage, so trim never changes <code>mid</code> or the min/max end stops. Adjustment IDs 89-91, <code>PG_SERVO_TRIMS</code> and those MSP IDs stay reserved and are not reused. The trim-monitor bits in System Config (23-28) are spare.</li>
-<li><strong>Trim Capture is an AegisV2-style radio trim take-over</strong> (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/trim_capture.c">trim_capture.c</a>). Once per RX frame, after the mode and arming state are updated, it looks for the <code>BOXTRIMCAPTURE</code> switch to have been off for 0.2 s and then on for 1.0 s, with the aircraft armed, airborne, receiving signal and in MANUAL or DAMPED (not RATE, ANGLE, ATTHOLD, TRAINER, PASSTHROUGH, GPS modes or failsafe). The capture then needs the roll, pitch and yaw channels still within 10 µs for 1.0 s; any movement restarts the window, and the request fails if it is not done within 5 s. The mean channel offset from <code>rc_center</code> is taken per axis; a capture beyond 0.30 of full deflection on any axis is refused. Offsets are stored in RAM only (cleared by a restart; never saved to EEPROM), replace the previous capture, and are reported as 0 idle / 1 capturing / 2 captured in System Status bits 22-23 for 3 s after a capture.</li>
-<li><strong>How the captured trim reaches the surfaces.</strong> <code>rc.c</code> turns the captured offset into <code>rc.trimDeflection</code>; <code>getRcControlDeflection()</code> subtracts it, and the control law uses that (<code>setpointUpdate()</code>, <code>airborneUpdate()</code>, Tune Advisor, snap relax, I-term stick limit, gain curve position) so radio trim is not seen as a stick command -- in RATE it is not a rotation command. <code>setpointUpdate()</code> subtracts the offset after smoothing, so <code>sp.deflection</code> and the setpoint are the pilot's stick alone, and <code>getTrimSurfaceOffset()</code> (<code>stick_throw · expo(trim)</code>, using the shared axis expo) is added to the PID output in <code>pidApplyMode0()</code> and <code>pidApplyMode1()</code> (scaled by TPA/SPA in mode 1) as a surface offset, so RATE keeps the trimmed surface while its control law sees a centred stick; leveling and hold modes still close their loop on top of it. <code>getManualDeflection()</code> adds the trim as a second throw term; PASSTHROUGH sends the raw RC channels unchanged. The radio's own trim therefore still moves the surfaces in MANUAL and DAMPED, and in those two modes a capture does not itself change where the surfaces sit because the radio trim was already reaching them.</li>
+<li><strong>Radio trim is part of the stick.</strong> It moves the surfaces through the throw in DAMPED and MANUAL. ANGLE, ATT HOLD and the thrust vector loop read an offset beyond the stick deadband as stick input; the per-axis deadbands or a mechanical trim deal with that.</li>
 </ul>
 <h3 id="212-throttle-governor-motors-governorc-motorsc">2.12 Throttle, governor, motors — <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/governor.c">governor.c</a>, <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/motors.c">motors.c</a><a class="headerlink" href="#212-throttle-governor-motors-governorc-motorsc" title="Permanent link">&para;</a></h3>
 <p>Throttle goes <code>getThrottle()</code> → <code>governorApply()</code> → mixer M1 → <code>motorUpdate()</code>. The governor has four modes (off, RPM idle-hold, fixed throttle, RPM range) plus an RPM max limiter. Notable decisions:</p>
@@ -5029,6 +4979,12 @@ bench/flight validation of the initial thresholds remains required.</p>
 <td>Per-axis <code>damped_stick_rate</code> (default 0, off): P in DAMPED and the lock leave sustained rotation with the stick alone up to that rate; three U16 appended to base-mode payload version 5; <code>PG_STICK_RATE_CONFIG</code> (1033)</td>
 <td>Logs: damping took back 26-42 % of the roll throw at small sticks and 16-27 % at full stick, and the lock pushed against small commanded rolls. Chosen over closing the gyro authority cap at large sticks (firmware#327), which only helped past 60 % stick. Based on log replay; not flown when merged</td>
 </tr>
+<tr>
+<td>2026-12-30</td>
+<td><a href="https://github.com/WingFlight/wingflight-firmware/pull/342">firmware#342</a></td>
+<td>Remove RATE mode (box 66, bit 15), its per-axis switches and Trim Capture (box 60, bit 11, PG 1031, <code>0x5F40</code>/<code>0x5F41</code>); IDs stay reserved, base-mode payload keeps its layout; Tune Advisor compiled out</td>
+<td>DAMPED with the DAMPED lock replaces it for every model, and one base mode is simpler to set up. Trim Capture existed only to keep the radio trim out of the RATE command</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -5058,7 +5014,7 @@ The boost was added to <code>getThrottle()</code> unconditionally, up to <code>t
 <p><strong>M-2. Loiter direction was inverted. Fixed (#139).</strong> Clockwise added +90° to the <em>bearing to the target</em>, so an aircraft south of the target (bearing 0°) was sent east (90°), which is counter-clockwise, and <code>nav_loiter_direction = CW</code> orbited CCW and vice versa. Clockwise keeps the target on the right, so it is now −90°, with fixture tests on all four sides of the target for both directions. Anyone who set the opposite value as a workaround has to set it back.
 <em>Still open:</em> the orbit has no radial correction, so it circles at whatever radius it entered, and it steers on GPS course over ground, which is undefined at low groundspeed.</p>
 <p><strong>M-3. MANUAL authority was coupled to F and to the rate profile. Fixed (<a href="https://github.com/WingFlight/wingflight-firmware/pull/181">firmware#181</a>), then decoupled (<a href="https://github.com/WingFlight/wingflight-firmware/pull/311">firmware#311</a>).</strong>
-MANUAL's output was <code>Kf · rate</code>. At F=100 a 400 °/s rate was full travel (then-default F=75: 533 °/s); at <code>F=0</code> MANUAL output <strong>nothing</strong>, and a milder rate profile gave proportionally less throw. That was intended (commit <code>a40c7860a</code>), but MANUAL is the fallback a pilot reaches for when the stabilized loop is misbehaving, and a tuning choice made for the PID (lower F, lower rates) silently shrank it. The F-gain floor (<code>PID_F_GAIN_MIN</code> = 50, <a href="https://github.com/WingFlight/wingflight-firmware/pull/164">firmware#164</a>) covered F only: at the default 250 °/s it gave 31% travel, and an <code>rc_rate</code> adjustment down to 1 (5 °/s) still left under 1%. #181 floored full-stick throw at 30% (<code>MANUAL_MIN_THROW</code>), with the stick shape still taken from the rates/expo curve. #311 removed the coupling entirely: MANUAL is now <code>throw</code> × the shared axis expo, independent of F and the rates, and <code>MANUAL_MIN_THROW</code> is gone. F is now 0–200% (default 65, <code>PID_F_GAIN_MIN</code> = 0), a feedforward match: in RATE <code>Kf = F%/100 · throw / full-stick rate</code>.</p>
+MANUAL's output was <code>Kf · rate</code>. At F=100 a 400 °/s rate was full travel (then-default F=75: 533 °/s); at <code>F=0</code> MANUAL output <strong>nothing</strong>, and a milder rate profile gave proportionally less throw. That was intended (commit <code>a40c7860a</code>), but MANUAL is the fallback a pilot reaches for when the stabilized loop is misbehaving, and a tuning choice made for the PID (lower F, lower rates) silently shrank it. The F-gain floor (<code>PID_F_GAIN_MIN</code> = 50, <a href="https://github.com/WingFlight/wingflight-firmware/pull/164">firmware#164</a>) covered F only: at the default 250 °/s it gave 31% travel, and an <code>rc_rate</code> adjustment down to 1 (5 °/s) still left under 1%. #181 floored full-stick throw at 30% (<code>MANUAL_MIN_THROW</code>), with the stick shape still taken from the rates/expo curve. #311 removed the coupling entirely: MANUAL is now <code>throw</code> × the shared axis expo, independent of F and the rates, and <code>MANUAL_MIN_THROW</code> is gone. F is now 0–200% (default 65, <code>PID_F_GAIN_MIN</code> = 0), a feedforward match: under leveling <code>Kf = F%/100 · throw / full-stick rate</code>.</p>
 <p><strong>M-4. No guard against NaN/Inf at the servo boundary. Fixed (<a href="https://github.com/WingFlight/wingflight-firmware/pull/145">firmware#145</a>).</strong> <code>servoUpdate()</code> and the mixer input and output stages now replace a non-finite value with centre/zero and count it as saturation. The original finding follows.
 <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/servos.c#L370">servos.c:370</a> writes <code>lrintf(pos · resolution)</code> straight to the timer compare register. <code>limitTravel</code> uses <code>&gt;</code>/<code>&lt;</code>, which are false for NaN, so a NaN from any upstream source would pass through as an undefined integer. I found no unguarded divide today (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/fc/rc.c#L235">rc.c:235</a> <code>range = deflection − deadband</code> would divide by zero only if the config allowed deadband ≥ deflection). One <code>isfinite</code> check in <code>servoUpdate()</code> and in <code>mixerUpdate()</code> closes it.</p>
 <p><strong>M-5. Attitude estimator assumes the accelerometer reads gravity.</strong> <em>Needs flight data.</em>
@@ -5076,7 +5032,7 @@ MANUAL's output was <code>Kf · rate</code>. At F=100 a 400 °/s rate was full t
 <li><strong>L-7. MANUAL and PASSTHROUGH bypass mixer input limits. Kept and documented</strong> in <a href="../../../flight-modes/setup-gyro-off/">Passthrough and Manual</a> (<a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/mixer.c#L309">mixer.c:309–330</a>). Intentional for bail-out; note that a tightened <code>min/max</code> on a stabilized input does not apply in those modes.</li>
 <li><strong>L-8. TV loop I-decay ignores leveling modes. Fixed (<a href="https://github.com/WingFlight/wingflight-firmware/pull/285">firmware#285</a>).</strong> The TV loop now suspends decay under the same leveling modes as the main loop, when airborne. The main loop suspends decay under ANGLE/RTH; the TV loop only slows it under its own hold. In ANGLE mode the two loops therefore bleed I differently.</li>
 <li><strong>L-9. Hold stall re-capture is silent to the pilot. Partly addressed (#118).</strong> After 3 s pinned above 5° error the target ratchets to the current attitude with no beep or OSD cue. A genuine slow disturbance (cross-wind hover) could be walked off target this way without the pilot knowing. It is now visible in a Blackbox log: set the debug mode to <code>ATTHOLD</code> (or <code>TVHOLD</code>) and read <code>debug[1..6]</code> -- attitude error (°x10), stall timer (ms, fires at 3000), I-bleed timer (ms), re-capture count (all axes), last re-captured axis (-1 none) and a tracking bitmask (roll 1, pitch 2, yaw 4; bit 8 marks a lost target since API 22.17). <code>debug[0]</code> is the setpoint or rate as before, and the per-axis fields follow <code>debug_axis</code>. A step in the count is a re-capture. There is still no audible cue.</li>
-<li><strong>L-10. Auto trim captured whatever the sticks and stabilization were doing</strong> during its 2 s window. Replaced by TRIM CAPTURE, the AegisV2-style radio trim capture (§2.11): it records the radio channel offsets with the sticks still and refuses more than 30% stick travel, so it captures the pilot's trim rather than the stick or stabilizer output.</li>
+<li><strong>L-10. Auto trim captured whatever the sticks and stabilization were doing</strong> during its 2 s window. Replaced by TRIM CAPTURE, which recorded the radio channel offsets with the sticks still and refused more than 30% stick travel. TRIM CAPTURE was later removed with RATE mode.</li>
 <li><strong>L-11. First IMU update integrates over a huge <code>dt</code>.</strong> <a href="https://github.com/WingFlight/wingflight-firmware/blob/master/src/main/flight/imu.c#L460">imu.c:460</a> initialises <code>previousIMUUpdateTime</code> to 0, so the first step is seconds long. Inherited from Betaflight and converges quickly on the bench; noted because it happens once per boot.</li>
 <li><strong>L-12. SmartFuel sag compensation used the wrong load. Fixed (#121).</strong> It added voltage in proportion to the combined roll and pitch control demand (<code>getCyclicDeflection()</code>), inherited from the helicopter firmware, and only when <code>isAirborne()</code> was true. It now follows the averaged motor outputs, so it tracks current, runs whenever the motor is working, and does nothing on a model with no motor.</li>
 </ul>
@@ -5092,7 +5048,7 @@ MANUAL's output was <code>Kf · rate</code>. At F=100 a 400 °/s rate was full t
 <p>Dynamic notch and RPM filters, gyro/accelerometer drivers and calibration, <code>logic_condition.c</code>, <code>wiggle.c</code>, blackbox, MSP and CLI plumbing. The pilot-facing docs in <code>docs/</code> were audited separately.</p>
 <hr />
 <h2 id="5-test-coverage-and-verification-plan">5. Test coverage and verification plan<a class="headerlink" href="#5-test-coverage-and-verification-plan" title="Permanent link">&para;</a></h2>
-<p>Unit tests exist for PID, setpoint, curves, maths, the acro trainer, base mode, throws, the DAMPED/RATE fades and the hold engine's lost-target handling (<a href="https://github.com/WingFlight/wingflight-firmware/pull/311">firmware#311</a>). The tests for the mixer, IMU and failsafe are present but <strong>disabled</strong> (<code>flight_mixer_unittest.cc.txt</code>, <code>flight_imu_unittest.cc.txt</code>, <code>flight_failsafe_unittest.cc.txt</code>). The airborne detector now has 15 focused tests, and the trainer/leveling suite has 30 tests covering independent limits, limiter-dependent I-term state, and the ANGLE engagement ramp, rate cap and damping. There are still no tests for ATTHOLD, the TV loop, servos, the Trim Capture take-over or nav. Unit coverage does not replace bench/flight validation.</p>
+<p>Unit tests exist for PID, setpoint, curves, maths, the acro trainer, throws, the DAMPED fades and the hold engine's lost-target handling (<a href="https://github.com/WingFlight/wingflight-firmware/pull/311">firmware#311</a>). The tests for the mixer, IMU and failsafe are present but <strong>disabled</strong> (<code>flight_mixer_unittest.cc.txt</code>, <code>flight_imu_unittest.cc.txt</code>, <code>flight_failsafe_unittest.cc.txt</code>). The airborne detector now has 15 focused tests, and the trainer/leveling suite has 30 tests covering independent limits, limiter-dependent I-term state, and the ANGLE engagement ramp, rate cap and damping. There are still no tests for ATTHOLD, the TV loop, servos or nav. Unit coverage does not replace bench/flight validation.</p>
 <p>Suggested order, cheapest and highest-value first:</p>
 <ol>
 <li><strong>Signs (H-3, M-2). Both fixed, both unit-tested.</strong> <code>updateGpsNav()</code> now has fixtures for aircraft south/north/east/west of target for CW and CCW (M-2), and above/below target altitude (H-3). Still open: one SITL or bench confirmation of the actual pitch response, which was not done as part of either fix.</li>

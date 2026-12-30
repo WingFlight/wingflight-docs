@@ -1822,34 +1822,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2136,34 +2108,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../trainer/" class="md-nav__link">
         
   
@@ -2199,7 +2143,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -2481,10 +2425,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#base-modes-and-other-modes" class="md-nav__link">
+  <a href="#damped-and-other-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Base modes and other modes
+        DAMPED and other modes
       
     </span>
   </a>
@@ -3892,10 +3836,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#base-modes-and-other-modes" class="md-nav__link">
+  <a href="#damped-and-other-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Base modes and other modes
+        DAMPED and other modes
       
     </span>
   </a>
@@ -3992,7 +3936,7 @@ Take the propeller off for every first test, and be ready to disarm.</p>
 <p>The Configurator's Setup Wizard covers this: choose bidirectional throttle in
 the Motor step, check the ESC neutral and the reverse spin there, set up the
 gimbal in the Gimbal step, and pick the 4D flying style. The wizard asks for
-RATE and THRUST VECTOR as modes. The settings are also on the
+THRUST VECTOR as a mode when the model has a gimbal. The settings are also on the
 <a href="../../configurator/tabs/receiver/#throttle-mode">Receiver</a> tab, which shows
 the live direction, thrust and gyro factors while you move the stick.</p>
 <ol>
@@ -4008,10 +3952,10 @@ the live direction, thrust and gyro factors while you move the stick.</p>
 <li>Under <strong>Reversal per Axis</strong>, choose what happens to each axis in reverse
    (see below). The defaults suit a model whose surfaces sit in the free
    airflow.</li>
-<li>Assign an ARM switch, and a <a href="../base-mode/">RATE</a> switch. Without RATE the
-   model flies DAMPED: the gyro only damps, and nothing holds the attitude
-   while it flies backwards. To have RATE always on, assign it over the whole
-   range of a channel.</li>
+<li>Assign an ARM switch.</li>
+<li>The model flies <a href="../base-mode/">DAMPED</a>: the gyro only damps, and by itself
+   nothing holds the attitude while it flies backwards. Turn on the
+   <a href="../base-mode/#damped-lock">DAMPED lock</a> if you want it held.</li>
 </ol>
 <p>To arm, the throttle must be at mid stick, inside the deadband.</p>
 <h2 id="how-it-reverses">How it reverses<a class="headerlink" href="#how-it-reverses" title="Permanent link">&para;</a></h2>
@@ -4067,20 +4011,18 @@ turn it off.</p>
 <code>reverse_yaw_stick</code> set to <strong>ON</strong>, the stick on that axis turns round at the
 same moment as its gyro, so the model answers that stick the same way in
 both directions.</p>
-<h2 id="base-modes-and-other-modes">Base modes and other modes<a class="headerlink" href="#base-modes-and-other-modes" title="Permanent link">&para;</a></h2>
+<h2 id="damped-and-other-modes">DAMPED and other modes<a class="headerlink" href="#damped-and-other-modes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>DAMPED:</strong> the stick flies the throw in both directions. The
   <a href="../base-mode/#damped-lock">DAMPED lock</a> reverses and fades with the gyro.</li>
-<li><strong>RATE:</strong> the rate loop keeps its I-term through the handover and starts each
-  direction from the trim it last learned in that direction. These trims are
-  cleared on the ground.</li>
+<li><strong>Modes with an I-term</strong>, such as ANGLE and ATT HOLD, keep it through the
+  handover and start each direction from the trim they last learned in that
+  direction. These trims are cleared on the ground.</li>
 <li><strong>MANUAL:</strong> the same stick travel without the gyro. With bidirectional
   throttle and THRUST VECTOR on, MANUAL also drives the gimbal from the stick.</li>
 <li><strong>PASSTHROUGH:</strong> unchanged.</li>
 <li><strong><a href="../prop-hang-relax/">Prop-Hang Relax</a></strong> also detects the tail-up hang on
   reverse thrust.</li>
-<li><strong><a href="../trim-capture/">Trim Capture</a></strong> in flight works only while flying
-  forward.</li>
 </ul>
 <h2 id="arming-and-safety">Arming and safety<a class="headerlink" href="#arming-and-safety" title="Permanent link">&para;</a></h2>
 <ul>

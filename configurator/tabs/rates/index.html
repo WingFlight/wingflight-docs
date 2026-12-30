@@ -1185,10 +1185,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#set-rates-and-expo-in-wingflight-not-on-the-radio" class="md-nav__link">
+  <a href="#set-throws-and-expo-in-wingflight-not-on-the-radio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set rates and expo in Wingflight, not on the radio
+        Set throws and expo in Wingflight, not on the radio
       
     </span>
   </a>
@@ -1196,15 +1196,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rate-and-expo" class="md-nav__link">
+  <a href="#throws" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rate and Expo
+        Throws
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Rate and Expo">
+    <nav class="md-nav" aria-label="Throws">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1220,17 +1220,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#throws" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Throws
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1935,34 +1924,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../ethos-suite/tune-advisor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tune Advisor
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../ethos-suite/setup/" class="md-nav__link">
         
   
@@ -2244,34 +2205,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../flight-modes/trim-capture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trim Capture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../flight-modes/trainer/" class="md-nav__link">
         
   
@@ -2307,7 +2240,7 @@
   <span class="md-ellipsis">
     
   
-    DAMPED and RATE
+    DAMPED
   
 
     
@@ -3843,10 +3776,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#set-rates-and-expo-in-wingflight-not-on-the-radio" class="md-nav__link">
+  <a href="#set-throws-and-expo-in-wingflight-not-on-the-radio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set rates and expo in Wingflight, not on the radio
+        Set throws and expo in Wingflight, not on the radio
       
     </span>
   </a>
@@ -3854,15 +3787,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rate-and-expo" class="md-nav__link">
+  <a href="#throws" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rate and Expo
+        Throws
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Rate and Expo">
+    <nav class="md-nav" aria-label="Throws">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3878,17 +3811,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#throws" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Throws
-      
-    </span>
-  </a>
   
 </li>
       
@@ -3929,52 +3851,55 @@
 
 
 <h1 id="rates">Rates<a class="headerlink" href="#rates" title="Permanent link">&para;</a></h1>
-<p>The Rates tab configures the controller-side stick response: the Rate,
-Expo and DAMPED and MANUAL throws. All rates, expo and throws are set here
+<p>The Rates tab sets how far the sticks move the surfaces: a <strong>Throw</strong> and an
+<strong>Expo</strong> for roll, pitch and yaw, used in DAMPED and MANUAL. They are set here
 on the flight controller, not in the radio's channel mixer.</p>
 <p><img alt="Rates tab" src="../../../assets/images/configurator-rates.png" /></p>
-<p>Rates are independent of PID tuning (<a href="../profiles/">Profiles</a>) -- rates
-shape <em>stick input</em>, while profiles control how well the aircraft <em>tracks</em>
-whatever attitude that input commands.</p>
+<p>They are independent of PID tuning (<a href="../profiles/">Profiles</a>): the PID gains do
+not change how far the stick moves a surface.</p>
 <p>Like PID profiles, up to six rate profiles can be stored and switched
 between from the profile tabs at the top of the page, and copied from one
-to another -- the live curve chart and 3D preview update immediately so you
-can compare a change before committing to it.</p>
-<h2 id="set-rates-and-expo-in-wingflight-not-on-the-radio">Set rates and expo in Wingflight, not on the radio<a class="headerlink" href="#set-rates-and-expo-in-wingflight-not-on-the-radio" title="Permanent link">&para;</a></h2>
+to another -- the live curve chart updates immediately so you can compare a
+change before committing to it.</p>
+<h2 id="set-throws-and-expo-in-wingflight-not-on-the-radio">Set throws and expo in Wingflight, not on the radio<a class="headerlink" href="#set-throws-and-expo-in-wingflight-not-on-the-radio" title="Permanent link">&para;</a></h2>
 <p>Leave the transmitter's roll, pitch and yaw channels linear: 100% weight,
 no dual rates, no expo and no custom curves. The radio is for channel
-endpoints, reversing and trims; Wingflight applies the stick shaping.</p>
-<p>This works the same whether you fly DAMPED, RATE, or switch between them.
-The radio always sends the same flat stick channels, and the RATE switch
-only changes how the flight controller interprets them. Shaping the stick
-in the radio would stack a second curve on top of the controller's and make
-the numbers here (and in the Ethos Lua pages) inaccurate.</p>
-<p>For RATE, trim with the radio and use
-<a href="../../../flight-modes/trim-capture/">Trim Capture</a> so the trim is applied as
-a surface offset rather than as a rotation command.</p>
-<h2 id="rate-and-expo">Rate and Expo<a class="headerlink" href="#rate-and-expo" title="Permanent link">&para;</a></h2>
-<p>These values shape the stick path. <strong>Rate</strong> sets the full-stick rotation
-rate in RATE and the maximum rate ANGLE, and the modes that level with it,
-can command on roll and pitch, so it still matters when RATE is not selected.
-<strong>Expo</strong> is shared by the RATE curve and the DAMPED/MANUAL throw path.</p>
-<p>Each axis (Roll, Pitch, Yaw) has two values:</p>
-<ul>
-<li><strong>Rate [°/s]</strong> sets your top speed: the rotation rate at full stick in
-  degrees per second, from 5 to 1000 °/s in 5 °/s steps (default 250 roll,
-  200 pitch, 150 yaw). The firmware stores it as Rate % (1-200%,
-  100% = 500 °/s), and the Configurator, Ethos Lua page and EdgeTX Lua page
-  all show and edit the full-stick °/s. Raise it for a faster, more
-  aerobatic top end; lower it for a calmer ceiling on how fast the aircraft
-  can rotate no matter how hard you throw the stick. An <strong>Active</strong> badge
-  appears on the Rate row while RATE mode is active.</li>
-<li><strong>Expo [%]</strong> softens the response right around center, for finer small
-  corrections, without touching your top speed. At 0% Expo, the response
-  is a dead straight line from center to max. Raising Expo bends more of
-  the stick's throw into that straight line's shadow near center (gentler
-  small inputs) while still reaching the same rate at full deflection. The
-  same cubic expo shapes the throw path in DAMPED and MANUAL, so one expo
-  per axis sets the feel in every mode.</li>
-</ul>
+endpoints, reversing and trims; Wingflight applies the stick shaping. Shaping
+the stick in the radio would stack a second curve on top of the controller's
+and make the numbers here (and in the Lua pages) inaccurate.</p>
+<h2 id="throws">Throws<a class="headerlink" href="#throws" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Range</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Throw [%]</strong></td>
+<td>10-100</td>
+<td>41 roll, 33 pitch, 30 yaw</td>
+<td>Full-stick surface travel in DAMPED and MANUAL, as a percentage of the PASSTHROUGH throw</td>
+</tr>
+<tr>
+<td><strong>Expo [%]</strong></td>
+<td>0-100</td>
+<td>30</td>
+<td>Softens the response around center without changing the full-stick travel. 0 is a straight line</td>
+</tr>
+</tbody>
+</table>
+<p>Set each servo's full travel in
+<a href="../../../flight-modes/setup-gyro-off/#passthrough-set-your-throws-here">PASSTHROUGH</a>
+first, then choose the axis throws here. See
+<a href="../../../flight-modes/base-mode/">DAMPED</a> for how the base mode uses them.</p>
+<p>The firmware clamps values to the ranges above, applies changes straight away,
+and refuses a save while the model is armed. The throws need firmware with MSP
+API 22.17; with older firmware the tab shows the rate settings that firmware
+uses instead.</p>
 <h3 id="quick-troubleshooting">Quick troubleshooting<a class="headerlink" href="#quick-troubleshooting" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3985,12 +3910,12 @@ can command on roll and pitch, so it still matters when RATE is not selected.
 </thead>
 <tbody>
 <tr>
-<td>Not enough punch, too slow to snap into a hard maneuver at full stick</td>
-<td>Raise Rate</td>
+<td>Not enough punch, too slow to snap into a hard maneuver at full stick in DAMPED or MANUAL</td>
+<td>Raise Throw</td>
 </tr>
 <tr>
 <td>Uncontrollable/overshoots on big stick inputs, feels dangerous at full deflection</td>
-<td>Lower Rate</td>
+<td>Lower Throw</td>
 </tr>
 <tr>
 <td>Small corrections near center feel too sensitive or nervous</td>
@@ -4002,41 +3927,6 @@ can command on roll and pitch, so it still matters when RATE is not selected.
 </tr>
 </tbody>
 </table>
-<h2 id="throws">Throws<a class="headerlink" href="#throws" title="Permanent link">&para;</a></h2>
-<p>The <strong>Throws</strong> table below the rates sets the stick throw for the active
-rate profile, in both <strong>DAMPED</strong> (the default base mode) and <strong>MANUAL</strong>.
-The throw is shaped by the shared axis <strong>Expo</strong> above. See
-<a href="../../../flight-modes/base-mode/">DAMPED and RATE</a> for how the base mode
-uses them.</p>
-<table>
-<thead>
-<tr>
-<th>Column</th>
-<th>Range</th>
-<th>Default</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Throw [%]</strong></td>
-<td>10-100</td>
-<td>41 roll, 33 pitch, 30 yaw</td>
-<td>Full-stick surface travel, as a percentage of the PASSTHROUGH throw</td>
-</tr>
-</tbody>
-</table>
-<p>The throws belong to the active rate profile, like the rate and expo above.
-In DAMPED and MANUAL the stick moves the surface through the throw, shaped
-by the shared axis expo, and the PID gains do not change that travel; in
-RATE the same throw sets the feedforward match, so at <strong>F = 100</strong> the
-feedforward alone gives the throw at full-stick rate. Because the expo is
-shared, changing it affects both RATE and the DAMPED/MANUAL stick feel. Set
-each servo's full travel in PASSTHROUGH first, then choose the axis throws
-here.</p>
-<p>This table needs firmware with MSP API 22.17. The firmware clamps values to
-the ranges above, applies changes straight away, and refuses a save while the
-model is armed.</p>
 <h2 id="dynamics-expert-mode">Dynamics (expert mode)<a class="headerlink" href="#dynamics-expert-mode" title="Permanent link">&para;</a></h2>
 <p>A few extra per-axis shaping options live under Dynamics, hidden unless
 expert mode is on:</p>
@@ -4045,16 +3935,16 @@ expert mode is on:</p>
   setpoint -- larger values add more smoothing (and more perceived lag), 0
   disables it. Useful for a twitchy transmitter/stick or a deliberately
   softer, more scale-like feel.</li>
-<li><strong>Setpoint Boost Gain/Cutoff</strong> sharpens the RATE stick path for a snappier
-  feel, boosting it based on how fast the stick itself is moving. It does not
-  affect DAMPED or MANUAL. This is a different mechanism from the <strong>B</strong>
+<li><strong>Setpoint Boost Gain/Cutoff</strong> sharpened the stick in RATE mode, which
+  current firmware no longer has. It does not affect DAMPED or MANUAL. This is
+  a different mechanism from the <strong>B</strong>
   (Boost) column in <a href="../profiles/#pid-gains">PID Gains</a> -- this one reshapes
   the stick signal itself, per rate profile, before it ever reaches the PID
   loop, rather than boosting Feedforward inside the PID loop.</li>
 <li><strong>Dynamic Ceiling Gain</strong> (Yaw) reduces how much stick travel is needed to
-  reach max yaw rate while the stick is moving rapidly toward full
+  reach full yaw while the stick is moving rapidly toward full
   deflection -- useful for making a fast full-stick yaw flick reliably hit
-  max rate.</li>
+  full travel.</li>
 <li><strong>Dynamic Deadband Gain/Filter</strong> (Yaw) temporarily widens the yaw
   deadband while the stick is moving rapidly back through center, to
   smooth out an unwanted wobble on a fast-centering yaw input.</li>
