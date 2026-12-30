@@ -53,14 +53,9 @@ through the receiver.
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
 | 14. Gain and lock | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre is 50 %, fully up is 100 %. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches) and [Lock knob](#lock-knob). |
-| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. RATE and TRIM CAPTURE are grouped together; if you fly RATE, assign both. |
-| 16. Flying style | Trainer, Sport, 3D or XA: starting rates and stabilizer behaviour to tune from. |
+| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. |
+| 16. Flying style | Trainer, Sport, 3D or XA: starting throws, expo and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
-
-The Mode switches step groups **RATE** and **TRIM CAPTURE** together because
-RATE needs Trim Capture: capture the radio trim in MANUAL or DAMPED and RATE
-uses it as a surface offset instead of reading it as a rotation command. See
-[Trim Capture](../flight-modes/trim-capture.md).
 
 ## Servo bus
 
@@ -175,7 +170,7 @@ control, with the control as its source and a spare channel as its output.
 The Gain and lock step can put the
 [DAMPED lock](../flight-modes/base-mode.md#damped-lock) on a knob, so you can
 set in flight how firmly DAMPED holds the attitude against gusts. It is shown
-only with firmware that has the lock, and does nothing in RATE.
+only with firmware that has the lock.
 
 - Fully down is off, centre is 50% and fully up is 100%. On [firmware 0.0.47](../flight-modes/base-mode.md#damped-lock), centre selects the saved strength.
 - The knob controls lock strength across all PID profiles. The wizard leaves

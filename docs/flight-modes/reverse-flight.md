@@ -33,7 +33,7 @@ an existing setup.
 The Configurator's Setup Wizard covers this: choose bidirectional throttle in
 the Motor step, check the ESC neutral and the reverse spin there, set up the
 gimbal in the Gimbal step, and pick the 4D flying style. The wizard asks for
-RATE and THRUST VECTOR as modes. The settings are also on the
+THRUST VECTOR as a mode when the model has a gimbal. The settings are also on the
 [Receiver](../configurator/tabs/receiver.md#throttle-mode) tab, which shows
 the live direction, thrust and gyro factors while you move the stick.
 
@@ -49,10 +49,10 @@ the live direction, thrust and gyro factors while you move the stick.
 4. Under **Reversal per Axis**, choose what happens to each axis in reverse
    (see below). The defaults suit a model whose surfaces sit in the free
    airflow.
-5. Assign an ARM switch, and a [RATE](base-mode.md) switch. Without RATE the
-   model flies DAMPED: the gyro only damps, and nothing holds the attitude
-   while it flies backwards. To have RATE always on, assign it over the whole
-   range of a channel.
+5. Assign an ARM switch.
+6. The model flies [DAMPED](base-mode.md): the gyro only damps, and by itself
+   nothing holds the attitude while it flies backwards. Turn on the
+   [DAMPED lock](base-mode.md#damped-lock) if you want it held.
 
 To arm, the throttle must be at mid stick, inside the deadband.
 
@@ -99,20 +99,18 @@ turn it off.
 same moment as its gyro, so the model answers that stick the same way in
 both directions.
 
-## Base modes and other modes
+## DAMPED and other modes
 
 - **DAMPED:** the stick flies the throw in both directions. The
   [DAMPED lock](base-mode.md#damped-lock) reverses and fades with the gyro.
-- **RATE:** the rate loop keeps its I-term through the handover and starts each
-  direction from the trim it last learned in that direction. These trims are
-  cleared on the ground.
+- **Modes with an I-term**, such as ANGLE and ATT HOLD, keep it through the
+  handover and start each direction from the trim they last learned in that
+  direction. These trims are cleared on the ground.
 - **MANUAL:** the same stick travel without the gyro. With bidirectional
   throttle and THRUST VECTOR on, MANUAL also drives the gimbal from the stick.
 - **PASSTHROUGH:** unchanged.
 - **[Prop-Hang Relax](prop-hang-relax.md)** also detects the tail-up hang on
   reverse thrust.
-- **[Trim Capture](trim-capture.md)** in flight works only while flying
-  forward.
 
 ## Arming and safety
 

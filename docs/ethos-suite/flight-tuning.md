@@ -1,7 +1,7 @@
 # Flight Tuning
 
 **Flight Tuning** holds the settings you change most at the field: PIDs,
-rates and how the model feels. The pages are the same settings as the
+throws and how the model feels. The pages are the same settings as the
 Configurator's, so each section below links to the Configurator page that
 explains them.
 
@@ -27,15 +27,13 @@ See [Profiles: PID Gains](../configurator/tabs/profiles.md#pid-gains).
 
 ## Rates
 
-Throw, Rate and Expo for each axis, for the active rate profile (the title
-shows its number). Rate is shown in full-stick °/s (5-1000 in 5 °/s steps)
-and stored as Rate %; Expo is shared by the throw and the rate. The Throw row
-is hidden when the firmware does not support the base mode config.
+Throw and Expo for each axis, for the active rate profile (the title shows its
+number). On firmware older than MSP API 22.17 the page shows Rate instead of
+Throw.
 
 ![Rates page](../assets/images/ethos-suite/rates.png)
 
-See [Rates](../configurator/tabs/rates.md#rate-and-expo) and
-[Rates: Throws](../configurator/tabs/rates.md#throws).
+See [Rates: Throws](../configurator/tabs/rates.md#throws).
 
 ## Flight Feel
 
@@ -53,8 +51,8 @@ See [Profiles: Flight Feel](../configurator/tabs/profiles.md#flight-feel).
 ### Axis Feel
 
 The per-axis gyro authority (how freely the model rotates in DAMPED) and
-I-term stick limit (when RATE stops holding against the stick) for the active
-PID profile (the title shows its number). Needs firmware with MSP API 22.17.
+I-term stick limit (when I stops building against the stick in ATT HOLD and
+TRAINER) for the active PID profile (the title shows its number). Needs firmware with MSP API 22.17.
 Earlier Lua suite versions called this page **Base Mode**.
 
 **DAMPED stick rate** tells the gyro how fast each axis turns at full stick.
@@ -69,22 +67,7 @@ firmware without the lock. The **DAMPED Lock** adjustment (126) can be
 assigned on the Adjustments page. Set Deadband, Leak and Relax in Configurator.
 
 See [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
-[DAMPED and RATE](../flight-modes/base-mode.md).
-
-## Tune Advisor
-
-Unlike the other pages, the Tune Advisor is the radio's own. While you fly in
-RATE mode, the flight controller measures how the model answers the sticks,
-and each time you disarm the radio stores that flight's results. Pick an axis
-to see how it responds and stops, and what the advisor suggests changing and
-why. **Save** writes the suggested changes for that axis to the flight
-controller; **Tool** clears the data it has collected.
-
-![Tune Advisor page](../assets/images/ethos-suite/tune_advisor_changes.png)
-
-See [Tune Advisor](tune-advisor.md) for how flights are collected and
-combined, what each suggestion means, what **Save** checks before it writes,
-and how in-flight adjustments affect it.
+[DAMPED](../flight-modes/base-mode.md).
 
 ## Filters
 

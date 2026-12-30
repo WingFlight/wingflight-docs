@@ -70,8 +70,8 @@ roughly 6 seconds at the default I-term decay time. That is slow enough that
 a real steady disturbance, such as torque roll, is still held (the hold
 simply re-grows the I-term it needs), but not zero, so stale I-term doesn't
 keep the surfaces parked off-center when there is no error and no motion. An
-axis that is tracking or settling drains its I-term at the normal rate, the
-same as in ordinary flight.
+axis that is tracking or settling flies as in [DAMPED](base-mode.md), without
+an I-term.
 
 ## When a hold gives up
 

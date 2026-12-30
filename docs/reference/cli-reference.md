@@ -194,11 +194,10 @@ A board without a barometer gets its altitude from GPS with the default
 `position_alt_source`. Before this, it had none unless the source was set to
 GPS only.
 
-### DAMPED/RATE base mode (MSP API 22.17)
+### DAMPED base mode (MSP API 22.17)
 
 The DAMPED base mode adds per-rate-profile throws and per-PID-profile axis
-settings; RATE is selected by the RATE switch. See
-[DAMPED and RATE](../flight-modes/base-mode.md).
+settings. See [DAMPED](../flight-modes/base-mode.md).
 
 These are per rate profile (set them after selecting the rate profile; each is
 an array of roll, pitch and yaw values):
@@ -209,13 +208,29 @@ an array of roll, pitch and yaw values):
 
 The throws use the shared per-axis expo (`roll_expo`, `pitch_expo`, `yaw_expo`, in the rate profile). The separate `throw_expo` setting and the `roll_srate`, `pitch_srate` and `yaw_srate` Shape settings were removed in the rate simplification (MSP API 22.17).
 
+#### ANGLE turn rate
+
+Also per rate profile, one setting per axis:
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `roll_rc_rate`, `pitch_rc_rate`, `yaw_rc_rate` | 1-200 | 50, 40, 30 | Full-stick rotation rate, percent; 100 is 500 °/s |
+
+It caps how fast ANGLE, and the modes that level with it, turn the model on
+roll and pitch, and scales the stick for a
+[thrust vector](../configurator/tabs/thrust-vector.md) gimbal. It does not
+change the surface travel in DAMPED or MANUAL. The defaults are fine for nearly
+every model, so the Configurator and the radio scripts do not show it.
+
+#### Axis settings
+
 These are per PID profile (arrays of roll, pitch and yaw values):
 
 | Setting | Range | Default | Description |
 |---|---|---|---|
 | `gyro_authority` | 5-100 | 40,40,40 | Cap on the P and D terms in DAMPED, percent of full surface travel; 100 leaves them uncapped |
 | `damped_stick_rate` | 0-2000 | 0,0,0 | How fast the model turns at full stick in DAMPED, °/s; steady rotation with the stick up to this rate is not damped. 0 is off. Firmware newer than 0.0.47. See [DAMPED stick rate](../flight-modes/base-mode.md#damped-stick-rate) |
-| `iterm_stick_limit` | 0-100 | 0,0,0 | Stick deflection in RATE beyond which I stops building, fading out from half the limit; 0 is off |
+| `iterm_stick_limit` | 0-100 | 0,0,0 | Stick deflection beyond which I stops building, fading out from half the limit; 0 is off. DAMPED has no I, so it only matters while ATT HOLD holds or TRAINER limits the axis |
 
 [DAMPED lock](../flight-modes/base-mode.md#damped-lock) settings, per PID
 profile (single values):
@@ -227,21 +242,18 @@ profile (single values):
 | `damped_lock_deadband` | 0-100 | 5 | Stick percent inside which the lock has full strength |
 | `damped_lock_relax_time` | 1-250 | 20 | Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s) |
 
-Also per PID profile, one setting per axis:
-
-| Setting | Values | Default | Description |
-|---|---|---|---|
-| `roll_rate_mode`, `pitch_rate_mode`, `yaw_rate_mode` | OFF, ON | ON | OFF keeps that axis DAMPED while the RATE switch is on. See [RATE on some axes only](../flight-modes/base-mode.md#rate-on-some-axes-only). Adding them resets `gyro_authority` and `iterm_stick_limit` to their defaults once |
-
-`rate_default` was removed: RATE is selected only by the RATE switch (box
-66), and a `rate_default` line in an older backup is stripped when the
-Configurator restores it.
+`roll_rate_mode`, `pitch_rate_mode`, `yaw_rate_mode`, `trim_capture_roll`,
+`trim_capture_pitch`, `trim_capture_yaw` and `rate_default` were removed with
+RATE mode and Trim Capture, and now give an error. The Configurator strips them
+from an older backup when it restores it.
 
 The F gains (`roll_f_gain`, `pitch_f_gain`, `yaw_f_gain`) are now 0-200 and
 read as the feed-forward match in percent; saved values above 200 are clamped
-on load. **TRADITIONAL** (box 65) is retired and **RATE** is box 66; a
-leftover TRADITIONAL switch assignment is cleared when the configuration
-loads. A backup made before MSP API 22.17 does not contain these settings;
+on load. The modes **TRIM CAPTURE** (box 60), **TRADITIONAL** (box 65) and
+**RATE** (box 66) are removed. Leftover switch assignments, and conditions
+linked to them, are cleared when the configuration loads, and an `aux` line
+that names such a mode or is linked to one clears its slot and reports
+`UNKNOWN MODE`. A backup made before MSP API 22.17 does not contain these settings;
 they take their defaults.
 
 ### Bidirectional (4D) throttle

@@ -90,7 +90,6 @@ With Bidirectional (4D) the tab also shows:
   factors.
 - **Reversal per Axis**: what each axis' gyro reverses with, and whether its
   stick reverses too.
-- A warning when no RATE mode is set up.
 
 See [Bidirectional (4D) Throttle](../../flight-modes/reverse-flight.md) for
 what each setting does. These settings need firmware with bidirectional

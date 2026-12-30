@@ -25,7 +25,7 @@ is the easiest route around a firmware update:
 - A backup made before MSP API 22.17 (the DAMPED base mode) is translated
   when restored. Base mode is forced to the new default **DAMPED**
   (`rate_default` is removed from the settings, and a `rate_default` line in
-  any backup is stripped); RATE is selected only by the RATE switch. An old
+  any backup is stripped). An old
   TRADITIONAL switch assignment (box 65) is dropped. Shape and Expo are
   folded into the shared cubic Expo, throws are set from the old full-stick
   travel, old F gains are converted to the 0-200% feedforward match, and
@@ -42,6 +42,11 @@ is the easiest route around a firmware update:
   and again when the update finishes. In the CLI tab, loading a backup made
   on older firmware, or one that still contains the removed `rate_default`
   setting, shows the same warning before it is replayed.
+- Lines for the removed RATE mode and Trim Capture are left out when a backup
+  is restored: the `aux` lines of boxes 60 and 66, `roll_rate_mode`,
+  `pitch_rate_mode`, `yaw_rate_mode` and `trim_capture_roll`, `_pitch`,
+  `_yaw`. See
+  [RATE mode and Trim Capture removed](upgrading-to-damped.md#rate-mode-and-trim-capture-removed).
 - If you replay a backup made before the 24-servo firmware (MSP API 22.16)
   by hand, it restores servos 1-8 with their settings, apart from the
   per-servo Rate, which no longer exists. Its lines for servo 9 and above are
@@ -92,7 +97,14 @@ into the CLI followed by `save`.
     before flying; setting the model up again with the Setup Wizard is safer.
     The radio's trim set-up has to change as well. See
     [Upgrading to DAMPED](upgrading-to-damped.md) and
-    [DAMPED and RATE](../flight-modes/base-mode.md).
+    [DAMPED](../flight-modes/base-mode.md).
+
+!!! warning "Backups with RATE mode or Trim Capture"
+    Current firmware has neither. Before pasting a backup by hand, delete its
+    `aux` lines for boxes 60 and 66 (also when they are the linked mode, the
+    last number on the line), and the `*_rate_mode` and `trim_capture_*`
+    settings. Left in, each gives a CLI error; an `aux` line like that
+    clears its slot.
 
 !!! warning "Backups from before MSP API 22.16"
     Don't paste a backup made before MSP API 22.16 back unchanged either. Its

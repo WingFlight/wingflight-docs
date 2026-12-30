@@ -1,9 +1,14 @@
 # Tune Advisor Internals
 
+!!! warning "Not in current firmware"
+
+    The Tune Advisor measured RATE mode, which has been removed. It is compiled
+    out (`USE_TUNE_ADVISOR`) until it is rebuilt for DAMPED, and its messages
+    answer with an error. This page describes it as it was in 0.0.47.
+
 How the Tune Advisor works, end to end: what the flight controller measures,
 how the radio stores and combines it, the exact rules that produce the advice,
-and exactly which parameters **Save** writes. For using it, see
-[Tune Advisor](../../ethos-suite/tune-advisor.md).
+and exactly which parameters **Save** writes.
 
 The work is split in two:
 
