@@ -166,6 +166,16 @@ Turning the lock off can remove up to 2.1% surface travel in one step.
 
 The apps show the section only on firmware that has the lock.
 
+**Which strength is in force.** A knob replaces the saved strength, so the
+apps show the strength in use beside the saved one, with the knob's channel:
+
+- Configurator: **Live** beside the saved value.
+- Ethos Lua suite: **Lock in force**, for example *40% (CH 8)*.
+- EdgeTX Lua script: **In force (CH8)** under **Saved strength**.
+
+It is the strength before the reduction to a quarter that applies until
+flight is detected. The Ethos and EdgeTX rows need a script version newer than 0.0.47.
+
 ## Flaps
 
 The mixer moves the flap surfaces, and any

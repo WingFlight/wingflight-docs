@@ -60,6 +60,11 @@ The **DAMPED lock** group edits only Strength for the
 firmware without the lock. The **DAMPED Lock** adjustment (126) can be
 assigned on the Adjustments page. Set Deadband, Leak and Relax in Configurator.
 
+**Lock in force** is read only: the strength the flight controller is using
+now, and the channel of the lock knob if there is one, for example
+*40% (CH 8)*. It updates every 2 seconds. A knob replaces the saved strength,
+so the two can differ. Older firmware shows "-". The row needs a suite version newer than 0.0.47.
+
 See [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
 [DAMPED](../flight-modes/base-mode.md).
 
