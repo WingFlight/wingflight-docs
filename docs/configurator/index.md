@@ -20,7 +20,7 @@ relevant feature is enabled or detected.
 | [Motors](tabs/motors.md) | Motor output testing and configuration |
 | [Curves](tabs/curves.md) | Throttle and control curves |
 | [Profiles](tabs/profiles.md) | PID tuning profiles |
-| [Rates](tabs/rates.md) | Stick response/rate profiles |
+| [Rates](tabs/rates.md) | Throws, expo and rate profiles |
 | [Thrust Vector](tabs/thrust-vector.md) | Independent vectored-thrust PID loop and profiles |
 | [Gyro](tabs/gyro.md) | Gyro filtering |
 | [Modes](tabs/auxiliary.md) | Flight-mode-to-switch mapping |

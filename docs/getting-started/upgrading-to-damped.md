@@ -4,15 +4,47 @@ Snapshot **0.0.47** (MSP API **22.17**) changes how the model flies and how
 it is trimmed. If your model was set up on snapshot **0.0.46 or earlier**,
 read this page before you flash, and **change your radio before you fly**.
 
+## RATE mode and Trim Capture removed
+
+!!! warning "Do you fly RATE? Read this before you update"
+
+    Firmware newer than 0.0.47 has no RATE mode. **A model that was flown in
+    RATE flies DAMPED after the update**: the stick moves the surfaces through
+    the throws, and the gyro only damps.
+
+- **The RATE and TRIM CAPTURE switches are cleared**, and so are mode
+  conditions linked to them. Other modes keep their switches.
+- **Set the throws before you fly.** On the
+  [Rates](../configurator/tabs/rates.md#throws) tab, the **Throw** now decides
+  how far full stick moves each surface. A 3D model usually needs more than the
+  defaults.
+- **A trim saved with Trim Capture is lost.** The radio's trims still move the
+  surfaces in DAMPED and MANUAL, but ANGLE, ATT HOLD and the thrust vector loop
+  read an offset trim as stick input. Trim the model mechanically and centre
+  the radio trims. Don't widen the stick deadbands instead: they would also
+  remove the trim in DAMPED and MANUAL.
+- **For more hold than DAMPED gives**, consider the
+  [DAMPED lock](../flight-modes/base-mode.md#damped-lock) or
+  [Attitude Hold](../flight-modes/atthold.md). This also applies to
+  [bidirectional (4D)](../flight-modes/reverse-flight.md) models, which used
+  RATE to hold the attitude.
+- **Backups.** The Configurator leaves the removed lines out when it restores
+  a backup. In a backup you paste yourself, delete them first: see
+  [Backup & Restore](backup-and-restore.md#via-the-cli).
+- **The Tune Advisor is gone for now.** It only measured RATE, and returns once
+  it has been rebuilt for DAMPED.
+
+The rest of this page is for models set up on 0.0.46 or earlier.
+
 ## What changed
 
 | Up to 0.0.46 | From 0.0.47 |
 |---|---|
-| Always in rate mode: the stick commanded a rotation rate | **DAMPED** is the default: the stick moves the surface through the throw and the gyro only damps. **RATE** is a switch. See [DAMPED and RATE](../flight-modes/base-mode.md) |
-| TRADITIONAL mode (box 65) | Retired. Use the RATE switch (box 66) or fly DAMPED |
-| Servo trims saved on the flight controller, stepped with the radio's trim buttons on a spare channel (Servo Trim adjustments) | **Removed.** The radio's own trims on the main mix move the surfaces, as on a model without a stabilizer. RATE uses [Trim Capture](../flight-modes/trim-capture.md) |
-| AUTO TRIM mode | Replaced by [Trim Capture](../flight-modes/trim-capture.md) (same switch slot, box 60) |
-| Rates with Rate, Expo and Shape; F gain 0-1000 | Rate %, one shared Expo per axis, Throws; F is a 0-200% feedforward match. See [Rates](../configurator/tabs/rates.md) |
+| Always in rate mode: the stick commanded a rotation rate | **DAMPED**: the stick moves the surface through the throw and the gyro only damps. See [DAMPED](../flight-modes/base-mode.md) |
+| TRADITIONAL mode (box 65) | Retired. Fly DAMPED |
+| Servo trims saved on the flight controller, stepped with the radio's trim buttons on a spare channel (Servo Trim adjustments) | **Removed.** The radio's own trims on the main mix move the surfaces, as on a model without a stabilizer. |
+| AUTO TRIM mode | Removed. Trim with the radio |
+| Rates with Rate, Expo and Shape; F gain 0-1000 | One Throw and one Expo per axis; F is a 0-200% feedforward match. See [Rates](../configurator/tabs/rates.md) |
 
 Use the Configurator and the Lua suites from the same snapshot as the
 firmware. An older client does not know MSP API 22.17.
@@ -69,16 +101,14 @@ nothing**. Do these steps in order:
    surfaces must sit where they did before the update.
 
 Leave the roll, pitch and yaw channels linear: 100% weight, no dual rates,
-expo or curves. Rates, expo and throws are set on the flight controller.
+expo or curves. Expo and throws are set on the flight controller.
 
 ## 4. Check the setup
 
 - **Rates tab**: check the **Throw** for each axis. It is the full-stick
-  surface travel in DAMPED and MANUAL. Check **Expo**, which now shapes both
-  the throw and the rate.
-- **Modes tab**: TRADITIONAL is gone. If you want RATE, assign the **RATE**
-  switch together with **TRIM CAPTURE**. If no RATE switch is assigned, the
-  Rates tab hides the Rate row.
+  surface travel in DAMPED and MANUAL. Check **Expo**, which shapes the
+  throw.
+- **Modes tab**: TRADITIONAL and AUTO TRIM are gone. DAMPED needs no switch.
 - **Profiles tab**: check the gyro authority and the F gain.
 - Check every other tab too: the translation is a best fit, not an exact
   copy.
@@ -88,9 +118,5 @@ safer route if the backup is old or heavily changed.
 
 ## 5. First flight
 
-1. Take off in **DAMPED**. Trim the model with the radio's trim buttons
-   until it flies straight.
-2. If you fly **RATE**, capture the trim first: in DAMPED or MANUAL, with the
-   sticks still, hold **TRIM CAPTURE** on for about 2 seconds. See
-   [Trim Capture](../flight-modes/trim-capture.md). Without it, RATE reads
-   the radio trim as a command to keep rotating.
+Take off in **DAMPED** and trim the model with the radio's trim buttons until
+it flies straight.

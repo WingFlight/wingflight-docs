@@ -168,7 +168,7 @@ wizard, or need a second one:
    [Curve](curves.md#mixer-curves) to the rule instead.
 
 Do this after you've already trimmed the plane for normal cruise flight
-(via [Trim Capture](../../flight-modes/trim-capture.md) or the radio's trims) --
+(with the radio's trims) --
 this rule is just for the extra pitch change flaps cause, not a replacement
 for trimming the airframe itself.
 

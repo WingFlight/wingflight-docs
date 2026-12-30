@@ -1,14 +1,14 @@
 # Trainer Mode
 
-TRAINER provides **rate control with pitch and bank angle limits**, without
+TRAINER provides **DAMPED flight with pitch and bank angle limits**, without
 self-leveling. It is the closest Wingflight equivalent to the behavior Spektrum
 calls SAFE Intermediate or Envelope mode. This is a behavioral comparison,
 not an implementation of Spektrum's proprietary controller.
 
 ## Flying with Trainer
 
-Inside the configured limits, the sticks command rotation rate as in RATE
-flight. Use aileron to establish a bank, center it to stop
+Inside the configured limits, the model flies as in
+[DAMPED](base-mode.md): the sticks move the surfaces through the throws. Use aileron to establish a bank, center it to stop
 commanding roll, and apply opposite aileron to roll out. Centering the sticks
 does not command wings-level flight or capture an ATT HOLD target.
 
@@ -17,16 +17,16 @@ intervenes against commands that would carry the aircraft farther out. If an
 angle is already beyond the limit, it commands a return toward the boundary.
 Pilot input that helps return remains available.
 
-Trainer uses the RATE PID controller. Each axis keeps its I-term decay
-while its rate command passes through unchanged, including stronger
-pilot input back into the envelope. I-term decay is suspended only on an
-axis whose command the limiter is changing, so it can sustain the correction
-at the limit.
+Trainer uses P on the error and the I-term only on an axis whose command the
+limiter is changing, so it can sustain the correction at the limit. Inside the
+limits, and for stronger pilot input back into the envelope, the axis flies
+DAMPED without an I-term. The [DAMPED lock](base-mode.md#damped-lock) is off in
+Trainer.
 
 | Mode | Stick behavior | Centered sticks | Pitch/bank envelope |
 | --- | --- | --- | --- |
 | ANGLE | Commands an attitude within the configured angle limit | Commands level flight | Limits the requested attitude |
-| TRAINER | Rate control inside the limits | No deliberate self-leveling | Intervenes near/beyond the configured limit |
+| TRAINER | Moves the surfaces through the throws, as in DAMPED | No deliberate self-leveling | Intervenes near/beyond the configured limit |
 
 ANGLE is therefore closer to SAFE Beginner/Angle Demand; TRAINER is closer to
 SAFE Intermediate/Envelope. See [Spektrum's SAFE setup guide](https://wiki.spektrumrc.com/spektrum/safe-setup-guide)

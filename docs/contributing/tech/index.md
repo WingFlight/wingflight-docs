@@ -23,7 +23,8 @@ Configurator. Most users will not need these pages.
 - [SmartFuel Internals](smartfuel.md) -- how the charge estimator works, and its
   MSP interface.
 - [Tune Advisor Internals](tune-advisor.md) -- what the Tune Advisor measures,
-  its advice rules, and exactly which settings it writes.
+  its advice rules, and exactly which settings it writes. Compiled out until it
+  is rebuilt for DAMPED.
 
 ## Debugging
 

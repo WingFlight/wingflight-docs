@@ -55,7 +55,7 @@ axis **Expo**.
   adjustment.
 - Throttle and GPS speed attenuation do not reduce it.
 - Set the throws on the [Rates tab](../configurator/tabs/rates.md#throws) or
-  the Ethos **Throws** page, and the expo on the rate and expo table or the
+  the Ethos **Throws** page, and the expo in the same table or the
   Ethos **Rates** page. Because throw is its own setting, set each servo's
   travel in PASSTHROUGH first, then choose how much of it each axis should
   use in DAMPED and MANUAL.
@@ -68,7 +68,7 @@ authority; on a stationary bench the two look the same. In flight DAMPED can
 add surface deflection to stop rotation, up to the gyro authority. If DAMPED
 is not holding the rotation you want, check the [throws](base-mode.md#damped)
 before changing PID gains: the gains do not change the stick's travel in
-DAMPED. See [DAMPED and RATE](base-mode.md).
+DAMPED. See [DAMPED](base-mode.md).
 
 The I-term is not built up while PASSTHROUGH or MANUAL is active, so
 switching back to a stabilized mode doesn't kick the aircraft.

@@ -108,7 +108,6 @@ nav:
       - Installing: ethos-suite/installing.md
       - Using the App: ethos-suite/using-the-app.md
       - Flight Tuning: ethos-suite/flight-tuning.md
-      - Tune Advisor: ethos-suite/tune-advisor.md
       - Setup: ethos-suite/setup.md
       - Tools and Logs: ethos-suite/tools-and-logs.md
       - Settings: ethos-suite/settings.md
@@ -118,9 +117,8 @@ nav:
       - flight-modes/index.md
       - Attitude Hold: flight-modes/atthold.md
       - Thrust Vector Attitude Hold: flight-modes/tv-hold.md
-      - Trim Capture: flight-modes/trim-capture.md
       - Trainer Mode: flight-modes/trainer.md
-      - DAMPED and RATE: flight-modes/base-mode.md
+      - DAMPED: flight-modes/base-mode.md
       - Passthrough and Manual: flight-modes/setup-gyro-off.md
       - Ready-to-Arm Wiggle: flight-modes/ready-to-arm-wiggle.md
       - Cross-Axis Relax: flight-modes/cross-axis-relax.md
