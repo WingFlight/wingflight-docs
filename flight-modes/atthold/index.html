@@ -2151,6 +2151,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#radio-trim-can-stop-an-axis-from-holding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radio trim can stop an axis from holding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tuning" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3842,6 +3853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#radio-trim-can-stop-an-axis-from-holding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radio trim can stop an axis from holding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tuning" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3957,6 +3979,19 @@ settles again.</p>
   held, so torque roll can't creep in while you're not touching the
   ailerons.</li>
 </ul>
+<h2 id="radio-trim-can-stop-an-axis-from-holding">Radio trim can stop an axis from holding<a class="headerlink" href="#radio-trim-can-stop-an-axis-from-holding" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Keep the radio trims small</p>
+<p>The radio trim counts as stick. If it is larger than <strong>Deadband</strong> (5% by
+default), that axis never holds, even with your hands off the sticks. It
+flies as in <a href="../base-mode/">DAMPED</a> while Attitude Hold still shows as
+active, and nothing tells you.</p>
+</div>
+<p>Once the model flies straight, move a large trim into the linkage or the
+<a href="../../configurator/tabs/servos/">servo center</a>, then zero the radio trim.</p>
+<p>A trim smaller than the deadband doesn't stop the hold, but its surface offset
+drops out while the axis holds. The attitude can sag slightly until the I-term
+has built up to replace it.</p>
 <h2 id="tuning">Tuning<a class="headerlink" href="#tuning" title="Permanent link">&para;</a></h2>
 <p><strong>Gain</strong> sets how aggressively it corrects back to the held attitude,
 <strong>Deadband</strong> is the stick threshold above, and <strong>Max Rate</strong> caps how fast
