@@ -4115,6 +4115,10 @@ Earlier Lua suite versions called this page <strong>Base Mode</strong>.</p>
 <a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a>. It is greyed out on
 firmware without the lock. The <strong>DAMPED Lock</strong> adjustment (126) can be
 assigned on the Adjustments page. Set Deadband, Leak and Relax in Configurator.</p>
+<p><strong>Lock in force</strong> is read only: the strength the flight controller is using
+now, and the channel of the lock knob if there is one, for example
+<em>40% (CH 8)</em>. It updates every 2 seconds. A knob replaces the saved strength,
+so the two can differ. Older firmware shows "-". The row needs a suite version newer than 0.0.47.</p>
 <p>See <a href="../../configurator/tabs/profiles/#axis-feel">Profiles: Axis feel</a> and
 <a href="../../flight-modes/base-mode/">DAMPED</a>.</p>
 <h2 id="filters">Filters<a class="headerlink" href="#filters" title="Permanent link">&para;</a></h2>
