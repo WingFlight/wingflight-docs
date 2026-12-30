@@ -75,5 +75,6 @@ These pages have an extra action behind **Tool**:
 | Telemetry | Selects the default telemetry sensors. |
 | Servos | Turns servo override on or off. While it is on, a servo's centre moves as you change it, so you can trim it by eye. |
 | Blackbox Status | Erases the onboard log memory. |
+| Tune Advisor | Erases the flights the advisor has collected. ([Save](tune-advisor.md#applying-the-changes) writes its suggested changes.) |
 
 Each one asks before it does anything.

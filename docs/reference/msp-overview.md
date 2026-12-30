@@ -43,15 +43,16 @@ Payload version 4 of `MSP2_WING_EFFECTIVE_PID_GAINS` appends one U8 after
 the speed attenuation fields. This is live lock strength in percent before
 ground scaling. The profile read still returns the stored strength.
 
-Firmware newer than 0.0.47 has no RATE mode, Trim Capture or Tune Advisor, at an
+Firmware newer than 0.0.47 has no RATE mode or Trim Capture, at an
 unchanged API version, so a client tells by the offered modes: boxes 60 and 66
 are missing from `MSP_BOXIDS` and `MSP_BOXNAMES`.
 
 - `MSP2_WING_BASE_MODE_CONFIG` keeps its version and length. Its status and
   per-axis RATE bytes are always 0, and the set message ignores the RATE byte.
-- `MSP2_WING_TRIM_CAPTURE` (0x5F40), `MSP2_WING_SET_TRIM_CAPTURE` (0x5F41),
-  `MSP2_WING_TUNE_ADVISOR` (0x5F18) and `MSP2_WING_TUNE_ADVISOR_CLEAR` (0x5F19)
+- `MSP2_WING_TRIM_CAPTURE` (0x5F40) and `MSP2_WING_SET_TRIM_CAPTURE` (0x5F41)
   answer with an error.
+- `MSP2_WING_TUNE_ADVISOR` (0x5F18) replies with payload version 3, measured in
+  DAMPED. See [Tune Advisor Internals](../contributing/tech/tune-advisor.md#msp-interface).
 - `MSP_SET_MODE_RANGE` refuses a mode the firmware does not have, and a
   condition linked to one.
 
