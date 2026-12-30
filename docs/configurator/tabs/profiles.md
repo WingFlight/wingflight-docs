@@ -334,7 +334,6 @@ them.
 | Column | Range | Default | What it does |
 |---|---|---|---|
 | **Gyro authority [%]** | 5-100 | 40 | Cap on the P and D terms in DAMPED, as a percentage of full surface travel. 100 leaves them uncapped; lower values let the aircraft rotate more freely with the gyro only damping. |
-| **DAMPED stick rate [°/s]** | 0-2000 | 0 | How fast this axis turns at full stick in DAMPED. The gyro and the DAMPED lock leave a steady rotation with the stick alone up to this rate. 0 is off: all rotation is damped. Shown on firmware that has it. See [DAMPED stick rate](../../flight-modes/base-mode.md#damped-stick-rate) for how to set it. |
 | **I-term stick limit [%]** | 0-100 | 0 | Stick deflection beyond which I stops building. DAMPED has no I, so it only matters while ATT HOLD holds or TRAINER limits the axis. Accumulation fades out from half the limit and stops at the limit; 0 turns it off. I already held stays and decays normally. Ignored on roll and pitch while a leveling mode shapes the axis. |
 
 Axis feel belongs to the active PID profile. Saving changes here is refused

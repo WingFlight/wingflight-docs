@@ -177,8 +177,8 @@ means are weighted by the count they come from.
     - P was last lowered by the page: no change, "check the mechanics";
     - else P × 1.2, to at most 1.5 × the pilot's own.
 3. **And, gyro takes too much** of a consistent turn: `damped_stick_rate` =
-   `turnRate` rounded to 10 deg/s, unless it is already 85% of that or more. The
-   page shows no number: pilots are not asked to think in deg/s.
+   half of `turnRate`, or all of it once 85% of that half is set. Rounded to
+   10 deg/s; left alone from 85% of `turnRate`. No page shows the number: pilots are not asked to think in deg/s.
 
 The pilot's own value is the current one followed back through `changes.csv` as
 long as each change there ends where the next one starts; a value set by hand

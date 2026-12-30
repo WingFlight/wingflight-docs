@@ -7,7 +7,7 @@ It needs no switch. To hold the attitude as well, add the
 [DAMPED lock](#damped-lock) or use [Attitude Hold](atthold.md).
 
 The throws and expo are on the [Rates](../configurator/tabs/rates.md) tab, or
-the **Rates** page in the Ethos Lua suite. Gyro authority, stick rate and
+the **Rates** page in the Ethos Lua suite. Gyro authority and
 I-term stick limit are on the
 [Profiles](../configurator/tabs/profiles.md#axis-feel) tab, or
 **Flight Feel → Axis Feel** in the Ethos Lua suite.
@@ -87,22 +87,16 @@ nothing to reach it: the throw still decides how fast it turns. D is unchanged, 
 ANGLE and the other leveling modes ignore it. In TRAINER and ATT HOLD it
 works on an axis only while the mode is not limiting or holding that axis.
 
-**Setting it up.**
-
-1. Trim the model and record a [Blackbox](../configurator/tabs/blackbox.md) log
-   with a few full-stick rolls and loops in DAMPED.
-2. Read the steady gyro rate at full stick on each axis.
-3. Start with roll only, at about half that rate, and raise it if it feels good.
-   Then do the same for pitch. Don't go above the rate you measured.
+**Setting it up.** Fly with the [Tune Advisor](../ethos-suite/tune-advisor.md). It
+measures how fast the model turns and sets the value for you: half of it first, and
+all of it if the gyro still takes your stick on the next flights.
 
 Too high gives stability away: gusts in the direction of your stick are ignored,
-also when you hold a little stick to keep the model in trim. Go back towards 0 if
-the model feels loose or wobbles while you hold stick.
-
-**Where to set it.** Configurator: [Profiles](../configurator/tabs/profiles.md#axis-feel)
-tab, **Axis feel**. Ethos Lua suite: **Flight Feel → Axis Feel**. EdgeTX Lua
-script: **Base Mode** page, **DAMPED Stick Rate** section. CLI:
-`damped_stick_rate`. It needs firmware newer than 0.0.47.
+also when you hold a little stick to keep the model in trim. If the model feels
+loose, or wobbles while you hold stick, lower it in the CLI, for example
+`set damped_stick_rate = 150,0,0` for roll, pitch and yaw, then `save`. 0 turns it
+off. The Configurator and the radio scripts do not show the value. It needs firmware
+newer than 0.0.47.
 
 ### DAMPED lock
 

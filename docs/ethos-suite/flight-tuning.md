@@ -55,12 +55,6 @@ I-term stick limit (when I stops building against the stick in ATT HOLD and
 TRAINER) for the active PID profile (the title shows its number). Needs firmware with MSP API 22.17.
 Earlier Lua suite versions called this page **Base Mode**.
 
-**DAMPED stick rate** tells the gyro how fast each axis turns at full stick.
-Rotation with the stick up to that rate counts as commanded and is not damped. It
-does not make the model turn at that rate. See
-[DAMPED stick rate](../flight-modes/base-mode.md#damped-stick-rate). It is greyed
-out on firmware 0.0.47 and older.
-
 The **DAMPED lock** group edits only Strength for the
 [DAMPED lock](../flight-modes/base-mode.md#damped-lock). It is greyed out on
 firmware without the lock. The **DAMPED Lock** adjustment (126) can be

@@ -40,7 +40,8 @@ switch profile, it starts again from the next flight.
 - **Stops bounce back 12% or more**: P goes up by a fifth. If the gyro was at its limit in half the stops or more,
   *Axis Feel > Gyro authority* goes up by a quarter instead.
 - **The gyro takes 10% or more of your stick in turns**: *match the gyro to how fast the model turns*. **Save** sets
-  the measured value; there is nothing to work out.
+  half of what it measured first, and all of it if the next flights still show the gyro taking your stick. If the
+  model then feels loose, see [DAMPED stick rate](../flight-modes/base-mode.md#damped-stick-rate).
 
 It stays near your own tune, the last values you set by hand: P and Gyro authority go at most 50% above them, and P
 at most 50% below. Past that it says so. Look for the cause in the model then: slop in the linkages, flutter, a weak
