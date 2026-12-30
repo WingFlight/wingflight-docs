@@ -31,8 +31,8 @@ read this page before you flash, and **change your radio before you fly**.
 - **Backups.** The Configurator leaves the removed lines out when it restores
   a backup. In a backup you paste yourself, delete them first: see
   [Backup & Restore](backup-and-restore.md#via-the-cli).
-- **The Tune Advisor is gone for now.** It only measured RATE, and returns once
-  it has been rebuilt for DAMPED.
+- **The [Tune Advisor](../ethos-suite/tune-advisor.md) now measures DAMPED.**
+  Flights it saved in RATE are not used.
 
 The rest of this page is for models set up on 0.0.46 or earlier.
 

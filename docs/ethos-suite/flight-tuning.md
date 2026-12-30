@@ -137,3 +137,8 @@ vector profile, plus **Att/Hdg Hold**.
 
 See [Thrust Vector](../configurator/tabs/thrust-vector.md) and
 [Thrust Vector Attitude Hold](../flight-modes/tv-hold.md).
+
+## Tune Advisor
+
+Measures how the gyro damps the model while you fly in DAMPED, and suggests what
+to change. See [Tune Advisor](tune-advisor.md).
