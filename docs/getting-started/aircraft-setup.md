@@ -53,9 +53,12 @@ through the receiver.
 | 12. Travel check | See how far each surface goes with full stick on every axis at once, compared with its limits. |
 | 13. Gyro direction | Tilt the model by hand: the surfaces should push back toward level. |
 | 14. Gain and lock | Put the stabilizer gain on a knob: fully down is off, centre 90 %, fully up 180 % master gain. Optionally put the DAMPED lock on another: fully down is off, centre is 50 %, fully up is 100 %. See [Radio mixes](#radio-mixes-for-a-gain-knob-and-mode-switches) and [Lock knob](#lock-knob). |
-| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. |
+| 15. Mode switches | Put ARM, and any other modes you want, on switches. Only ARM is required. TRIM CAPTURE is optional: capture the radio trim in MANUAL or DAMPED so ANGLE, ATT HOLD and the GPS modes don't read it as stick input. |
 | 16. Flying style | Trainer, Sport or 3D: starting expo and stabilizer behaviour to tune from. |
 | 17. Finish | A summary of what the wizard set, and the checks before the first flight. |
+
+The Mode switches step offers **TRIM CAPTURE** as an optional mode. See
+[Trim Capture](../flight-modes/trim-capture.md).
 
 ## Servo bus
 

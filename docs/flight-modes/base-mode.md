@@ -12,13 +12,13 @@ I-term stick limit are on the
 [Profiles](../configurator/tabs/profiles.md#axis-feel) tab, or
 **Flight Feel → Axis Feel** in the Ethos Lua suite.
 
-!!! note "RATE mode and Trim Capture are gone"
+!!! note "RATE mode is gone"
 
-    Firmware 0.0.47 also had a **RATE** base mode on a switch (box 66), and
-    **Trim Capture** (box 60) to go with it. Newer firmware has neither, and a
-    model that was flown in RATE flies DAMPED. Read
-    [RATE mode and Trim Capture removed](../getting-started/upgrading-to-damped.md#rate-mode-and-trim-capture-removed)
-    before you update.
+    Firmware 0.0.47 also had a **RATE** base mode on a switch (box 66).
+    Newer firmware has only DAMPED, and a model that was flown in RATE flies
+    DAMPED. Read
+    [RATE mode removed](../getting-started/upgrading-to-damped.md#rate-mode-removed)
+    before you update. [Trim Capture](trim-capture.md) (box 60) remains.
 
 ## Radio setup
 
@@ -29,9 +29,10 @@ pages.
 
 Trim with the radio. In DAMPED and MANUAL a trim click moves its surface, as
 on a model without a gyro. ANGLE, ATT HOLD and the thrust vector loop read the
-trim as a small stick input, so keep the radio trims small: once the model
-flies straight, move a large trim into the linkage or the servo center. A trim
-above the ATT HOLD deadband
+trim as a small stick input: [Trim Capture](trim-capture.md) records the radio
+trim as a surface offset so they see a centred stick. Without a capture, keep
+the radio trims small: once the model flies straight, move a large trim into
+the linkage or the servo center. A trim above the ATT HOLD deadband
 [stops that axis from holding](atthold.md#radio-trim-can-stop-an-axis-from-holding).
 Don't widen the stick deadbands to hide the rest: they would also remove the
 trim in DAMPED and MANUAL.

@@ -3,7 +3,8 @@
 The Servos tab configures each servo: center point, travel
 limits/endpoints, and direction (reversing), on top of whatever mixing rules
 send input to it. For everyday trimming use the radio's trims; move a large
-trim into the linkage or the servo's center.
+trim into the linkage or the servo's center. [Trim Capture](../../flight-modes/trim-capture.md)
+records the radio trim so the stabilised modes don't read it as stick input.
 
 There are 24 servos. Servo N is sent on PWM output N, where the board has
 one, and on channel N of a bus output (SBUS, F.Bus) when one is set up, so

@@ -109,6 +109,9 @@ both directions.
 - **MANUAL:** the same stick travel without the gyro. With bidirectional
   throttle and THRUST VECTOR on, MANUAL also drives the gimbal from the stick.
 - **PASSTHROUGH:** unchanged.
+- **[Trim Capture](trim-capture.md)** in flight works only while flying
+  forward; in reverse or a hang the flight controller refuses it (reason "not
+  flying forward"). A ground save works in any mode.
 - **[Prop-Hang Relax](prop-hang-relax.md)** also detects the tail-up hang on
   reverse thrust.
 

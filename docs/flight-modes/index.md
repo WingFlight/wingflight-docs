@@ -11,6 +11,7 @@ helicopter-focused mode set.
 | [Thrust Vector Attitude Hold](tv-hold.md) | Independent attitude/heading hold on the Thrust Vector loop only, decoupled from the main surfaces |
 | [Trainer Mode](trainer.md) | DAMPED flight with pitch/bank limits, without self-leveling |
 | [DAMPED](base-mode.md) | The base mode: the stick moves the surfaces through the throws and the gyro only damps, with an optional light attitude lock |
+| [Trim Capture](trim-capture.md) | Captures the radio trim in flight in MANUAL or DAMPED, so ANGLE, ATT HOLD and the GPS modes don't read it as stick input; kept in RAM until restart, or saved from the ground |
 | [Passthrough and Manual](setup-gyro-off.md) | PASSTHROUGH sends raw stick to the surfaces at full travel, for setting servo travel; MANUAL keeps your throw and shared expo with stabilization off |
 | [Ready-to-Arm Wiggle](ready-to-arm-wiggle.md) | Visual servo-wiggle confirmation before arming |
 | [Cross-Axis Relax](cross-axis-relax.md) | Reduces unwanted coupling between control axes |

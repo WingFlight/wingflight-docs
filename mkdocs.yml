@@ -120,6 +120,7 @@ nav:
       - Thrust Vector Attitude Hold: flight-modes/tv-hold.md
       - Trainer Mode: flight-modes/trainer.md
       - DAMPED: flight-modes/base-mode.md
+      - Trim Capture: flight-modes/trim-capture.md
       - Passthrough and Manual: flight-modes/setup-gyro-off.md
       - Ready-to-Arm Wiggle: flight-modes/ready-to-arm-wiggle.md
       - Cross-Axis Relax: flight-modes/cross-axis-relax.md

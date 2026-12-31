@@ -74,6 +74,7 @@ These pages have an extra action behind **Tool**:
 | Alignment | Turns the 3D view so the tail faces you. |
 | Telemetry | Selects the default telemetry sensors. |
 | Servos | Turns servo override on or off. While it is on, a servo's centre moves as you change it, so you can trim it by eye. |
+| Trim Capture | Saves the radio trims as the saved trim on the ground, or clears the saved trim. |
 | Blackbox Status | Erases the onboard log memory. |
 | Tune Advisor | Erases the flights the advisor has collected. ([Save](tune-advisor.md#applying-the-changes) writes its suggested changes.) |
 

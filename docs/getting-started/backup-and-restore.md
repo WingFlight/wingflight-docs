@@ -42,11 +42,11 @@ is the easiest route around a firmware update:
   and again when the update finishes. In the CLI tab, loading a backup made
   on older firmware, or one that still contains the removed `rate_default`
   setting, shows the same warning before it is replayed.
-- Lines for the removed RATE mode and Trim Capture are left out when a backup
-  is restored: the `aux` lines of boxes 60 and 66, `roll_rate_mode`,
-  `pitch_rate_mode`, `yaw_rate_mode` and `trim_capture_roll`, `_pitch`,
-  `_yaw`. See
-  [RATE mode and Trim Capture removed](upgrading-to-damped.md#rate-mode-and-trim-capture-removed).
+- Lines for the removed RATE mode are left out when a backup is restored: the
+  `aux` lines of box 66 and `roll_rate_mode`, `pitch_rate_mode` and
+  `yaw_rate_mode`. Trim Capture lines (box 60 and `trim_capture_*`) are
+  current and kept. See
+  [RATE mode removed](upgrading-to-damped.md#rate-mode-removed).
 - If you replay a backup made before the 24-servo firmware (MSP API 22.16)
   by hand, it restores servos 1-8 with their settings, apart from the
   per-servo Rate, which no longer exists. Its lines for servo 9 and above are
@@ -99,12 +99,12 @@ into the CLI followed by `save`.
     [Upgrading to DAMPED](upgrading-to-damped.md) and
     [DAMPED](../flight-modes/base-mode.md).
 
-!!! warning "Backups with RATE mode or Trim Capture"
-    Current firmware has neither. Before pasting a backup by hand, delete its
-    `aux` lines for boxes 60 and 66 (also when they are the linked mode, the
-    last number on the line), and the `*_rate_mode` and `trim_capture_*`
-    settings. Left in, each gives a CLI error; an `aux` line like that
-    clears its slot.
+!!! warning "Backups with RATE mode"
+    Current firmware has no RATE mode. Before pasting a backup by hand, delete
+    its `aux` lines for box 66 (also when it is the linked mode, the last number
+    on the line), and the `rate_default` and `*_rate_mode` settings. Left in,
+    each gives a CLI error; an `aux` line like that clears its slot. Trim
+    Capture (box 60 and `trim_capture_*`) is current and is kept.
 
 !!! warning "Backups from before MSP API 22.16"
     Don't paste a backup made before MSP API 22.16 back unchanged either. Its

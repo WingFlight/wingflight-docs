@@ -242,19 +242,26 @@ profile (single values):
 | `damped_lock_deadband` | 0-100 | 5 | Stick percent inside which the lock has full strength |
 | `damped_lock_relax_time` | 1-250 | 20 | Time constant for releasing existing error at full stick, 10 ms (20 = 0.2 s) |
 
-`roll_rate_mode`, `pitch_rate_mode`, `yaw_rate_mode`, `trim_capture_roll`,
-`trim_capture_pitch`, `trim_capture_yaw` and `rate_default` were removed with
-RATE mode and Trim Capture, and now give an error. The Configurator strips them
-from an older backup when it restores it.
+`roll_rate_mode`, `pitch_rate_mode`, `yaw_rate_mode` and `rate_default` were
+removed with RATE mode and now give an error. The Configurator strips them from
+an older backup when it restores it.
+
+[Trim Capture](../flight-modes/trim-capture.md) is current again. Its saved
+trim is per board, not per profile, in µs from the stick centre (clamped to the
+range below); zero is no trim:
+
+| Setting | Range | Default | Description |
+|---|---|---|---|
+| `trim_capture_roll`, `trim_capture_pitch`, `trim_capture_yaw` | -250..250 | 0,0,0 | Saved Trim Capture offset in µs from the stick centre. Written by a ground save (switch or Ethos page); a trim saved by older firmware resets |
 
 The F gains (`roll_f_gain`, `pitch_f_gain`, `yaw_f_gain`) are now 0-200 and
 read as the feed-forward match in percent; saved values above 200 are clamped
-on load. The modes **TRIM CAPTURE** (box 60), **TRADITIONAL** (box 65) and
-**RATE** (box 66) are removed. Leftover switch assignments, and conditions
-linked to them, are cleared when the configuration loads, and an `aux` line
-that names such a mode or is linked to one clears its slot and reports
-`UNKNOWN MODE`. A backup made before MSP API 22.17 does not contain these settings;
-they take their defaults.
+on load. **TRADITIONAL** (box 65) is retired and **RATE** (box 66) is removed;
+**TRIM CAPTURE** (box 60) is current. Leftover switch assignments, and
+conditions linked to TRADITIONAL or RATE, are cleared when the configuration
+loads, and an `aux` line that names one of those modes or is linked to one
+clears its slot and reports `UNKNOWN MODE`. A backup made before MSP API 22.17
+does not contain these settings; they take their defaults.
 
 ### Bidirectional (4D) throttle
 
