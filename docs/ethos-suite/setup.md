@@ -113,7 +113,7 @@ The mixer's rules, one row each. Select a rule to edit it.
 
 ### Curves
 
-Mixer, gain and servo curves.
+Mixer and gain curves.
 
 ![Curves menu](../assets/images/ethos-suite/curves.png)
 
