@@ -103,6 +103,7 @@ nav:
       - CLI: configurator/tabs/cli.md
   - Setup:
       - FrSky Servos: setup/frsky-servos.md
+      - Nitro and Gas Engines: setup/nitro-gas-throttle.md
   - Ethos Lua Suite:
       - ethos-suite/index.md
       - Installing: ethos-suite/installing.md
