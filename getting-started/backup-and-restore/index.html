@@ -2261,6 +2261,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trim Capture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../flight-modes/setup-gyro-off/" class="md-nav__link">
         
   
@@ -3863,11 +3891,11 @@ is the easiest route around a firmware update:</p>
   and again when the update finishes. In the CLI tab, loading a backup made
   on older firmware, or one that still contains the removed <code>rate_default</code>
   setting, shows the same warning before it is replayed.</li>
-<li>Lines for the removed RATE mode and Trim Capture are left out when a backup
-  is restored: the <code>aux</code> lines of boxes 60 and 66, <code>roll_rate_mode</code>,
-  <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code> and <code>trim_capture_roll</code>, <code>_pitch</code>,
-  <code>_yaw</code>. See
-  <a href="../upgrading-to-damped/#rate-mode-and-trim-capture-removed">RATE mode and Trim Capture removed</a>.</li>
+<li>Lines for the removed RATE mode are left out when a backup is restored: the
+  <code>aux</code> lines of box 66 and <code>roll_rate_mode</code>, <code>pitch_rate_mode</code> and
+  <code>yaw_rate_mode</code>. Trim Capture lines (box 60 and <code>trim_capture_*</code>) are
+  current and kept. See
+  <a href="../upgrading-to-damped/#rate-mode-removed">RATE mode removed</a>.</li>
 <li>If you replay a backup made before the 24-servo firmware (MSP API 22.16)
   by hand, it restores servos 1-8 with their settings, apart from the
   per-servo Rate, which no longer exists. Its lines for servo 9 and above are
@@ -3915,12 +3943,12 @@ The radio's trim set-up has to change as well. See
 <a href="../../flight-modes/base-mode/">DAMPED</a>.</p>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Backups with RATE mode or Trim Capture</p>
-<p>Current firmware has neither. Before pasting a backup by hand, delete its
-<code>aux</code> lines for boxes 60 and 66 (also when they are the linked mode, the
-last number on the line), and the <code>*_rate_mode</code> and <code>trim_capture_*</code>
-settings. Left in, each gives a CLI error; an <code>aux</code> line like that
-clears its slot.</p>
+<p class="admonition-title">Backups with RATE mode</p>
+<p>Current firmware has no RATE mode. Before pasting a backup by hand, delete
+its <code>aux</code> lines for box 66 (also when it is the linked mode, the last number
+on the line), and the <code>rate_default</code> and <code>*_rate_mode</code> settings. Left in,
+each gives a CLI error; an <code>aux</code> line like that clears its slot. Trim
+Capture (box 60 and <code>trim_capture_*</code>) is current and is kept.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Backups from before MSP API 22.16</p>

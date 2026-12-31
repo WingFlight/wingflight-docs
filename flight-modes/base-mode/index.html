@@ -16,7 +16,7 @@
         <link rel="prev" href="../trainer/">
       
       
-        <link rel="next" href="../setup-gyro-off/">
+        <link rel="next" href="../trim-capture/">
       
       
         
@@ -2322,6 +2322,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../trim-capture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trim Capture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../setup-gyro-off/" class="md-nav__link">
         
   
@@ -3956,12 +3984,12 @@ I-term stick limit are on the
 <a href="../../configurator/tabs/profiles/#axis-feel">Profiles</a> tab, or
 <strong>Flight Feel → Axis Feel</strong> in the Ethos Lua suite.</p>
 <div class="admonition note">
-<p class="admonition-title">RATE mode and Trim Capture are gone</p>
-<p>Firmware 0.0.47 also had a <strong>RATE</strong> base mode on a switch (box 66), and
-<strong>Trim Capture</strong> (box 60) to go with it. Newer firmware has neither, and a
-model that was flown in RATE flies DAMPED. Read
-<a href="../../getting-started/upgrading-to-damped/#rate-mode-and-trim-capture-removed">RATE mode and Trim Capture removed</a>
-before you update.</p>
+<p class="admonition-title">RATE mode is gone</p>
+<p>Firmware 0.0.47 also had a <strong>RATE</strong> base mode on a switch (box 66).
+Newer firmware has only DAMPED, and a model that was flown in RATE flies
+DAMPED. Read
+<a href="../../getting-started/upgrading-to-damped/#rate-mode-removed">RATE mode removed</a>
+before you update. <a href="../trim-capture/">Trim Capture</a> (box 60) remains.</p>
 </div>
 <h2 id="radio-setup">Radio setup<a class="headerlink" href="#radio-setup" title="Permanent link">&para;</a></h2>
 <p>Leave the transmitter's roll, pitch and yaw channels linear -- 100% weight,
@@ -3970,9 +3998,10 @@ controller, on the <a href="../../configurator/tabs/rates/">Rates</a> tab or the
 pages.</p>
 <p>Trim with the radio. In DAMPED and MANUAL a trim click moves its surface, as
 on a model without a gyro. ANGLE, ATT HOLD and the thrust vector loop read the
-trim as a small stick input, so keep the radio trims small: once the model
-flies straight, move a large trim into the linkage or the servo center. A trim
-above the ATT HOLD deadband
+trim as a small stick input: <a href="../trim-capture/">Trim Capture</a> records the radio
+trim as a surface offset so they see a centred stick. Without a capture, keep
+the radio trims small: once the model flies straight, move a large trim into
+the linkage or the servo center. A trim above the ATT HOLD deadband
 <a href="../atthold/#radio-trim-can-stop-an-axis-from-holding">stops that axis from holding</a>.
 Don't widen the stick deadbands to hide the rest: they would also remove the
 trim in DAMPED and MANUAL.</p>
@@ -4284,13 +4313,13 @@ unchanged. Saving these settings is refused while the model is armed.</p>
         
         
           
-          <a href="../setup-gyro-off/" class="md-footer__link md-footer__link--next" aria-label="Next: Passthrough and Manual">
+          <a href="../trim-capture/" class="md-footer__link md-footer__link--next" aria-label="Next: Trim Capture">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Passthrough and Manual
+                Trim Capture
               </div>
             </div>
             <div class="md-footer__button md-icon">

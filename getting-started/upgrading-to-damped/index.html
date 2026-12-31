@@ -736,10 +736,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#rate-mode-and-trim-capture-removed" class="md-nav__link">
+  <a href="#rate-mode-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RATE mode and Trim Capture removed
+        RATE mode removed
       
     </span>
   </a>
@@ -2316,6 +2316,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trim Capture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../flight-modes/setup-gyro-off/" class="md-nav__link">
         
   
@@ -3831,10 +3859,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#rate-mode-and-trim-capture-removed" class="md-nav__link">
+  <a href="#rate-mode-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RATE mode and Trim Capture removed
+        RATE mode removed
       
     </span>
   </a>
@@ -3936,7 +3964,7 @@
 <p>Snapshot <strong>0.0.47</strong> (MSP API <strong>22.17</strong>) changes how the model flies and how
 it is trimmed. If your model was set up on snapshot <strong>0.0.46 or earlier</strong>,
 read this page before you flash, and <strong>change your radio before you fly</strong>.</p>
-<h2 id="rate-mode-and-trim-capture-removed">RATE mode and Trim Capture removed<a class="headerlink" href="#rate-mode-and-trim-capture-removed" title="Permanent link">&para;</a></h2>
+<h2 id="rate-mode-removed">RATE mode removed<a class="headerlink" href="#rate-mode-removed" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Do you fly RATE? Read this before you update</p>
 <p>Firmware newer than 0.0.47 has no RATE mode. <strong>A model that was flown in
@@ -3944,24 +3972,25 @@ RATE flies DAMPED after the update</strong>: the stick moves the surfaces throug
 the throws, and the gyro only damps.</p>
 </div>
 <ul>
-<li><strong>The RATE and TRIM CAPTURE switches are cleared</strong>, and so are mode
-  conditions linked to them. Other modes keep their switches.</li>
+<li><strong>The RATE switch is cleared</strong>, and so are mode conditions linked to it.
+  Other modes keep their switches.</li>
 <li><strong>Set the throws before you fly.</strong> On the
   <a href="../../configurator/tabs/rates/#throws">Rates</a> tab, the <strong>Throw</strong> now decides
   how far full stick moves each surface. A 3D model usually needs more than the
   defaults.</li>
-<li><strong>A trim saved with Trim Capture is lost.</strong> The radio's trims still move the
+<li><strong>Trim Capture is still available.</strong> The radio's trims still move the
   surfaces in DAMPED and MANUAL, but ANGLE, ATT HOLD and the thrust vector loop
-  read an offset trim as stick input. Trim the model mechanically and centre
-  the radio trims. Don't widen the stick deadbands instead: they would also
-  remove the trim in DAMPED and MANUAL.</li>
+  read an offset trim as stick input. Trim the model mechanically where you
+  can, or use <a href="../../flight-modes/trim-capture/">Trim Capture</a> to record the
+  radio trim as a surface offset. Don't widen the stick deadbands instead:
+  they would also remove the trim in DAMPED and MANUAL.</li>
 <li><strong>For more hold than DAMPED gives</strong>, consider the
   <a href="../../flight-modes/base-mode/#damped-lock">DAMPED lock</a> or
   <a href="../../flight-modes/atthold/">Attitude Hold</a>. This also applies to
   <a href="../../flight-modes/reverse-flight/">bidirectional (4D)</a> models, which used
   RATE to hold the attitude.</li>
-<li><strong>Backups.</strong> The Configurator leaves the removed lines out when it restores
-  a backup. In a backup you paste yourself, delete them first: see
+<li><strong>Backups.</strong> The Configurator leaves the removed RATE lines out when it
+  restores a backup. In a backup you paste yourself, delete them first: see
   <a href="../backup-and-restore/#via-the-cli">Backup &amp; Restore</a>.</li>
 <li><strong>The <a href="../../ethos-suite/tune-advisor/">Tune Advisor</a> now measures DAMPED.</strong>
   Flights it saved in RATE are not used.</li>
@@ -3990,7 +4019,7 @@ the throws, and the gyro only damps.</p>
 </tr>
 <tr>
 <td>AUTO TRIM mode</td>
-<td>Removed. Trim with the radio</td>
+<td>Replaced by <a href="../../flight-modes/trim-capture/">Trim Capture</a> (same switch slot, box 60)</td>
 </tr>
 <tr>
 <td>Rates with Rate, Expo and Shape; F gain 0-1000</td>
@@ -4051,7 +4080,8 @@ expo or curves. Expo and throws are set on the flight controller.</p>
 <li><strong>Rates tab</strong>: check the <strong>Throw</strong> for each axis. It is the full-stick
   surface travel in DAMPED and MANUAL. Check <strong>Expo</strong>, which shapes the
   throw.</li>
-<li><strong>Modes tab</strong>: TRADITIONAL and AUTO TRIM are gone. DAMPED needs no switch.</li>
+<li><strong>Modes tab</strong>: TRADITIONAL is gone and TRIM CAPTURE replaces AUTO TRIM. DAMPED
+  needs no switch.</li>
 <li><strong>Profiles tab</strong>: check the gyro authority and the F gain.</li>
 <li>Check every other tab too: the translation is a best fit, not an exact
   copy.</li>
@@ -4059,8 +4089,14 @@ expo or curves. Expo and throws are set on the flight controller.</p>
 <p>Setting the model up again with the <a href="../aircraft-setup/">Setup Wizard</a> is the
 safer route if the backup is old or heavily changed.</p>
 <h2 id="5-first-flight">5. First flight<a class="headerlink" href="#5-first-flight" title="Permanent link">&para;</a></h2>
-<p>Take off in <strong>DAMPED</strong> and trim the model with the radio's trim buttons until
-it flies straight.</p>
+<ol>
+<li>Take off in <strong>DAMPED</strong>. Trim the model with the radio's trim buttons
+   until it flies straight.</li>
+<li>If you fly ANGLE, ATT HOLD or a GPS mode, capture the trim: in DAMPED or
+   MANUAL, with the sticks still, hold <strong>TRIM CAPTURE</strong> on for about 2 seconds.
+   See <a href="../../flight-modes/trim-capture/">Trim Capture</a>. Without it, those
+   modes read the radio trim as a stick command.</li>
+</ol>
 
 
 

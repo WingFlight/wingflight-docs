@@ -2187,6 +2187,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../flight-modes/trim-capture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trim Capture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../flight-modes/setup-gyro-off/" class="md-nav__link">
         
   
@@ -4656,18 +4684,38 @@ profile (single values):</p>
 </tr>
 </tbody>
 </table>
-<p><code>roll_rate_mode</code>, <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code>, <code>trim_capture_roll</code>,
-<code>trim_capture_pitch</code>, <code>trim_capture_yaw</code> and <code>rate_default</code> were removed with
-RATE mode and Trim Capture, and now give an error. The Configurator strips them
-from an older backup when it restores it.</p>
+<p><code>roll_rate_mode</code>, <code>pitch_rate_mode</code>, <code>yaw_rate_mode</code> and <code>rate_default</code> were
+removed with RATE mode and now give an error. The Configurator strips them from
+an older backup when it restores it.</p>
+<p><a href="../../flight-modes/trim-capture/">Trim Capture</a> is current again. Its saved
+trim is per board, not per profile, in µs from the stick centre (clamped to the
+range below); zero is no trim:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Range</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trim_capture_roll</code>, <code>trim_capture_pitch</code>, <code>trim_capture_yaw</code></td>
+<td>-250..250</td>
+<td>0,0,0</td>
+<td>Saved Trim Capture offset in µs from the stick centre. Written by a ground save (switch or Ethos page); a trim saved by older firmware resets</td>
+</tr>
+</tbody>
+</table>
 <p>The F gains (<code>roll_f_gain</code>, <code>pitch_f_gain</code>, <code>yaw_f_gain</code>) are now 0-200 and
 read as the feed-forward match in percent; saved values above 200 are clamped
-on load. The modes <strong>TRIM CAPTURE</strong> (box 60), <strong>TRADITIONAL</strong> (box 65) and
-<strong>RATE</strong> (box 66) are removed. Leftover switch assignments, and conditions
-linked to them, are cleared when the configuration loads, and an <code>aux</code> line
-that names such a mode or is linked to one clears its slot and reports
-<code>UNKNOWN MODE</code>. A backup made before MSP API 22.17 does not contain these settings;
-they take their defaults.</p>
+on load. <strong>TRADITIONAL</strong> (box 65) is retired and <strong>RATE</strong> (box 66) is removed;
+<strong>TRIM CAPTURE</strong> (box 60) is current. Leftover switch assignments, and
+conditions linked to TRADITIONAL or RATE, are cleared when the configuration
+loads, and an <code>aux</code> line that names one of those modes or is linked to one
+clears its slot and reports <code>UNKNOWN MODE</code>. A backup made before MSP API 22.17
+does not contain these settings; they take their defaults.</p>
 <h3 id="bidirectional-4d-throttle">Bidirectional (4D) throttle<a class="headerlink" href="#bidirectional-4d-throttle" title="Permanent link">&para;</a></h3>
 <p>Global settings (not per profile) for
 <a href="../../flight-modes/reverse-flight/">bidirectional (4D) throttle</a>. With the
