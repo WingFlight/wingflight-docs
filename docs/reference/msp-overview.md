@@ -43,18 +43,25 @@ Payload version 4 of `MSP2_WING_EFFECTIVE_PID_GAINS` appends one U8 after
 the speed attenuation fields. This is live lock strength in percent before
 ground scaling. The profile read still returns the stored strength.
 
-Firmware newer than 0.0.47 has no RATE mode or Trim Capture, at an
-unchanged API version, so a client tells by the offered modes: boxes 60 and 66
-are missing from `MSP_BOXIDS` and `MSP_BOXNAMES`.
+Firmware newer than 0.0.47 has no RATE mode, at an unchanged API version, so a
+client tells by the offered modes: box 66 is missing from `MSP_BOXIDS` and
+`MSP_BOXNAMES`. Trim Capture (box 60) is current again:
 
 - `MSP2_WING_BASE_MODE_CONFIG` keeps its version and length. Its status and
   per-axis RATE bytes are always 0, and the set message ignores the RATE byte.
-- `MSP2_WING_TRIM_CAPTURE` (0x5F40) and `MSP2_WING_SET_TRIM_CAPTURE` (0x5F41)
-  answer with an error.
+- `MSP2_WING_TRIM_CAPTURE` (0x5F40) reads the
+  [Trim Capture](../flight-modes/trim-capture.md) state, the saved trim, the
+  trim in use and (from payload version 2) why the last request was refused or
+  ended without a trim. `MSP2_WING_SET_TRIM_CAPTURE` (0x5F41) starts a ground
+  save (action 1) or clears the saved trim (action 2); both are refused while
+  armed. They are additive, so the API version is unchanged. Payload version 2
+  appends one reason byte (1 sticks not still, 2 too far, 3 switch released,
+  4 armed, 5 disarmed, 6 not airborne, 7 no link, 8 failsafe, 9 mode, 10 CLI,
+  11 configurator, 12 not flying forward, 13 model moving).
 - `MSP2_WING_TUNE_ADVISOR` (0x5F18) replies with payload version 3, measured in
   DAMPED. See [Tune Advisor Internals](../contributing/tech/tune-advisor.md#msp-interface).
-- `MSP_SET_MODE_RANGE` refuses a mode the firmware does not have, and a
-  condition linked to one.
+- `MSP_SET_MODE_RANGE` refuses the RATE mode (box 66), and a condition linked
+  to it.
 
 [Bidirectional (4D) throttle](../flight-modes/reverse-flight.md) adds
 `MSP2_WING_REVERSE_FLIGHT_CONFIG` (0x5F42, read the settings),

@@ -22,6 +22,10 @@ endpoints, reversing and trims; Wingflight applies the stick shaping. Shaping
 the stick in the radio would stack a second curve on top of the controller's
 and make the numbers here (and in the Lua pages) inaccurate.
 
+For [Trim Capture](../../flight-modes/trim-capture.md), trim with the radio and
+capture the trim in MANUAL or DAMPED, so ANGLE, ATT HOLD and the GPS modes see
+the trimmed stick as centred.
+
 ## Throws
 
 | Row | Range | Default | What it does |

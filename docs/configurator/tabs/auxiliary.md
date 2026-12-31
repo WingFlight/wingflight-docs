@@ -4,6 +4,7 @@ The Modes tab maps flight modes and other
 switchable features onto transmitter auxiliary channels -- defining which
 switch position(s) activate ARM,
 [Attitude Hold](../../flight-modes/atthold.md),
+[Trim Capture](../../flight-modes/trim-capture.md),
 [Trainer Mode](../../flight-modes/trainer.md), and any other mode
 supported by the firmware.
 
@@ -14,11 +15,21 @@ you can confirm a switch flip actually lands inside the range you've set,
 without needing to fly to find out.
 
 With no flight mode switch on, the aircraft flies
-[DAMPED](../../flight-modes/base-mode.md), which needs no assignment. Firmware
-0.0.47 also offered **RATE** (box 66) and **TRIM CAPTURE** (box 60), and older
-firmware **TRADITIONAL** (box 65). They are gone: the boxes stay reserved, and
-leftover assignments, and conditions linked to them, are cleared when the
-configuration loads.
+[DAMPED](../../flight-modes/base-mode.md), which needs no assignment.
+**TRIM CAPTURE** (box 60) is in the **Flight** group, next to **MANUAL**: it
+captures the radio trim in MANUAL or DAMPED and keeps it in RAM until restart,
+so ANGLE, ATT HOLD and the GPS modes don't read the radio trim as stick input.
+See [Trim Capture](../../flight-modes/trim-capture.md).
+
+**RATE** (box 66) is removed: **TRADITIONAL** (box 65) was retired before it.
+Their boxes stay reserved, and leftover assignments, and conditions linked to
+them, are cleared when the configuration loads.
+
+For [Trim Capture](../../flight-modes/trim-capture.md), the card's **?** help
+explains the capture steps: arm in MANUAL or DAMPED, trim with the radio, keep
+the sticks still and hold the switch until captured. An in-flight capture stays
+in RAM until restart; the same switch used disarmed on the ground saves the
+trim to the settings.
 
 ## Ranges and Links
 

@@ -38,6 +38,8 @@ That means you can fly one axis while the others stay held:
 
 Once the model flies straight, move a large trim into the linkage or the
 [servo center](../configurator/tabs/servos.md), then zero the radio trim.
+[Trim Capture](trim-capture.md) also records the radio trim as a surface
+offset, so the hold sees the stick centred; capture after trimming.
 
 A trim smaller than the deadband doesn't stop the hold, but its surface offset
 drops out while the axis holds. The attitude can sag slightly until the I-term

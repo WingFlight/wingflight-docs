@@ -68,6 +68,14 @@ so the two can differ. Older firmware shows "-". The row needs a suite version n
 See [Profiles: Axis feel](../configurator/tabs/profiles.md#axis-feel) and
 [DAMPED](../flight-modes/base-mode.md).
 
+## Trim Capture
+
+The saved Trim Capture trim and which trim is in use, with a Tool button to
+save the radio trims on the ground or clear the saved trim. Needs firmware with
+the Trim Capture ground save.
+
+See [Trim Capture](../flight-modes/trim-capture.md).
+
 ## Filters
 
 The gyro lowpass filters (type, cutoff, and dynamic range) and the notch
