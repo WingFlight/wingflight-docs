@@ -1117,17 +1117,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#balance-curve" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Balance Curve
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#bus-servos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3909,17 +3898,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#balance-curve" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Balance Curve
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#bus-servos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3992,7 +3970,7 @@ tell the servos apart without counting outputs. A name is up to 8
 characters (letters, digits, spaces and punctuation). It is saved on the
 flight controller and kept in a CLI backup, but nothing in flight uses it.
 The column only shows with firmware that supports names.</p>
-<p>The Mixer tab, the Setup Wizard, Servo Override and Balance show the name
+<p>The Mixer tab, the Setup Wizard and Servo Override show the name
 with the servo number, for example <em>Servo #1 (L AIL)</em>. When a mixer setup
 (the Mixer tab's model setup or the Setup Wizard's airframe step) assigns
 the surfaces, it names those servos for you: <code>L AIL</code> / <code>R AIL</code>, <code>ELEV</code>,
@@ -4059,13 +4037,6 @@ deliberately slowing a specific output (e.g. retracts) independent of the
 <a href="../mixer/">Mixer</a> rule polarity first if only one of several surfaces on
 the same axis is backwards, since Reverse here and a rule's own Reverse
 checkbox both flip the same thing from different places.</p>
-<h2 id="balance-curve">Balance Curve<a class="headerlink" href="#balance-curve" title="Permanent link">&para;</a></h2>
-<p>When two servos drive the same surface (dual ailerons, split flaps) and
-don't quite track each other, a per-servo <strong>balance curve</strong> trims one
-servo's travel to match its partner. Balance curves are edited on the
-<a href="../curves/#servo-balance-curves">Curves</a> tab, not here. Any servo with a
-non-flat curve shows a curve icon in its row; click it to jump straight to
-that servo's curve.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The <strong>Geometry Correction</strong> switch that older Configurator versions

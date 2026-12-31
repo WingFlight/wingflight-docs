@@ -3900,6 +3900,9 @@ Arming disable flag 14 is now <code>NO_ARM_SWITCH</code>.</p>
 rangefinder and the servo trims) are gone too, so <code>MSP_SONAR_ALTITUDE</code>,
 <code>MSP_SERVO_TRIM</code> and the others now answer as unsupported instead of
 returning a constant. Their command IDs are not reused.</p>
+<p>Firmware newer than 0.0.47 also drops the per-servo balance curves:
+<code>MSP_SERVO_CURVES</code> (231) and <code>MSP_SET_SERVO_CURVE</code> (232) answer as
+unsupported, and their IDs are not reused.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A full MSP command reference is planned as the project stabilizes --
