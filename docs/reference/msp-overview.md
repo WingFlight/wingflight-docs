@@ -80,6 +80,10 @@ rangefinder and the servo trims) are gone too, so `MSP_SONAR_ALTITUDE`,
 `MSP_SERVO_TRIM` and the others now answer as unsupported instead of
 returning a constant. Their command IDs are not reused.
 
+Firmware newer than 0.0.47 also drops the per-servo balance curves:
+`MSP_SERVO_CURVES` (231) and `MSP_SET_SERVO_CURVE` (232) answer as
+unsupported, and their IDs are not reused.
+
 !!! note
     A full MSP command reference is planned as the project stabilizes --
     contributions welcome, see [Contributing](../contributing/index.md).

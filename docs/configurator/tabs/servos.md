@@ -25,7 +25,7 @@ characters (letters, digits, spaces and punctuation). It is saved on the
 flight controller and kept in a CLI backup, but nothing in flight uses it.
 The column only shows with firmware that supports names.
 
-The Mixer tab, the Setup Wizard, Servo Override and Balance show the name
+The Mixer tab, the Setup Wizard and Servo Override show the name
 with the servo number, for example *Servo #1 (L AIL)*. When a mixer setup
 (the Mixer tab's model setup or the Setup Wizard's airframe step) assigns
 the surfaces, it names those servos for you: `L AIL` / `R AIL`, `ELEV`,
@@ -82,15 +82,6 @@ deliberately slowing a specific output (e.g. retracts) independent of the
 [Mixer](mixer.md) rule polarity first if only one of several surfaces on
 the same axis is backwards, since Reverse here and a rule's own Reverse
 checkbox both flip the same thing from different places.
-
-## Balance Curve
-
-When two servos drive the same surface (dual ailerons, split flaps) and
-don't quite track each other, a per-servo **balance curve** trims one
-servo's travel to match its partner. Balance curves are edited on the
-[Curves](curves.md#servo-balance-curves) tab, not here. Any servo with a
-non-flat curve shows a curve icon in its row; click it to jump straight to
-that servo's curve.
 
 !!! note
     The **Geometry Correction** switch that older Configurator versions
